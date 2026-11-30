@@ -1,17 +1,68 @@
-@font-face{font-family:'Nunito';font-style:normal;font-weight:200 1000;font-display:swap;src:url('fonts/nunito-latin.woff2') format('woff2');}
-:root{--ink:#14152F;--mag:#E0368F;--lav:#B79AF0;--blush:#FCF0F7}
-*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--blush);color:var(--ink);line-height:1.6}
+:root{
+  --ink:#111111;
+  --muted:#5c5c5c;
+  --bg:#FAFAF8;
+  --card:#ffffff;
+  --volliq-ink:#14152F;
+  --volliq-mag:#E0368F;
+  --volliq-lav:#B79AF0;
+  --honey-bg:#F4EDE0;
+  --honey-ink:#14110D;
+  --honey-green:#19AE37;
+  --honey-green-dark:#0E7A24;
+  --honey-gold:#F4AA22;
+  --honey-cream:#F7F4E6;
+  --honey-muted:#4A3F32;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
 main{max-width:720px;margin:0 auto;padding:32px 20px 64px}
-header a.brand{font-weight:900;font-size:28px;color:var(--ink);text-decoration:none}header a.brand span{color:var(--mag)}
-nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}nav a{color:var(--mag);font-weight:700;text-decoration:none}
-h1{font-weight:900;font-size:clamp(30px,7vw,44px);line-height:1.1;margin:28px 0 6px}
-h2{font-weight:900;font-size:22px;margin:32px 0 8px}
-.card{background:#fff;border-radius:24px;padding:20px 22px;margin:16px 0;box-shadow:0 2px 0 rgba(20,21,47,.06)}
-.muted{color:#4a4b66}a{color:var(--mag)}
-.btn{display:inline-block;background:var(--mag);color:#fff;font-weight:900;padding:14px 22px;border-radius:999px;text-decoration:none}
-.tag{display:inline-block;background:var(--lav);color:var(--ink);font-weight:700;border-radius:999px;padding:2px 12px;font-size:14px}
-details{background:#fff;border-radius:18px;padding:14px 18px;margin:10px 0}summary{font-weight:900;cursor:pointer}
-footer{margin-top:48px;font-size:14px;color:#4a4b66}
-.tag.live{background:var(--mag);color:#fff}
-.btn.appstore{background:#000;line-height:1.1;padding:10px 24px;font-size:22px}.btn.appstore small{display:block;font-size:12px;font-weight:700}
-.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 12px}.shots img{flex:0 0 auto;width:180px;height:auto;border-radius:18px;scroll-snap-align:start;box-shadow:0 4px 14px rgba(20,21,47,.18)}
+header a.brand{font-weight:700;font-size:28px;color:var(--ink);text-decoration:none;display:inline-block}
+header a.brand img{display:block;width:min(280px,82vw);height:auto}
+nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}
+nav a{color:var(--ink);font-weight:700;text-decoration:none}
+nav a:hover{text-decoration:underline}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;letter-spacing:.02em;line-height:1.15}
+h1{font-size:clamp(30px,7vw,44px);margin:28px 0 6px}
+h2{font-size:22px;margin:32px 0 8px}
+.card{background:var(--card);border-radius:24px;padding:20px 22px;margin:16px 0;box-shadow:0 2px 0 rgba(17,17,17,.06)}
+.muted{color:var(--muted)}
+a{color:var(--ink)}
+.btn{display:inline-block;background:var(--ink);color:#fff;font-weight:800;padding:14px 22px;border-radius:999px;text-decoration:none}
+.tag{display:inline-block;background:#e8e8e8;color:var(--ink);font-weight:700;border-radius:999px;padding:2px 12px;font-size:14px}
+details{background:#fff;border-radius:18px;padding:14px 18px;margin:10px 0}summary{font-weight:800;cursor:pointer}
+footer{margin-top:48px;font-size:14px;color:var(--muted)}
+footer a{color:var(--ink)}
+.tag.live{background:var(--ink);color:#fff}
+.btn.appstore{background:#000;color:#fff;line-height:1.1;padding:10px 24px;font-size:22px;font-weight:800}
+.btn.appstore small{display:block;font-size:12px;font-weight:700}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 12px}
+.shots img{flex:0 0 auto;width:180px;height:auto;border-radius:18px;scroll-snap-align:start;box-shadow:0 4px 14px rgba(17,17,17,.18)}
+
+/* VOLLIQ card keeps its own brand colors */
+.card-volliq{color:var(--volliq-ink)}
+.card-volliq a{color:var(--volliq-mag)}
+.card-volliq .tag{background:var(--volliq-lav);color:var(--volliq-ink)}
+.card-volliq .tag.live{background:var(--volliq-mag);color:#fff}
+.card-volliq .btn.appstore{color:#fff}
+
+/* Honey, Dinner? uses colors from its App Store listing */
+.card-honey{background:var(--honey-bg);color:var(--honey-ink)}
+.card-honey a{color:var(--honey-green-dark)}
+.card-honey .tag{background:var(--honey-gold);color:var(--honey-ink)}
+.card-honey .tag.live{background:var(--honey-green-dark);color:#fff}
+.card-honey .btn.appstore{color:#fff}
+
+/* App subpages that share this stylesheet */
+.page-volliq .brand span{color:var(--volliq-mag)}
+.page-volliq a{color:var(--volliq-mag)}
+.page-volliq nav a{color:var(--ink)}
+.page-honey{background:var(--honey-bg);color:var(--honey-ink)}
+.page-honey a{color:var(--honey-green-dark)}
+.page-honey nav a{color:var(--honey-ink)}
+.page-honey .brand span{color:var(--honey-green-dark)}
+.page-honey .muted{color:var(--honey-muted)}
+.page-honey footer a{color:var(--honey-green-dark)}
+
+.page-volliq .tag{background:var(--volliq-lav);color:var(--volliq-ink)}
+.page-volliq .tag.live{background:var(--volliq-mag);color:#fff}
