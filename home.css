@@ -111,7 +111,7 @@ a:hover{color:var(--accent)}
 .footer{border-top:1px solid var(--line)}
 .footer-inner{max-width:1240px;margin:0 auto;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;font-size:14px;color:var(--muted2)}
 .footer-left{display:flex;align-items:center;gap:12px}
-.footer-mark{height:22px;width:auto;display:block}
+.footer-lockup{height:22px;width:auto;display:block}
 .footer-links{display:flex;gap:28px;flex-wrap:wrap}
 .footer-links a{color:var(--muted2)}
 .footer-links a:hover{color:var(--accent)}
