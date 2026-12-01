@@ -1,0 +1,317 @@
+{
+  "apps": [
+    {
+      "trackId": 6821212934,
+      "name": "VOLLIQ",
+      "slug": "volliq",
+      "description": "VOLLIQ is a friendly AI volleyball coach for beginner athletes.",
+      "trackViewUrl": "https://apps.apple.com/us/app/volliq/id6821212934?uo=4",
+      "website": null,
+      "repoPage": "/volliq/",
+      "featured": true,
+      "accent": "#e0368f",
+      "accent2": "#91235c",
+      "onAccent": "#ffffff",
+      "icon": "/appstore-assets/volliq/icon-256.png",
+      "screenshots": [
+        {
+          "webp360": "/appstore-assets/volliq/shot-1-360.webp",
+          "webp720": "/appstore-assets/volliq/shot-1-720.webp",
+          "jpg360": "/appstore-assets/volliq/shot-1-360.jpg",
+          "jpg720": "/appstore-assets/volliq/shot-1-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/volliq/shot-2-360.webp",
+          "webp720": "/appstore-assets/volliq/shot-2-720.webp",
+          "jpg360": "/appstore-assets/volliq/shot-2-360.jpg",
+          "jpg720": "/appstore-assets/volliq/shot-2-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/volliq/shot-3-360.webp",
+          "webp720": "/appstore-assets/volliq/shot-3-720.webp",
+          "jpg360": "/appstore-assets/volliq/shot-3-360.jpg",
+          "jpg720": "/appstore-assets/volliq/shot-3-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/volliq/shot-4-360.webp",
+          "webp720": "/appstore-assets/volliq/shot-4-720.webp",
+          "jpg360": "/appstore-assets/volliq/shot-4-360.jpg",
+          "jpg720": "/appstore-assets/volliq/shot-4-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/volliq/shot-5-360.webp",
+          "webp720": "/appstore-assets/volliq/shot-5-720.webp",
+          "jpg360": "/appstore-assets/volliq/shot-5-360.jpg",
+          "jpg720": "/appstore-assets/volliq/shot-5-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/volliq/shot-6-360.webp",
+          "webp720": "/appstore-assets/volliq/shot-6-720.webp",
+          "jpg360": "/appstore-assets/volliq/shot-6-360.jpg",
+          "jpg720": "/appstore-assets/volliq/shot-6-720.jpg"
+        }
+      ]
+    },
+    {
+      "trackId": 6833699460,
+      "name": "Honey, Dinner?",
+      "slug": "honey-dinner",
+      "description": "turns the recipe videos you already save into dinner you can actually cook tonight.",
+      "trackViewUrl": "https://apps.apple.com/us/app/honey-dinner/id6833699460?uo=4",
+      "website": null,
+      "repoPage": "/honeydinner/",
+      "featured": true,
+      "accent": "#1aae37",
+      "accent2": "#107123",
+      "onAccent": "#ffffff",
+      "icon": "/appstore-assets/honey-dinner/icon-256.png",
+      "screenshots": [
+        {
+          "webp360": "/appstore-assets/honey-dinner/shot-1-360.webp",
+          "webp720": "/appstore-assets/honey-dinner/shot-1-720.webp",
+          "jpg360": "/appstore-assets/honey-dinner/shot-1-360.jpg",
+          "jpg720": "/appstore-assets/honey-dinner/shot-1-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/honey-dinner/shot-2-360.webp",
+          "webp720": "/appstore-assets/honey-dinner/shot-2-720.webp",
+          "jpg360": "/appstore-assets/honey-dinner/shot-2-360.jpg",
+          "jpg720": "/appstore-assets/honey-dinner/shot-2-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/honey-dinner/shot-3-360.webp",
+          "webp720": "/appstore-assets/honey-dinner/shot-3-720.webp",
+          "jpg360": "/appstore-assets/honey-dinner/shot-3-360.jpg",
+          "jpg720": "/appstore-assets/honey-dinner/shot-3-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/honey-dinner/shot-4-360.webp",
+          "webp720": "/appstore-assets/honey-dinner/shot-4-720.webp",
+          "jpg360": "/appstore-assets/honey-dinner/shot-4-360.jpg",
+          "jpg720": "/appstore-assets/honey-dinner/shot-4-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/honey-dinner/shot-5-360.webp",
+          "webp720": "/appstore-assets/honey-dinner/shot-5-720.webp",
+          "jpg360": "/appstore-assets/honey-dinner/shot-5-360.jpg",
+          "jpg720": "/appstore-assets/honey-dinner/shot-5-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/honey-dinner/shot-6-360.webp",
+          "webp720": "/appstore-assets/honey-dinner/shot-6-720.webp",
+          "jpg360": "/appstore-assets/honey-dinner/shot-6-360.jpg",
+          "jpg720": "/appstore-assets/honey-dinner/shot-6-720.jpg"
+        }
+      ]
+    },
+    {
+      "trackId": 6771521607,
+      "name": "PEP YEAH",
+      "slug": "pep-yeah",
+      "description": "PEP YEAH brings your GLP-1, peptide, TRT, nutrition and wellness routine together in one organized app.",
+      "trackViewUrl": "https://apps.apple.com/us/app/pep-yeah/id6771521607?uo=4",
+      "website": "https://pepyeah.com",
+      "repoPage": null,
+      "featured": false,
+      "accent": "#53f200",
+      "accent2": "#359d00",
+      "onAccent": "#111111",
+      "icon": "/appstore-assets/pep-yeah/icon-256.png",
+      "screenshots": [
+        {
+          "webp360": "/appstore-assets/pep-yeah/shot-1-360.webp",
+          "webp720": "/appstore-assets/pep-yeah/shot-1-720.webp",
+          "jpg360": "/appstore-assets/pep-yeah/shot-1-360.jpg",
+          "jpg720": "/appstore-assets/pep-yeah/shot-1-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/pep-yeah/shot-2-360.webp",
+          "webp720": "/appstore-assets/pep-yeah/shot-2-720.webp",
+          "jpg360": "/appstore-assets/pep-yeah/shot-2-360.jpg",
+          "jpg720": "/appstore-assets/pep-yeah/shot-2-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/pep-yeah/shot-3-360.webp",
+          "webp720": "/appstore-assets/pep-yeah/shot-3-720.webp",
+          "jpg360": "/appstore-assets/pep-yeah/shot-3-360.jpg",
+          "jpg720": "/appstore-assets/pep-yeah/shot-3-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/pep-yeah/shot-4-360.webp",
+          "webp720": "/appstore-assets/pep-yeah/shot-4-720.webp",
+          "jpg360": "/appstore-assets/pep-yeah/shot-4-360.jpg",
+          "jpg720": "/appstore-assets/pep-yeah/shot-4-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/pep-yeah/shot-5-360.webp",
+          "webp720": "/appstore-assets/pep-yeah/shot-5-720.webp",
+          "jpg360": "/appstore-assets/pep-yeah/shot-5-360.jpg",
+          "jpg720": "/appstore-assets/pep-yeah/shot-5-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/pep-yeah/shot-6-360.webp",
+          "webp720": "/appstore-assets/pep-yeah/shot-6-720.webp",
+          "jpg360": "/appstore-assets/pep-yeah/shot-6-360.jpg",
+          "jpg720": "/appstore-assets/pep-yeah/shot-6-720.jpg"
+        }
+      ]
+    },
+    {
+      "trackId": 6773212380,
+      "name": "COUSINS - Birthdays & Gifts",
+      "slug": "cousins-birthdays-gifts",
+      "description": "COUSINS keeps your whole family's birthdays, and the gifts you give, in one simple place.",
+      "trackViewUrl": "https://apps.apple.com/us/app/cousins-birthdays-gifts/id6773212380?uo=4",
+      "website": null,
+      "repoPage": null,
+      "featured": false,
+      "accent": "#108040",
+      "accent2": "#0a5329",
+      "onAccent": "#ffffff",
+      "icon": "/appstore-assets/cousins-birthdays-gifts/icon-256.png",
+      "screenshots": [
+        {
+          "webp360": "/appstore-assets/cousins-birthdays-gifts/shot-1-360.webp",
+          "webp720": "/appstore-assets/cousins-birthdays-gifts/shot-1-720.webp",
+          "jpg360": "/appstore-assets/cousins-birthdays-gifts/shot-1-360.jpg",
+          "jpg720": "/appstore-assets/cousins-birthdays-gifts/shot-1-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/cousins-birthdays-gifts/shot-2-360.webp",
+          "webp720": "/appstore-assets/cousins-birthdays-gifts/shot-2-720.webp",
+          "jpg360": "/appstore-assets/cousins-birthdays-gifts/shot-2-360.jpg",
+          "jpg720": "/appstore-assets/cousins-birthdays-gifts/shot-2-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/cousins-birthdays-gifts/shot-3-360.webp",
+          "webp720": "/appstore-assets/cousins-birthdays-gifts/shot-3-720.webp",
+          "jpg360": "/appstore-assets/cousins-birthdays-gifts/shot-3-360.jpg",
+          "jpg720": "/appstore-assets/cousins-birthdays-gifts/shot-3-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/cousins-birthdays-gifts/shot-4-360.webp",
+          "webp720": "/appstore-assets/cousins-birthdays-gifts/shot-4-720.webp",
+          "jpg360": "/appstore-assets/cousins-birthdays-gifts/shot-4-360.jpg",
+          "jpg720": "/appstore-assets/cousins-birthdays-gifts/shot-4-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/cousins-birthdays-gifts/shot-5-360.webp",
+          "webp720": "/appstore-assets/cousins-birthdays-gifts/shot-5-720.webp",
+          "jpg360": "/appstore-assets/cousins-birthdays-gifts/shot-5-360.jpg",
+          "jpg720": "/appstore-assets/cousins-birthdays-gifts/shot-5-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/cousins-birthdays-gifts/shot-6-360.webp",
+          "webp720": "/appstore-assets/cousins-birthdays-gifts/shot-6-720.webp",
+          "jpg360": "/appstore-assets/cousins-birthdays-gifts/shot-6-360.jpg",
+          "jpg720": "/appstore-assets/cousins-birthdays-gifts/shot-6-720.jpg"
+        }
+      ]
+    },
+    {
+      "trackId": 6782519300,
+      "name": "CoffeeSNOB List",
+      "slug": "coffeesnob-list",
+      "description": "CoffeeSNOB is the specialty coffee app for people who take their coffee seriously.",
+      "trackViewUrl": "https://apps.apple.com/us/app/coffeesnob-list/id6782519300?uo=4",
+      "website": null,
+      "repoPage": null,
+      "featured": false,
+      "accent": "#fe4f17",
+      "accent2": "#a5330e",
+      "onAccent": "#ffffff",
+      "icon": "/appstore-assets/coffeesnob-list/icon-256.png",
+      "screenshots": [
+        {
+          "webp360": "/appstore-assets/coffeesnob-list/shot-1-360.webp",
+          "webp720": "/appstore-assets/coffeesnob-list/shot-1-720.webp",
+          "jpg360": "/appstore-assets/coffeesnob-list/shot-1-360.jpg",
+          "jpg720": "/appstore-assets/coffeesnob-list/shot-1-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/coffeesnob-list/shot-2-360.webp",
+          "webp720": "/appstore-assets/coffeesnob-list/shot-2-720.webp",
+          "jpg360": "/appstore-assets/coffeesnob-list/shot-2-360.jpg",
+          "jpg720": "/appstore-assets/coffeesnob-list/shot-2-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/coffeesnob-list/shot-3-360.webp",
+          "webp720": "/appstore-assets/coffeesnob-list/shot-3-720.webp",
+          "jpg360": "/appstore-assets/coffeesnob-list/shot-3-360.jpg",
+          "jpg720": "/appstore-assets/coffeesnob-list/shot-3-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/coffeesnob-list/shot-4-360.webp",
+          "webp720": "/appstore-assets/coffeesnob-list/shot-4-720.webp",
+          "jpg360": "/appstore-assets/coffeesnob-list/shot-4-360.jpg",
+          "jpg720": "/appstore-assets/coffeesnob-list/shot-4-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/coffeesnob-list/shot-5-360.webp",
+          "webp720": "/appstore-assets/coffeesnob-list/shot-5-720.webp",
+          "jpg360": "/appstore-assets/coffeesnob-list/shot-5-360.jpg",
+          "jpg720": "/appstore-assets/coffeesnob-list/shot-5-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/coffeesnob-list/shot-6-360.webp",
+          "webp720": "/appstore-assets/coffeesnob-list/shot-6-720.webp",
+          "jpg360": "/appstore-assets/coffeesnob-list/shot-6-360.jpg",
+          "jpg720": "/appstore-assets/coffeesnob-list/shot-6-720.jpg"
+        }
+      ]
+    },
+    {
+      "trackId": 6826293552,
+      "name": "INSPO Daily",
+      "slug": "inspo-daily",
+      "description": "INSPO Daily puts short, powerful phrases where you'll actually see them: your Home Screen, your Lock Screen, and your notifications.",
+      "trackViewUrl": "https://apps.apple.com/us/app/inspo-daily/id6826293552?uo=4",
+      "website": null,
+      "repoPage": null,
+      "featured": false,
+      "accent": "#d4af37",
+      "accent2": "#897123",
+      "onAccent": "#111111",
+      "icon": "/appstore-assets/inspo-daily/icon-256.png",
+      "screenshots": [
+        {
+          "webp360": "/appstore-assets/inspo-daily/shot-1-360.webp",
+          "webp720": "/appstore-assets/inspo-daily/shot-1-720.webp",
+          "jpg360": "/appstore-assets/inspo-daily/shot-1-360.jpg",
+          "jpg720": "/appstore-assets/inspo-daily/shot-1-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/inspo-daily/shot-2-360.webp",
+          "webp720": "/appstore-assets/inspo-daily/shot-2-720.webp",
+          "jpg360": "/appstore-assets/inspo-daily/shot-2-360.jpg",
+          "jpg720": "/appstore-assets/inspo-daily/shot-2-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/inspo-daily/shot-3-360.webp",
+          "webp720": "/appstore-assets/inspo-daily/shot-3-720.webp",
+          "jpg360": "/appstore-assets/inspo-daily/shot-3-360.jpg",
+          "jpg720": "/appstore-assets/inspo-daily/shot-3-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/inspo-daily/shot-4-360.webp",
+          "webp720": "/appstore-assets/inspo-daily/shot-4-720.webp",
+          "jpg360": "/appstore-assets/inspo-daily/shot-4-360.jpg",
+          "jpg720": "/appstore-assets/inspo-daily/shot-4-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/inspo-daily/shot-5-360.webp",
+          "webp720": "/appstore-assets/inspo-daily/shot-5-720.webp",
+          "jpg360": "/appstore-assets/inspo-daily/shot-5-360.jpg",
+          "jpg720": "/appstore-assets/inspo-daily/shot-5-720.jpg"
+        },
+        {
+          "webp360": "/appstore-assets/inspo-daily/shot-6-360.webp",
+          "webp720": "/appstore-assets/inspo-daily/shot-6-720.webp",
+          "jpg360": "/appstore-assets/inspo-daily/shot-6-360.jpg",
+          "jpg720": "/appstore-assets/inspo-daily/shot-6-720.jpg"
+        }
+      ]
+    }
+  ],
+  "missing": []
+}
