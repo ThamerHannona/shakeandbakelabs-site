@@ -93,7 +93,7 @@ const APPS = [
     cardBg: "#FFF6F2",
     cardFg: "#0A0A0A",
     cardMuted: "#5E5B55",
-    href: "https://coffeesnob.com",
+    href: "https://coffeesnob.net",
     appStoreHref: "https://apps.apple.com/us/app/coffeesnob-list/id6782519300",
   },
   {
