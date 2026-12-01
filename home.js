@@ -8,8 +8,11 @@ const APPS = [
     iconAlt: "VOLLIQ app icon",
     mono: "Vq",
     appAccent: "#E0368F",
-    primaryLabel: "Website",
+    cardBg: "#FFF7FB",
+    cardFg: "#0A0A0A",
+    cardMuted: "#5E5B55",
     href: "/volliq/",
+    appStoreHref: "https://apps.apple.com/us/app/volliq/id6821212934",
     supportHref: "/volliq/support.html",
     privacyHref: "/volliq/privacy.html",
   },
@@ -22,10 +25,14 @@ const APPS = [
     iconAlt: "Honey, Dinner? app icon",
     mono: "Hd",
     appAccent: "#1AAE37",
-    primaryLabel: "Website",
+    cardBg: "#F7F4E6",
+    cardFg: "#14110D",
+    cardMuted: "#4A3F32",
     href: "/honeydinner/",
+    appStoreHref: "https://apps.apple.com/us/app/honey-dinner/id6833699460",
     supportHref: "/honeydinner/support/",
     privacyHref: "/honeydinner/privacy/",
+    termsHref: "/honeydinner/terms/",
   },
   {
     key: "inspo",
@@ -36,8 +43,11 @@ const APPS = [
     iconAlt: "INSPO Daily app icon",
     mono: "In",
     appAccent: "#D4AF37",
-    primaryLabel: "Website",
+    cardBg: "#FFFBF1",
+    cardFg: "#0A0A0A",
+    cardMuted: "#5E5B55",
     href: "/inspo/",
+    appStoreHref: "https://apps.apple.com/us/app/inspo-daily/id6826293552",
     supportHref: "/inspo/support.html",
     privacyHref: "/inspo/privacy.html",
   },
@@ -50,8 +60,11 @@ const APPS = [
     iconAlt: "PEP YEAH app icon",
     mono: "Py",
     appAccent: "#53F200",
-    primaryLabel: "Website",
+    cardBg: "#F7FFF2",
+    cardFg: "#0A0A0A",
+    cardMuted: "#5E5B55",
     href: "https://pepyeah.com",
+    appStoreHref: "https://apps.apple.com/us/app/pep-yeah/id6771521607",
   },
   {
     key: "cousins",
@@ -62,8 +75,11 @@ const APPS = [
     iconAlt: "COUSINS app icon",
     mono: "Co",
     appAccent: "#108040",
-    primaryLabel: "Website",
+    cardBg: "#F2FFF8",
+    cardFg: "#0A0A0A",
+    cardMuted: "#5E5B55",
     href: "https://cousinsai.com",
+    appStoreHref: "https://apps.apple.com/us/app/cousins-birthdays-gifts/id6773212380",
   },
   {
     key: "coffeesnob",
@@ -74,8 +90,11 @@ const APPS = [
     iconAlt: "CoffeeSNOB app icon",
     mono: "Cs",
     appAccent: "#FE4F17",
-    primaryLabel: "Website",
+    cardBg: "#FFF6F2",
+    cardFg: "#0A0A0A",
+    cardMuted: "#5E5B55",
     href: "https://coffeesnob.com",
+    appStoreHref: "https://apps.apple.com/us/app/coffeesnob-list/id6782519300",
   },
   {
     key: "spotter",
@@ -86,7 +105,9 @@ const APPS = [
     iconAlt: "Spotter app icon",
     mono: "Sp",
     appAccent: "#FFD426",
-    primaryLabel: "Website",
+    cardBg: "#0A0A0A",
+    cardFg: "#FFFFFF",
+    cardMuted: "#8C8C8C",
     href: "/spotter/",
     supportHref: "/spotter/support/",
     privacyHref: "/spotter/privacy/",
@@ -100,7 +121,9 @@ const APPS = [
     iconAlt: "Meds AI app icon",
     mono: "Md",
     appAccent: "#006CFF",
-    primaryLabel: "Website",
+    cardBg: "#006CFF",
+    cardFg: "#FFFFFF",
+    cardMuted: "rgba(255,255,255,.78)",
     href: "https://mymeds.site",
   },
 ];
@@ -133,33 +156,51 @@ function cardForApp(app) {
     ? el("img", { src: app.icon, alt: app.iconAlt || "", class: "app-icon", loading: "lazy", decoding: "async" })
     : el("div", { class: "app-fallback", "aria-hidden": "true", text: app.mono || "" });
 
-  const primaryLinkAttrs = {
-    href: app.href,
-    class: "app-primary",
-    text: app.primaryLabel || "Website",
-  };
-  if (isExternal(app.href)) {
-    primaryLinkAttrs.target = "_blank";
-    primaryLinkAttrs.rel = "noopener";
+  const actions = el("div", { class: "app-actions", role: "group", "aria-label": `${app.name} actions` }, []);
+
+  // Primary: internal apps open their subpage; external apps open their website.
+  const primary = el(
+    "a",
+    {
+      href: app.href,
+      class: "btn btn-primary",
+      text: isExternal(app.href) ? "Website" : "Open",
+      ...(isExternal(app.href) ? { target: "_blank", rel: "noopener" } : {}),
+    },
+    []
+  );
+  actions.appendChild(primary);
+
+  // App Store: only for live apps. Spotter + Meds AI are coming soon.
+  if (app.live && app.appStoreHref) {
+    actions.appendChild(
+      el("a", { href: app.appStoreHref, class: "btn btn-appstore", text: "App Store", target: "_blank", rel: "noopener" })
+    );
+  } else {
+    actions.appendChild(el("span", { class: "btn btn-badge", text: "Coming soon" }));
   }
 
-  const links = el("div", { class: "app-links" }, [
-    el("a", primaryLinkAttrs, [
-      el(
-        "svg",
-        { "aria-hidden": "true", width: "12", height: "12", viewBox: "0 0 12 12", fill: "none", stroke: "currentColor", "stroke-width": "1.6" },
-        [el("path", { d: "M3 9l6-6M4 3h5v5" })]
-      ),
-    ]),
-    app.supportHref ? el("a", { href: app.supportHref, class: "app-secondary", text: "Support" }) : null,
-    app.privacyHref ? el("a", { href: app.privacyHref, class: "app-secondary", text: "Privacy" }) : null,
-  ]);
+  if (app.supportHref) actions.appendChild(el("a", { href: app.supportHref, class: "btn btn-ghost", text: "Support" }));
+  if (app.privacyHref) actions.appendChild(el("a", { href: app.privacyHref, class: "btn btn-ghost", text: "Privacy" }));
+  if (app.termsHref) actions.appendChild(el("a", { href: app.termsHref, class: "btn btn-ghost", text: "Terms" }));
 
-  const article = el("article", { class: "card app-card", style: `--app-accent:${app.appAccent || "#EEECE8"}` }, [
+  const article = el(
+    "article",
+    {
+      class: "card app-card",
+      style: [
+        `--app-accent:${app.appAccent || "#EEECE8"}`,
+        `--app-bg:${app.cardBg || "#FFFFFF"}`,
+        `--app-fg:${app.cardFg || "#0A0A0A"}`,
+        `--app-muted:${app.cardMuted || "#5E5B55"}`,
+      ].join(";"),
+    },
+    [
     el("div", { class: "app-top" }, [iconNode, el("span", { class: statusClass, text: status })]),
     el("div", { class: "app-mid" }, [el("h3", { text: app.name }), el("p", { text: app.desc })]),
-    links,
-  ]);
+      actions,
+    ]
+  );
 
   article.dataset.live = app.live ? "true" : "false";
   article.dataset.soon = app.live ? "false" : "true";
