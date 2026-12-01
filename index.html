@@ -3,231 +3,145 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Shake &amp; Bake Labs</title>
-    <meta name="description" content="Shake &amp; Bake Labs is Thamer Hannona’s indie iOS app studio — clean, premium, privacy-minded iPhone apps.">
+    <title>Shake &amp; Bake Labs — Home</title>
+    <meta name="description" content="Shake &amp; Bake Labs is an independent iOS studio by Thamer Hannona — clean, premium apps with obsessive attention to typography, performance and privacy.">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/home.css">
   </head>
   <body>
-    <main>
-      <header class="sb-top">
-        <a class="sb-brand" href="/" aria-label="Shake and Bake Labs home">
-          <span class="sb-brand-mark" aria-hidden="true"></span>
-          <span>Shake &amp; Bake Labs</span>
-        </a>
-        <nav class="sb-nav" aria-label="Primary">
-          <a href="#apps">Apps</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </header>
-
-      <section class="hero">
-        <h1>Clean, premium iOS apps.</h1>
-        <p>Shake &amp; Bake Labs is Thamer Hannona’s indie studio. We ship focused tools with strong typography, fast performance, and clear privacy.</p>
-        <div class="hero-actions">
-          <a class="pill primary" href="#apps">Explore apps</a>
-          <a class="pill" href="mailto:support@shakeandbakelabs.com">Contact</a>
-        </div>
-      </section>
-
-      <section id="apps" class="section">
-        <h2>Apps</h2>
-        <p class="lead">Studio apps live on shakeandbakelabs.com (with support &amp; legal links preserved), plus other products on their own domains.</p>
-
-        <div class="grid" role="list" aria-label="Shake and Bake Labs apps">
-          <article class="card app-card" style="--acc:#e0368f" role="listitem">
-            <div class="card-inner">
-              <div class="app-head">
-                <div class="app-title">
-                  <img class="app-icon" src="/appstore-assets/volliq/icon-256.png" alt="VOLLIQ app icon" width="54" height="54" loading="lazy" decoding="async">
-                  <div>
-                    <h3>VOLLIQ</h3>
-                    <p>AI volleyball coach for young athletes.</p>
-                  </div>
-                </div>
-                <span class="tag live">Live</span>
-              </div>
-              <div class="card-actions">
-                <a class="btn primary" href="/volliq/">Open</a>
-                <a class="btn appstore" href="https://apps.apple.com/us/app/volliq/id6821212934">App Store</a>
-                <a class="btn" href="/volliq/support.html">Support</a>
-                <a class="btn" href="/volliq/privacy.html">Privacy</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card app-card" style="--acc:#1aae37" role="listitem">
-            <div class="card-inner">
-              <div class="app-head">
-                <div class="app-title">
-                  <img class="app-icon" src="/appstore-assets/honey-dinner/icon-256.png" alt="Honey, Dinner? app icon" width="54" height="54" loading="lazy" decoding="async">
-                  <div>
-                    <h3>Honey, Dinner?</h3>
-                    <p>Dinner planning + recipe import.</p>
-                  </div>
-                </div>
-                <span class="tag live">Live</span>
-              </div>
-              <div class="card-actions">
-                <a class="btn primary" href="/honeydinner/">Open</a>
-                <a class="btn appstore" href="https://apps.apple.com/us/app/honey-dinner/id6833699460">App Store</a>
-                <a class="btn" href="/honeydinner/support/">Support</a>
-                <a class="btn" href="/honeydinner/privacy/">Privacy</a>
-                <a class="btn" href="/honeydinner/terms/">Terms</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card app-card" style="--acc:#ffd400" role="listitem">
-            <div class="card-inner">
-              <div class="app-head">
-                <div class="app-title">
-                  <img class="app-icon" src="/img/favicon-512.png" alt="" width="54" height="54" loading="lazy" decoding="async">
-                  <div>
-                    <h3>SPOTTER</h3>
-                    <p>Find a spot at your gym, right now.</p>
-                  </div>
-                </div>
-                <span class="tag soon">Coming soon</span>
-              </div>
-              <div class="card-actions">
-                <a class="btn primary" href="/spotter/">Open</a>
-                <span class="tag soon" aria-label="Spotter is not yet on the App Store">Coming soon to the App Store</span>
-                <a class="btn" href="/spotter/support/">Support</a>
-                <a class="btn" href="/spotter/privacy/">Privacy</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card app-card" style="--acc:#d4af37" role="listitem">
-            <div class="card-inner">
-              <div class="app-head">
-                <div class="app-title">
-                  <img class="app-icon" src="/appstore-assets/inspo-daily/icon-256.png" alt="INSPO Daily app icon" width="54" height="54" loading="lazy" decoding="async">
-                  <div>
-                    <h3>INSPO Daily</h3>
-                    <p>Short phrases, widgets, and reminders.</p>
-                  </div>
-                </div>
-                <span class="tag live">Live</span>
-              </div>
-              <div class="card-actions">
-                <a class="btn primary" href="/inspo/">Open</a>
-                <a class="btn appstore" href="https://apps.apple.com/us/app/inspo-daily/id6826293552">App Store</a>
-                <a class="btn" href="/inspo/support.html">Support</a>
-                <a class="btn" href="/inspo/privacy.html">Privacy</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card app-card" style="--acc:#53f200" role="listitem">
-            <div class="card-inner">
-              <div class="app-head">
-                <div class="app-title">
-                  <img class="app-icon" src="/appstore-assets/pep-yeah/icon-256.png" alt="PEP YEAH app icon" width="54" height="54" loading="lazy" decoding="async">
-                  <div>
-                    <h3>PEP YEAH</h3>
-                    <p>Peptide &amp; GLP‑1 routine tracker.</p>
-                  </div>
-                </div>
-                <span class="tag live">Live</span>
-              </div>
-              <div class="card-actions">
-                <a class="btn primary" href="https://pepyeah.com" rel="noopener" target="_blank">Website</a>
-                <a class="btn appstore" href="https://apps.apple.com/us/app/pep-yeah/id6771521607" rel="noopener" target="_blank">App Store</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card app-card" style="--acc:#108040" role="listitem">
-            <div class="card-inner">
-              <div class="app-head">
-                <div class="app-title">
-                  <img class="app-icon" src="/appstore-assets/cousins-birthdays-gifts/icon-256.png" alt="COUSINS app icon" width="54" height="54" loading="lazy" decoding="async">
-                  <div>
-                    <h3>COUSINS</h3>
-                    <p>Birthdays &amp; gifts, remembered.</p>
-                  </div>
-                </div>
-                <span class="tag live">Live</span>
-              </div>
-              <div class="card-actions">
-                <a class="btn primary" href="https://cousinsai.com" rel="noopener" target="_blank">Website</a>
-                <a class="btn appstore" href="https://apps.apple.com/us/app/cousins-birthdays-gifts/id6773212380" rel="noopener" target="_blank">App Store</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card app-card" style="--acc:#fe4f17" role="listitem">
-            <div class="card-inner">
-              <div class="app-head">
-                <div class="app-title">
-                  <img class="app-icon" src="/appstore-assets/coffeesnob-list/icon-256.png" alt="CoffeeSNOB List app icon" width="54" height="54" loading="lazy" decoding="async">
-                  <div>
-                    <h3>CoffeeSNOB</h3>
-                    <p>Coffee list, tasting notes, and ratings.</p>
-                  </div>
-                </div>
-                <span class="tag live">Live</span>
-              </div>
-              <div class="card-actions">
-                <a class="btn primary" href="https://coffeesnob.com" rel="noopener" target="_blank">Website</a>
-                <a class="btn appstore" href="https://apps.apple.com/us/app/coffeesnob-list/id6782519300" rel="noopener" target="_blank">App Store</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card app-card" style="--acc:#111111" role="listitem">
-            <div class="card-inner">
-              <div class="app-head">
-                <div class="app-title">
-                  <span class="app-icon" aria-hidden="true"></span>
-                  <div>
-                    <h3>Meds AI</h3>
-                    <p>A modern meds companion.</p>
-                  </div>
-                </div>
-                <span class="tag soon">Coming soon</span>
-              </div>
-              <div class="card-actions">
-                <a class="btn primary" href="https://mymeds.site" rel="noopener" target="_blank">Website</a>
-                <span class="tag soon" aria-label="Meds AI is not yet on the App Store">Coming soon to the App Store</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="about" class="section">
-        <h2>About the studio</h2>
-        <div class="card">
-          <div class="card-inner">
-            <h3 style="margin-top:0">Small team, premium craft.</h3>
-            <p class="subtle">Shake &amp; Bake Labs is an indie iOS studio by Thamer Hannona. The goal is simple: useful products that feel calm, modern, and trustworthy — with clear support and privacy pages.</p>
+    <x-sbl>
+      <div class="sbl" style="--accent:#E8541A">
+        <!-- NAV -->
+        <header class="nav">
+          <div class="nav-inner">
+            <a class="brand" href="#top" aria-label="Shake and Bake Labs home">
+              <img src="/img/sbl-mark.png" alt="" class="brand-mark" width="120" height="30">
+              <span class="brand-name">Shake &amp; Bake Labs</span>
+            </a>
+            <nav class="nav-links" aria-label="Primary">
+              <a href="#apps">Apps</a>
+              <a href="#about">Studio</a>
+              <a href="#contact">Support</a>
+              <a class="nav-cta" href="mailto:support@shakeandbakelabs.com">Contact</a>
+            </nav>
           </div>
-        </div>
-      </section>
+        </header>
 
-      <section id="contact" class="section">
-        <h2>Contact</h2>
-        <div class="card">
-          <div class="card-inner">
-            <h3 style="margin-top:0">Need help?</h3>
-            <p class="subtle">Email <a href="mailto:support@shakeandbakelabs.com">support@shakeandbakelabs.com</a>. For the fastest reply, include the app name and your iOS version.</p>
-            <div class="card-actions">
-              <a class="btn" href="/support/">Support links</a>
-              <a class="btn" href="/privacy/">Privacy links</a>
+        <!-- HERO -->
+        <section id="top" class="hero">
+          <div class="hero-inner">
+            <div class="hero-left">
+              <div class="kicker">
+                <span class="dot" aria-hidden="true"></span>
+                Independent iOS studio · Thamer Hannona
+              </div>
+              <h1 class="hero-title">Clean, premium<br><span class="accent">iOS apps.</span></h1>
+              <p class="hero-sub">Focused tools built with obsessive attention to typography, performance and privacy. Small team, no bloat, every pixel considered.</p>
+              <div class="hero-actions">
+                <a class="btn btn-dark" href="#apps">Explore apps
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+                </a>
+                <a class="btn btn-outline" href="mailto:support@shakeandbakelabs.com">Get in touch</a>
+              </div>
+            </div>
+            <div class="hero-right" aria-hidden="true">
+              <div class="hero-tile">
+                <img src="/img/sbl-mark.png" alt="" class="hero-mark" width="200" height="50">
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <footer>
-        © 2026 Shake &amp; Bake Labs LLC · <a href="/support/">Support</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:support@shakeandbakelabs.com">support@shakeandbakelabs.com</a>
-      </footer>
-    </main>
+        <!-- TICKER -->
+        <div class="ticker" aria-hidden="true">
+          <div class="tick">
+            <span>VOLLIQ</span><span class="sep">✦</span><span>Honey, Dinner?</span><span class="sep">✦</span><span>SPOTTER</span><span class="sep">✦</span><span>INSPO Daily</span><span class="sep">✦</span><span>PEP YEAH</span><span class="sep">✦</span><span>COUSINS</span><span class="sep">✦</span><span>CoffeeSNOB</span><span class="sep">✦</span><span>Meds AI</span><span class="sep">✦</span>
+            <span>VOLLIQ</span><span class="sep">✦</span><span>Honey, Dinner?</span><span class="sep">✦</span><span>SPOTTER</span><span class="sep">✦</span><span>INSPO Daily</span><span class="sep">✦</span><span>PEP YEAH</span><span class="sep">✦</span><span>COUSINS</span><span class="sep">✦</span><span>CoffeeSNOB</span><span class="sep">✦</span><span>Meds AI</span><span class="sep">✦</span>
+          </div>
+        </div>
+
+        <!-- APPS -->
+        <section id="apps" class="apps">
+          <div class="apps-head">
+            <div class="apps-head-left">
+              <div class="section-kicker">01 — The apps</div>
+              <h2 class="section-title">Eight apps. One standard.</h2>
+            </div>
+            <div class="filters" role="group" aria-label="Filter apps">
+              <button class="chip" type="button" data-filter="all" aria-pressed="true">All 8</button>
+              <button class="chip" type="button" data-filter="live" aria-pressed="false">Live</button>
+              <button class="chip" type="button" data-filter="soon" aria-pressed="false">Coming soon</button>
+            </div>
+          </div>
+
+          <div id="apps-grid" class="apps-grid" aria-live="polite"></div>
+        </section>
+
+        <!-- STUDIO -->
+        <section id="about" class="studio">
+          <div class="studio-grid">
+            <div class="studio-left">
+              <div class="section-kicker">02 — The studio</div>
+              <h2 class="section-title">Small team,<br>premium craft.</h2>
+            </div>
+            <div class="studio-right">
+              <p class="studio-copy">Shake &amp; Bake Labs is an indie iOS studio run by Thamer Hannona — a designer with 25 years shaping cars and film vehicles, now applying the same discipline to software. The goal is simple: calm, modern, trustworthy products, with clear support and privacy for every one.</p>
+              <div class="values" role="list">
+                <div class="value" role="listitem">
+                  <div class="value-title">Typography first</div>
+                  <div class="value-sub">Hierarchy you feel before you read.</div>
+                </div>
+                <div class="value" role="listitem">
+                  <div class="value-title">Fast by default</div>
+                  <div class="value-sub">Native feel, sharp controls, real haptics.</div>
+                </div>
+                <div class="value" role="listitem">
+                  <div class="value-title">Private by design</div>
+                  <div class="value-sub">Plain-language policies for every app.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="contact">
+          <div class="contact-card">
+            <div class="contact-left">
+              <div class="section-kicker">03 — Support</div>
+              <h2 class="section-title">Need help?</h2>
+              <p class="contact-copy">Email us and include the app name and your iOS version — it gets you a faster answer.</p>
+              <div class="contact-links">
+                <a href="/support/">Support links</a>
+                <a href="/privacy/">Privacy links</a>
+              </div>
+            </div>
+            <a class="contact-email" href="mailto:support@shakeandbakelabs.com">support@shakeandbakelabs.com</a>
+          </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+          <div class="footer-inner">
+            <div class="footer-left">
+              <img src="/img/sbl-mark.png" alt="" class="footer-mark" width="88" height="22">
+              <span>© 2026 Shake &amp; Bake Labs LLC</span>
+            </div>
+            <div class="footer-links">
+              <a href="/support/">Support</a>
+              <a href="/privacy/">Privacy</a>
+              <a href="mailto:support@shakeandbakelabs.com">support@shakeandbakelabs.com</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </x-sbl>
+
+    <script src="/home.js" defer></script>
   </body>
 </html>
