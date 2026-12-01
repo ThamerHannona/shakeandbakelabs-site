@@ -25,7 +25,8 @@ const APPS = [
     iconAlt: "Honey, Dinner? app icon",
     mono: "Hd",
     appAccent: "#1AAE37",
-    cardBg: "#F7F4E6",
+    // Match the app's own page background (style.css --honey-bg)
+    cardBg: "#F4EDE0",
     cardFg: "#14110D",
     cardMuted: "#4A3F32",
     href: "/honeydinner/",

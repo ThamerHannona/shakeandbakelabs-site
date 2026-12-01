@@ -261,15 +261,17 @@ footer a:hover{text-decoration:underline}
 .muted{color:var(--muted)}
 
 /* VOLLIQ/Honey subpages keep their own light themes */
-.page-volliq,.page-honey{color-scheme:light}
+.page-volliq,.page-honey,.page-inspo{color-scheme:light}
 .page-volliq main,
-.page-honey main{
+.page-honey main,
+.page-inspo main{
   max-width:720px;
   margin:0 auto;
   padding:32px 20px 64px;
 }
 .page-volliq header,
-.page-honey header{
+.page-honey header,
+.page-inspo header{
   display:flex;
   align-items:baseline;
   justify-content:space-between;
@@ -278,7 +280,8 @@ footer a:hover{text-decoration:underline}
   margin-bottom:18px;
 }
 .page-volliq a.brand,
-.page-honey a.brand{
+.page-honey a.brand,
+.page-inspo a.brand{
   font-weight:900;
   letter-spacing:-.02em;
   text-decoration:none;
@@ -287,20 +290,23 @@ footer a:hover{text-decoration:underline}
   display:inline-block;
 }
 .page-volliq nav,
-.page-honey nav{
+.page-honey nav,
+.page-inspo nav{
   display:flex;
   gap:14px;
   flex-wrap:wrap;
 }
 .page-volliq nav a,
-.page-honey nav a{
+.page-honey nav a,
+.page-inspo nav a{
   font-weight:800;
   text-decoration:none;
   padding:6px 10px;
   border-radius:999px;
 }
 .page-volliq nav a:hover,
-.page-honey nav a:hover{
+.page-honey nav a:hover,
+.page-inspo nav a:hover{
   background:rgba(0,0,0,.06);
 }
 .page-volliq h1,
@@ -308,18 +314,24 @@ footer a:hover{text-decoration:underline}
 .page-volliq h3,
 .page-honey h1,
 .page-honey h2,
-.page-honey h3{
+.page-honey h3,
+.page-inspo h1,
+.page-inspo h2,
+.page-inspo h3{
   font-family:Oswald,"Arial Narrow",ui-sans-serif,system-ui,sans-serif;
   font-weight:600;
   letter-spacing:.02em;
   line-height:1.15;
 }
 .page-volliq h1,
-.page-honey h1{font-size:clamp(30px,7vw,44px);margin:28px 0 8px}
+.page-honey h1,
+.page-inspo h1{font-size:clamp(30px,7vw,44px);margin:28px 0 8px}
 .page-volliq h2,
-.page-honey h2{font-size:22px;margin:32px 0 10px}
+.page-honey h2,
+.page-inspo h2{font-size:22px;margin:32px 0 10px}
 .page-volliq .card,
-.page-honey .card{
+.page-honey .card,
+.page-inspo .card{
   border-radius:24px;
   padding:20px 22px;
   margin:16px 0;
@@ -327,7 +339,8 @@ footer a:hover{text-decoration:underline}
   overflow:visible;
 }
 .page-volliq details,
-.page-honey details{
+.page-honey details,
+.page-inspo details{
   background:#fff;
   border-radius:18px;
   padding:14px 18px;
@@ -335,9 +348,11 @@ footer a:hover{text-decoration:underline}
   border:0;
 }
 .page-volliq summary,
-.page-honey summary{font-weight:800}
+.page-honey summary,
+.page-inspo summary{font-weight:800}
 .page-volliq .btn,
-.page-honey .btn{
+.page-honey .btn,
+.page-inspo .btn{
   display:inline-block;
   border-radius:999px;
   padding:14px 22px;
@@ -346,7 +361,8 @@ footer a:hover{text-decoration:underline}
   border:0;
 }
 .page-volliq .btn.appstore,
-.page-honey .btn.appstore{
+.page-honey .btn.appstore,
+.page-inspo .btn.appstore{
   background:#000;
   color:#fff;
   line-height:1.1;
@@ -355,13 +371,15 @@ footer a:hover{text-decoration:underline}
   font-weight:900;
 }
 .page-volliq .btn.appstore small,
-.page-honey .btn.appstore small{
+.page-honey .btn.appstore small,
+.page-inspo .btn.appstore small{
   display:block;
   font-size:12px;
   font-weight:800;
 }
 .page-volliq .shots,
-.page-honey .shots{
+.page-honey .shots,
+.page-inspo .shots{
   display:flex;
   gap:12px;
   overflow-x:auto;
@@ -369,7 +387,8 @@ footer a:hover{text-decoration:underline}
   padding:4px 0 12px;
 }
 .page-volliq .shots img,
-.page-honey .shots img{
+.page-honey .shots img,
+.page-inspo .shots img{
   flex:0 0 auto;
   width:180px;
   height:auto;
@@ -379,18 +398,28 @@ footer a:hover{text-decoration:underline}
   border:0;
 }
 .page-volliq footer,
-.page-honey footer{
+.page-honey footer,
+.page-inspo footer{
   margin-top:48px;
   font-size:14px;
   padding-top:0;
   border-top:0;
 }
 .page-volliq footer a,
-.page-honey footer a{color:inherit}
-.page-volliq{background:#fafaf8;color:#111}
+.page-honey footer a,
+.page-inspo footer a{color:inherit}
+.page-volliq{
+  background:
+    radial-gradient(900px 520px at 15% 0%, rgba(224,54,143,.12), transparent 60%),
+    radial-gradient(900px 520px at 85% -10%, rgba(183,154,240,.18), transparent 60%),
+    linear-gradient(180deg, #fff7fb, #fafaf8);
+  color:#111;
+}
 .page-volliq a{color:var(--volliq-mag)}
 .page-volliq .brand span{color:var(--volliq-mag)}
 .page-volliq nav a{color:#111}
+.page-volliq .card{background:rgba(255,255,255,.86);backdrop-filter:blur(10px)}
+.page-volliq details{background:rgba(255,255,255,.92)}
 .page-volliq .tag{background:var(--volliq-lav);color:var(--volliq-ink);border:0}
 .page-volliq .tag.live{background:var(--volliq-mag);color:#fff;border:0}
 .page-volliq .btn.appstore{background:#000;color:#fff}
@@ -401,6 +430,22 @@ footer a:hover{text-decoration:underline}
 .page-honey .brand span{color:var(--honey-green-dark)}
 .page-honey .muted{color:var(--honey-muted)}
 .page-honey footer a{color:var(--honey-green-dark)}
+
+/* INSPO theme */
+.page-inspo{
+  background:
+    radial-gradient(900px 520px at 12% -10%, rgba(212,175,55,.18), transparent 60%),
+    radial-gradient(900px 520px at 90% 10%, rgba(10,10,10,.04), transparent 65%),
+    linear-gradient(180deg, #FFFBF1, #FFFFFF);
+  color:#111;
+}
+.page-inspo a{color:#0A0A0A}
+.page-inspo a:hover{color:#D4AF37}
+.page-inspo .brand span{color:#D4AF37}
+.page-inspo .muted{color:#6E6A63}
+.page-inspo .card{background:rgba(255,255,255,.9)}
+.page-inspo .tag{background:rgba(212,175,55,.18);border:1px solid rgba(212,175,55,.35);color:#3a3835}
+.page-inspo .tag.live{background:#D4AF37;color:#0A0A0A;border:0}
 
 /* Keep old card variants working on legacy pages */
 .card-volliq{color:var(--volliq-ink)}
