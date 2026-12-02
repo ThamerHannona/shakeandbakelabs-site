@@ -356,12 +356,8 @@ a:hover{color:var(--accent)}
   z-index:2;
   background:transparent;
   color:var(--icing-ink);
-  height:240px;
-  /* Tighten vertical rhythm: name ~16px below icon row, and ~24px above drip start. */
+  /* Icing height is content-driven (no fixed height): icon row + 16px + name + 24px + drips. */
   padding:36px 28px calc(24px + var(--drip-h));
-  display:flex;
-  flex-direction:column;
-  gap:16px;
   -webkit-mask-image:var(--icing-mask);
   mask-image:var(--icing-mask);
   -webkit-mask-size:100% 100%;
@@ -398,7 +394,7 @@ a:hover{color:var(--accent)}
 }
 :where(.apps-grid,.hub-grid) .cupcake .app-name{
   margin:0;
-  margin-top:0;
+  margin-top:16px;
   font-size:26px;
   font-weight:800;
   letter-spacing:-0.02em;
