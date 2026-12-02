@@ -346,10 +346,11 @@ a:hover{color:var(--accent)}
   --icing-mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20320%20220'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%2090%20Q6%2046%2034%2050%20Q56%208%2086%2034%20Q110%200%20136%2028%20Q160%202%20184%2028%20Q210%200%20234%2034%20Q264%208%20286%2050%20Q314%2046%20320%2090%20L320%20160%20L0%20160%20Z'%20fill='black'/%3E%3Cpath%20d='M0%200%20H320%20V20%20H301%20Q291%2020%20291%2030%20V48%20A6%206%200%200%201%20279%2048%20V30%20Q279%2020%20269%2020%20H231%20Q221%2020%20221%2030%20V36%20A6%206%200%200%201%20209%2036%20V30%20Q209%2020%20199%2020%20H166%20Q156%2020%20156%2030%20V54%20A6%206%200%200%201%20144%2054%20V30%20Q144%2020%20134%2020%20H101%20Q91%2020%2091%2030%20V40%20A6%206%200%200%201%2079%2040%20V30%20Q79%2020%2069%2020%20H46%20Q36%2020%2036%2030%20V32%20A6%206%200%200%201%2024%2032%20V30%20Q24%2020%2014%2020%20H0%20Z'%20fill='black'%20transform='translate(0%20160)'/%3E%3C/svg%3E");
   --wrapper-mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20320%20310'%20preserveAspectRatio='none'%3E%3Cpath%20d='M13%200%20H307%20L282%20300%20A10%2010%200%200%201%20272%20310%20H48%20A10%2010%200%200%201%2038%20300%20L13%200%20Z'%20fill='black'/%3E%3C/svg%3E");
   --frost-color:var(--app-accent, var(--line));
-  --icing-fg:var(--app-fg, var(--ink));
-  --wrapper-pad:26px;
-  --icing-h:220px;
-  --wrapper-overlap:22px;
+  --icing-text:var(--icing-fg, var(--app-fg, var(--ink)));
+  --wrapper-pad:32px;
+  --icing-h:232px;
+  /* Drip SVG is 60px tall; overlap wrapper by 60px so wrapper starts at the drip base (no white gap). */
+  --wrapper-overlap:60px;
   --pleat-color:rgba(0,0,0,0.18);
 
   background:transparent!important;
@@ -359,8 +360,13 @@ a:hover{color:var(--accent)}
   padding:0!important;
   overflow:visible!important;
 }
-:where(.apps-grid,.hub-grid) .app-card[style*="--app-bg:#0A0A0A"]{--pleat-color:rgba(255,255,255,0.22);--icing-fg:#0A0A0A}
-:where(.apps-grid,.hub-grid) .app-card[style*="--app-bg:#006CFF"]{--pleat-color:rgba(255,255,255,0.22);--icing-fg:#0A0A0A;--frost-color:#E6F0FF}
+:where(.apps-grid,.hub-grid) .app-card[style*="--app-bg:#0A0A0A"]{--pleat-color:rgba(255,255,255,0.22);--icing-text:#0A0A0A}
+:where(.apps-grid,.hub-grid) .app-card[style*="--app-bg:#006CFF"]{--pleat-color:rgba(255,255,255,0.22);--icing-text:#0A0A0A;--frost-color:#E6F0FF}
+/* Icing text contrast per brand (also covers static hub pages that don't set --icing-fg). */
+:where(.apps-grid,.hub-grid) .app-card[style*="--app-accent:#E0368F"]{--icing-text:#FFFFFF}
+:where(.apps-grid,.hub-grid) .app-card[style*="--app-accent:#1AAE37"]{--icing-text:#FFFFFF}
+:where(.apps-grid,.hub-grid) .app-card[style*="--app-accent:#108040"]{--icing-text:#FFFFFF}
+:where(.apps-grid,.hub-grid) .app-card[style*="--app-accent:#FE4F17"]{--icing-text:#FFFFFF}
 
 :where(.apps-grid,.hub-grid) .app-card::before,
 :where(.apps-grid,.hub-grid) .app-card::after{
@@ -371,8 +377,10 @@ a:hover{color:var(--accent)}
   position:relative;
   height:var(--icing-h);
   margin:0;
-  padding:28px var(--wrapper-pad) 34px;
-  color:var(--icing-fg);
+  /* Keep icon/badge/name fully inside the frosting silhouette (avoid lobe bumps). */
+  padding:52px calc(var(--wrapper-pad) + 8px) 40px;
+  color:var(--icing-text);
+  z-index:2;
 }
 :where(.apps-grid,.hub-grid) .app-card .cupcake-icing::before{
   content:"";
@@ -402,21 +410,41 @@ a:hover{color:var(--accent)}
   font-size:26px;
   font-weight:800;
   letter-spacing:-0.02em;
+  text-shadow:0 1px 0 rgba(0,0,0,0.06);
+}
+:where(.apps-grid,.hub-grid) .app-card[style*="--icing-fg:#FFFFFF"] .cupcake-icing h3,
+:where(.apps-grid,.hub-grid) .app-card[style*="--app-accent:#E0368F"] .cupcake-icing h3,
+:where(.apps-grid,.hub-grid) .app-card[style*="--app-accent:#1AAE37"] .cupcake-icing h3,
+:where(.apps-grid,.hub-grid) .app-card[style*="--app-accent:#108040"] .cupcake-icing h3,
+:where(.apps-grid,.hub-grid) .app-card[style*="--app-accent:#FE4F17"] .cupcake-icing h3{
+  text-shadow:0 1px 0 rgba(0,0,0,0.18);
+}
+
+/* Badge legibility on light icings (Spotter yellow icing, Meds light icing, etc.) */
+:where(.apps-grid,.hub-grid) .app-card .cupcake-icing .status{
+  border:1px solid rgba(10,10,10,0.12);
+  box-shadow:0 6px 18px rgba(10,10,10,0.10);
+}
+:where(.apps-grid,.hub-grid) .app-card .cupcake-icing .status.soon{
+  background:rgba(10,10,10,0.82);
+  border-color:rgba(10,10,10,0.18);
+  color:rgba(255,255,255,0.92);
 }
 
 :where(.apps-grid,.hub-grid) .app-card .cupcake-wrapper{
   position:relative;
-  width:92%;
+  width:94%;
   margin:calc(-1 * var(--wrapper-overlap)) auto 0;
-  padding:34px var(--wrapper-pad) 28px;
+  padding:34px var(--wrapper-pad) 30px;
   color:var(--app-fg, var(--ink));
+  z-index:1;
 }
 :where(.apps-grid,.hub-grid) .app-card .cupcake-wrapper::before{
   content:"";
   position:absolute;
   inset:0;
   background:
-    repeating-linear-gradient(105deg, var(--pleat-color) 0 2px, transparent 2px 16px),
+    repeating-linear-gradient(90deg, var(--pleat-color) 0 2px, transparent 2px 18px),
     var(--app-bg, #FFFFFF);
   -webkit-mask-image:var(--wrapper-mask);
   mask-image:var(--wrapper-mask);
@@ -442,9 +470,13 @@ a:hover{color:var(--accent)}
 :where(.apps-grid,.hub-grid) .app-card .cupcake-wrapper .app-actions{
   border-top:1px solid color-mix(in srgb, var(--app-fg, #0A0A0A) 12%, transparent);
   padding-top:18px;
+  gap:12px;
+}
+:where(.apps-grid,.hub-grid) .app-card .cupcake-wrapper .app-actions .btn{
+  flex:1 1 116px;
 }
 
 @media (max-width: 420px){
-  :where(.apps-grid,.hub-grid) .app-card{--wrapper-pad:20px}
-  :where(.apps-grid,.hub-grid) .app-card .cupcake-wrapper{width:94%}
+  :where(.apps-grid,.hub-grid) .app-card{--wrapper-pad:22px}
+  :where(.apps-grid,.hub-grid) .app-card .cupcake-wrapper{width:96%}
 }
