@@ -60,10 +60,11 @@ a:hover{color:var(--accent)}
   display:flex;
   width:max-content;
   will-change:transform;
-  animation:sbl-marquee 38s linear infinite;
+  animation:sbl-marquee 28s linear infinite;
 }
-.ticker:hover .ticker-track{animation-play-state:paused}
-.ticker-track:active{animation-play-state:paused}
+@media (hover:hover) and (pointer:fine){
+  .ticker:hover .ticker-track{animation-play-state:paused}
+}
 .tick-group{
   display:flex;
   gap:56px;
@@ -84,7 +85,7 @@ a:hover{color:var(--accent)}
   transform:translateY(3px);
 }
 @media (prefers-reduced-motion: reduce){
-  .ticker-track{animation:none;transform:none}
+  .ticker-track{animation-duration:70s}
 }
 
 /* APPS */
