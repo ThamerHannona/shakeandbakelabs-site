@@ -7,10 +7,10 @@
   --panel:#F7F6F3;
   --paper:#FFFFFF;
 
-  /* Frosting drip masks (SVG alpha shapes). */
-  --drip-mask-1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 80'%3E%3Cpath fill='black' d='M0 0H1000V28C950 28 950 58 890 58C830 58 835 34 770 34C705 34 710 68 645 68C580 68 590 40 520 40C450 40 450 62 390 62C330 62 340 32 280 32C220 32 220 54 165 54C110 54 120 34 70 34C25 34 20 28 0 28Z'/%3E%3C/svg%3E");
-  --drip-mask-2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 80'%3E%3Cpath fill='black' d='M0 0H1000V26C965 26 965 48 920 48C875 48 880 36 840 36C790 36 790 62 735 62C685 62 690 34 635 34C575 34 580 66 515 66C455 66 460 38 400 38C340 38 345 58 285 58C235 58 235 30 190 30C135 30 140 52 90 52C45 52 35 26 0 26Z'/%3E%3C/svg%3E");
-  --drip-mask-3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 80'%3E%3Cpath fill='black' d='M0 0H1000V30C960 30 960 64 900 64C850 64 855 36 800 36C745 36 745 56 695 56C635 56 640 38 585 38C530 38 530 68 470 68C420 68 425 40 365 40C300 40 310 62 245 62C195 62 200 34 150 34C105 34 100 54 60 54C25 54 25 30 0 30Z'/%3E%3C/svg%3E");
+  /* Frosting drip masks (SVG alpha shapes): ~16px band + 4–6 connected rounded drips. */
+  --drip-mask-1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 80'%3E%3Cpath fill='white' d='M0 0 V18 C20 18 30 22 60 20 C70 20 75 52 100 52 C125 52 130 20 140 20 C160 20 180 16 240 18 C255 18 260 74 295 74 C330 74 335 18 350 18 C380 18 400 22 440 20 C455 20 460 64 485 64 C510 64 515 20 530 20 C560 20 590 16 630 18 C650 18 660 78 690 78 C720 78 730 18 750 18 C780 18 800 22 840 20 C850 20 860 58 880 58 C900 58 910 20 920 20 C950 20 970 16 1000 18 V0 H0 Z'/%3E%3C/svg%3E");
+  --drip-mask-2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 80'%3E%3Cpath fill='white' d='M0 0 V18 C25 18 45 22 90 20 C100 20 108 56 132 56 C156 56 164 20 174 20 C200 20 228 16 260 18 C275 18 284 78 320 78 C356 78 365 18 380 18 C410 18 432 22 470 20 C482 20 490 66 515 66 C540 66 548 20 560 20 C590 20 612 16 650 18 C662 18 668 60 690 60 C712 60 718 18 730 18 C760 18 790 22 830 20 C842 20 852 74 885 74 C918 74 928 20 940 20 C965 20 980 18 1000 18 V0 H0 Z'/%3E%3C/svg%3E");
+  --drip-mask-3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 80'%3E%3Cpath fill='white' d='M0 0 V18 C20 18 40 22 70 20 C84 20 92 78 125 78 C158 78 166 20 180 20 C210 20 232 16 270 18 C282 18 290 56 312 56 C334 56 342 18 354 18 C390 18 420 22 455 20 C470 20 478 74 510 74 C542 74 550 20 565 20 C600 20 630 16 665 18 C677 18 686 62 710 62 C734 62 742 18 754 18 C790 18 820 22 850 20 C862 20 872 58 892 58 C912 58 922 20 934 20 C960 20 980 18 1000 18 V0 H0 Z'/%3E%3C/svg%3E");
 }
 
 body{margin:0;background:#fff;color:var(--ink);font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif}
@@ -121,7 +121,9 @@ a:hover{color:var(--accent)}
     );
   border:1px solid var(--line);
   border-radius:24px;
-  padding:38px 28px 28px;
+  --drip-h:72px;
+  --frost-color:var(--app-accent, var(--line));
+  padding:calc(28px + var(--drip-h)) 28px 28px;
   display:flex;
   flex-direction:column;
   gap:22px;
@@ -129,14 +131,15 @@ a:hover{color:var(--accent)}
   position:relative;
   color:var(--app-fg, var(--ink));
 }
+.app-card[style*="--app-bg:#006CFF"]{--frost-color:#E6F0FF}
 .app-card::before{
   content:"";
   position:absolute;
   left:0;
   right:0;
   top:0;
-  height:34px;
-  background:var(--app-accent, var(--line));
+  height:var(--drip-h);
+  background:var(--frost-color);
   border-radius:24px 24px 0 0;
   pointer-events:none;
   -webkit-mask-repeat:no-repeat;
