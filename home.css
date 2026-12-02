@@ -337,12 +337,10 @@ a:hover{color:var(--accent)}
   background:transparent;
   border:0;
   padding:0;
-  filter:drop-shadow(0 18px 44px rgba(10,10,10,0.12));
   transition:transform .2s ease, filter .2s ease;
 }
 :where(.apps-grid,.hub-grid) .cupcake:hover{
   transform:translateY(-2px);
-  filter:drop-shadow(0 26px 60px rgba(10,10,10,0.14));
 }
 
 /* More visible pleats on dark liners */
@@ -356,13 +354,14 @@ a:hover{color:var(--accent)}
   --icing-mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20320%20240'%20preserveAspectRatio='none'%3E%3Cpath%20fill='black'%20d='M0%2054%20C8%2014%2044%200%2070%2030%20C90%200%20118%200%20140%2030%20C160%2010%20180%2010%20200%2030%20C222%200%20250%200%20270%2030%20C296%200%20312%2014%20320%2054%20L320%20200%20V214.815%20H301%20Q291%20214.815%20291%20222.222%20V235.556%20A4.444%204.444%200%200%201%20279%20235.556%20V222.222%20Q279%20214.815%20269%20214.815%20H231%20Q221%20214.815%20221%20222.222%20V226.667%20A4.444%204.444%200%200%201%20209%20226.667%20V222.222%20Q209%20214.815%20199%20214.815%20H166%20Q156%20214.815%20156%20222.222%20V240%20A4.444%204.444%200%200%201%20144%20240%20V222.222%20Q144%20214.815%20134%20214.815%20H101%20Q91%20214.815%2091%20222.222%20V229.63%20A4.444%204.444%200%200%201%2079%20229.63%20V222.222%20Q79%20214.815%2069%20214.815%20H46%20Q36%20214.815%2036%20222.222%20V223.704%20A4.444%204.444%200%200%201%2024%20223.704%20V222.222%20Q24%20214.815%2014%20214.815%20H0%20V200%20L0%2054%20Z'/%3E%3C/svg%3E");
   position:relative;
   z-index:2;
-  background:var(--frost);
+  background:transparent;
   color:var(--icing-ink);
   height:240px;
-  padding:36px 28px calc(28px + var(--drip-h));
+  /* Tighten vertical rhythm: name ~16px below icon row, and ~24px above drip start. */
+  padding:36px 28px calc(24px + var(--drip-h));
   display:flex;
   flex-direction:column;
-  gap:22px;
+  gap:16px;
   -webkit-mask-image:var(--icing-mask);
   mask-image:var(--icing-mask);
   -webkit-mask-size:100% 100%;
@@ -372,6 +371,24 @@ a:hover{color:var(--accent)}
   -webkit-mask-position:center;
   mask-position:center;
 }
+:where(.apps-grid,.hub-grid) .cupcake .icing::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:var(--frost);
+  -webkit-mask-image:var(--icing-mask);
+  mask-image:var(--icing-mask);
+  -webkit-mask-size:100% 100%;
+  mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-position:center;
+  mask-position:center;
+  z-index:0;
+  pointer-events:none;
+  filter:drop-shadow(0 10px 24px rgba(10,10,10,0.12));
+}
+:where(.apps-grid,.hub-grid) .cupcake .icing > *{position:relative;z-index:1}
 
 :where(.apps-grid,.hub-grid) .cupcake .app-top{
   display:flex;
@@ -381,7 +398,7 @@ a:hover{color:var(--accent)}
 }
 :where(.apps-grid,.hub-grid) .cupcake .app-name{
   margin:0;
-  margin-top:auto;
+  margin-top:0;
   font-size:26px;
   font-weight:800;
   letter-spacing:-0.02em;
@@ -393,13 +410,24 @@ a:hover{color:var(--accent)}
   width:100%;
   margin-top:calc(-1 * var(--drip-h));
   padding:56px 16% 24px;
-  background:
-    repeating-linear-gradient(90deg, var(--pleat-color) 0 1px, transparent 1px 18px),
-    var(--card-tint);
+  background:transparent;
   clip-path:polygon(3% 0, 97% 0, 90% 100%, 10% 100%);
   color:var(--app-fg, var(--ink));
   box-sizing:border-box;
 }
+:where(.apps-grid,.hub-grid) .cupcake .liner::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(90deg, var(--pleat-color) 0 1px, transparent 1px 18px),
+    var(--card-tint);
+  clip-path:polygon(3% 0, 97% 0, 90% 100%, 10% 100%);
+  z-index:0;
+  pointer-events:none;
+  filter:drop-shadow(0 18px 44px rgba(10,10,10,0.14));
+}
+:where(.apps-grid,.hub-grid) .cupcake .liner > *{position:relative;z-index:1}
 
 :where(.apps-grid,.hub-grid) .cupcake .app-desc{
   margin:0 0 16px;
@@ -420,6 +448,13 @@ a:hover{color:var(--accent)}
 :where(.apps-grid,.hub-grid) .cupcake .app-actions .btn{
   flex:0 0 auto;
   width:auto;
+}
+
+/* Ensure icons render at full opacity and are not affected by any masking/shadows. */
+:where(.apps-grid,.hub-grid) .cupcake .app-icon{
+  opacity:1 !important;
+  filter:none !important;
+  mix-blend-mode:normal !important;
 }
 
 /* Badge legibility on light icings */

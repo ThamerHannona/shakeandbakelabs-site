@@ -108,7 +108,7 @@ const APPS = [
     name: "SPOTTER",
     desc: "Find someone to spot you at the gym, right now.",
     live: false,
-    icon: "/spotter/brand/spotter-icon-1024.png",
+    icon: "/spotter/brand/spotter-icon-256.png",
     iconAlt: "Spotter app icon",
     mono: "Sp",
     appAccent: "#FFD426",
@@ -125,7 +125,7 @@ const APPS = [
     name: "Meds AI: Medication Tracker",
     desc: "A modern, calm companion for your medications.",
     live: false,
-    icon: "/img/meds-ai-icon-1024.png",
+    icon: "/img/meds-ai-icon-256.png",
     iconAlt: "Meds AI app icon",
     mono: "Md",
     appAccent: "#006CFF",
@@ -162,7 +162,7 @@ function cardForApp(app) {
   const statusClass = app.live ? "status live" : "status soon";
 
   const iconNode = app.icon
-    ? el("img", { src: app.icon, alt: app.iconAlt || "", class: "app-icon", loading: "lazy", decoding: "async" })
+    ? el("img", { src: app.icon, alt: app.iconAlt || "", class: "app-icon", loading: "eager", decoding: "async", fetchpriority: "high" })
     : el("div", { class: "app-fallback", "aria-hidden": "true", text: app.mono || "" });
 
   const actions = el("div", { class: "app-actions", role: "group", "aria-label": `${app.name} actions` }, []);
