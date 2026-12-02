@@ -185,6 +185,24 @@ function cardForApp(app) {
   if (app.privacyHref) actions.appendChild(el("a", { href: app.privacyHref, class: "btn btn-ghost", text: "Privacy" }));
   if (app.termsHref) actions.appendChild(el("a", { href: app.termsHref, class: "btn btn-ghost", text: "Terms" }));
 
+  const icing = el(
+    "div",
+    { class: "cupcake-icing" },
+    [
+      el("div", { class: "app-top" }, [iconNode, el("span", { class: statusClass, text: status })]),
+      el("h3", { text: app.name }),
+    ]
+  );
+
+  const wrapper = el(
+    "div",
+    { class: "cupcake-wrapper" },
+    [
+      el("p", { class: "app-desc", text: app.desc }),
+      actions,
+    ]
+  );
+
   const article = el(
     "article",
     {
@@ -196,11 +214,7 @@ function cardForApp(app) {
         `--app-muted:${app.cardMuted || "#5E5B55"}`,
       ].join(";"),
     },
-    [
-    el("div", { class: "app-top" }, [iconNode, el("span", { class: statusClass, text: status })]),
-    el("div", { class: "app-mid" }, [el("h3", { text: app.name }), el("p", { text: app.desc })]),
-      actions,
-    ]
+    [icing, wrapper]
   );
 
   article.dataset.live = app.live ? "true" : "false";
