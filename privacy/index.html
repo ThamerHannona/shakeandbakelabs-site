@@ -8,69 +8,115 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/home.css">
   </head>
   <body>
-    <main>
-      <header class="sb-top">
-        <a class="sb-brand" href="/" aria-label="Shake and Bake Labs home">
-          <span class="sb-brand-mark" aria-hidden="true"></span>
-          <span>Shake &amp; Bake Labs</span>
-        </a>
-        <nav class="sb-nav" aria-label="Primary">
-          <a href="/#apps">Apps</a>
-          <a href="/support/">Support</a>
-          <a href="mailto:support@shakeandbakelabs.com">Email</a>
-        </nav>
-      </header>
+    <x-sbl>
+      <div class="sbl" style="--accent:#E8541A">
+        <header class="nav">
+          <div class="nav-inner">
+            <a class="brand" href="/" aria-label="Shake and Bake Labs home">
+              <img src="/img/sbl-mark.png" alt="" class="brand-mark" width="30" height="30">
+              <span class="brand-name">Shake &amp; Bake Labs</span>
+            </a>
+            <nav class="nav-links" aria-label="Primary">
+              <a href="/#apps">Apps</a>
+              <a href="/support/">Support</a>
+              <a class="nav-cta" href="mailto:support@shakeandbakelabs.com">Email</a>
+            </nav>
+          </div>
+        </header>
 
-      <section class="hero" style="padding-bottom:0">
-        <h1>Privacy</h1>
-        <p>Each app has its own privacy policy. Use the links below.</p>
-      </section>
+        <section class="hub">
+          <div class="hub-head">
+            <div class="hub-left">
+              <div class="section-kicker">Privacy</div>
+              <h1 class="section-title">Plain-language policies.</h1>
+              <p class="hub-sub">Each app has its own privacy policy. Use the links below.</p>
+            </div>
+          </div>
 
-      <section class="section">
-        <h2>Privacy policies</h2>
-        <div class="grid" role="list">
-          <article class="card mini" role="listitem">
-            <div class="card-inner">
-              <div>
+          <div class="hub-grid" role="list">
+            <article class="app-card card" role="listitem" style="--app-accent:#E0368F;--app-bg:#FFF7FB;--app-fg:#0A0A0A;--app-muted:#5E5B55;">
+              <div class="app-top">
+                <img class="app-icon" src="/appstore-assets/volliq/icon-256.png" alt="VOLLIQ app icon" width="64" height="64" loading="lazy" decoding="async">
+                <span class="status live">Live</span>
+              </div>
+              <div class="app-mid">
                 <h3>VOLLIQ</h3>
-                <p class="subtle"><a href="/volliq/privacy.html">Privacy policy</a></p>
+                <p>Privacy for VOLLIQ.</p>
               </div>
-            </div>
-          </article>
-          <article class="card mini" role="listitem">
-            <div class="card-inner">
-              <div>
-                <h3>Honey, Dinner?</h3>
-                <p class="subtle"><a href="/honeydinner/privacy/">Privacy policy</a> · <a href="/honeydinner/terms/">Terms</a></p>
+              <div class="app-actions" aria-label="VOLLIQ links">
+                <a class="btn btn-primary" href="/volliq/privacy.html">Privacy</a>
+                <a class="btn btn-ghost" href="/volliq/support.html">Support</a>
               </div>
-            </div>
-          </article>
-          <article class="card mini" role="listitem">
-            <div class="card-inner">
-              <div>
-                <h3>SPOTTER</h3>
-                <p class="subtle"><a href="/spotter/privacy/">Privacy policy</a></p>
-              </div>
-            </div>
-          </article>
-          <article class="card mini" role="listitem">
-            <div class="card-inner">
-              <div>
-                <h3>INSPO Daily</h3>
-                <p class="subtle"><a href="/inspo/privacy.html">Privacy policy</a></p>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
+            </article>
 
-      <footer>
-        © 2026 Shake &amp; Bake Labs LLC · <a href="/support/">Support</a> · <a href="mailto:support@shakeandbakelabs.com">support@shakeandbakelabs.com</a>
-      </footer>
-    </main>
+            <article class="app-card card" role="listitem" style="--app-accent:#1AAE37;--app-bg:#F4EDE0;--app-fg:#14110D;--app-muted:#4A3F32;">
+              <div class="app-top">
+                <img class="app-icon" src="/appstore-assets/honey-dinner/icon-256.png" alt="Honey, Dinner? app icon" width="64" height="64" loading="lazy" decoding="async">
+                <span class="status live">Live</span>
+              </div>
+              <div class="app-mid">
+                <h3>Honey, Dinner?</h3>
+                <p>Privacy and terms for Honey, Dinner?</p>
+              </div>
+              <div class="app-actions" aria-label="Honey, Dinner? links">
+                <a class="btn btn-primary" href="/honeydinner/privacy/">Privacy</a>
+                <a class="btn btn-ghost" href="/honeydinner/terms/">Terms</a>
+                <a class="btn btn-ghost" href="/honeydinner/support/">Support</a>
+              </div>
+            </article>
+
+            <article class="app-card card" role="listitem" style="--app-accent:#FFD426;--app-bg:#0A0A0A;--app-fg:#FFFFFF;--app-muted:#8C8C8C;">
+              <div class="app-top">
+                <img class="app-icon" src="/spotter/brand/spotter-icon-1024.png" alt="Spotter app icon" width="64" height="64" loading="lazy" decoding="async">
+                <span class="status soon">Coming soon</span>
+              </div>
+              <div class="app-mid">
+                <h3>SPOTTER</h3>
+                <p>Privacy for SPOTTER.</p>
+              </div>
+              <div class="app-actions" aria-label="Spotter links">
+                <a class="btn btn-primary" href="/spotter/privacy/">Privacy</a>
+                <a class="btn btn-ghost" href="/spotter/support/">Support</a>
+              </div>
+            </article>
+
+            <article class="app-card card" role="listitem" style="--app-accent:#D4AF37;--app-bg:#FFFBF1;--app-fg:#0A0A0A;--app-muted:#5E5B55;">
+              <div class="app-top">
+                <img class="app-icon" src="/appstore-assets/inspo-daily/icon-256.png" alt="INSPO Daily app icon" width="64" height="64" loading="lazy" decoding="async">
+                <span class="status live">Live</span>
+              </div>
+              <div class="app-mid">
+                <h3>INSPO Daily</h3>
+                <p>Privacy for INSPO Daily.</p>
+              </div>
+              <div class="app-actions" aria-label="INSPO Daily links">
+                <a class="btn btn-primary" href="/inspo/privacy.html">Privacy</a>
+                <a class="btn btn-ghost" href="/inspo/support.html">Support</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <div class="footer-inner">
+            <div class="footer-left">
+              <img src="/img/sbl-lockup.png" alt="Shake &amp; Bake Labs LLC" class="footer-lockup" width="220" height="73">
+              <span>© 2026 Shake &amp; Bake Labs LLC</span>
+            </div>
+            <div class="footer-links">
+              <a href="/support/">Support</a>
+              <a href="mailto:support@shakeandbakelabs.com">support@shakeandbakelabs.com</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </x-sbl>
   </body>
 </html>
 

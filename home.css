@@ -12,15 +12,16 @@ body{margin:0;background:#fff;color:var(--ink);font-family:"Inter Tight","Helvet
 a{color:var(--ink);text-decoration:none}
 a:hover{color:var(--accent)}
 
-.tick{display:flex;gap:56px;white-space:nowrap;animation:sbl-scroll 38s linear infinite}
-@keyframes sbl-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion: reduce){.tick{animation:none}}
+@keyframes sbl-marquee{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-50%,0,0)}
+}
 
 .card{transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
 .card:hover{border-color:#D9D6D0 !important;transform:translateY(-2px);box-shadow:0 12px 32px rgba(10,10,10,0.06)}
 .chip{transition:background .15s ease,color .15s ease}
 
-.sbl{min-height:3300px;background:#fff;color:var(--ink)}
+.sbl{min-height:100vh;background:#fff;color:var(--ink)}
 
 /* NAV */
 .nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -55,8 +56,36 @@ a:hover{color:var(--accent)}
 
 /* TICKER */
 .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:22px 0}
-.tick{font-size:28px;font-weight:600;letter-spacing:-0.5px;color:#CFCBC4}
-.sep{color:var(--accent)}
+.ticker-track{
+  display:flex;
+  width:max-content;
+  will-change:transform;
+  animation:sbl-marquee 38s linear infinite;
+}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track:active{animation-play-state:paused}
+.tick-group{
+  display:flex;
+  gap:56px;
+  align-items:center;
+  white-space:nowrap;
+  flex:0 0 auto;
+  font-size:28px;
+  font-weight:600;
+  letter-spacing:-0.5px;
+  color:#CFCBC4;
+}
+.sep{
+  display:inline-block;
+  width:30px;
+  height:30px;
+  background:url("/img/sbl-mark-line-orange.png") center/contain no-repeat;
+  flex:0 0 auto;
+  transform:translateY(3px);
+}
+@media (prefers-reduced-motion: reduce){
+  .ticker-track{animation:none;transform:none}
+}
 
 /* APPS */
 .apps{max-width:1240px;margin:0 auto;padding:120px 32px 80px;display:flex;flex-direction:column;gap:48px}
@@ -71,6 +100,13 @@ a:hover{color:var(--accent)}
 .chip[aria-pressed="true"]:hover{background:var(--ink)}
 
 .apps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:16px}
+
+/* HUB PAGES (Support / Privacy) */
+.hub{max-width:1240px;margin:0 auto;padding:96px 32px 80px;display:flex;flex-direction:column;gap:32px}
+.hub-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.hub-left{max-width:780px;display:flex;flex-direction:column;gap:16px}
+.hub-sub{margin:0;font-size:18px;line-height:1.55;color:var(--muted);max-width:72ch}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
 .app-card{
   background:
     linear-gradient(180deg,

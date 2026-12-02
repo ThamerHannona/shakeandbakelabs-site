@@ -77,8 +77,8 @@ main{max-width:var(--max);margin:0 auto;padding:34px var(--pad) 92px}
   width:28px;height:28px;border-radius:10px;
   border:1px solid var(--hair2);
   background:
-    radial-gradient(10px 10px at 30% 35%, rgba(11,12,15,.10), transparent 60%),
-    linear-gradient(180deg, rgba(11,12,15,.06), rgba(11,12,15,.02));
+    url("/img/sbl-mark.png") center/contain no-repeat,
+    linear-gradient(180deg, rgba(11,12,15,.02), rgba(11,12,15,.00));
 }
 .sb-brand span{
   font-weight:860;
@@ -289,6 +289,19 @@ footer a:hover{text-decoration:underline}
   color:inherit;
   display:inline-block;
 }
+.page-inspo a.brand.brand-with-icon{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.page-inspo .brand-icon{
+  width:30px;
+  height:30px;
+  border-radius:8px;
+  flex:0 0 auto;
+  box-shadow:0 0 0 1px rgba(0,0,0,.10), 0 8px 18px -14px rgba(0,0,0,.28);
+}
+.page-inspo .brand-text{display:inline-block}
 .page-volliq nav,
 .page-honey nav,
 .page-inspo nav{
