@@ -114,13 +114,20 @@ a:hover{color:var(--accent)}
 .hub-sub{margin:0;font-size:18px;line-height:1.55;color:var(--muted);max-width:72ch}
 .hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
 .app-card{
-  background:
+  --cupcake-mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20320%20400'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%2028%20A28%2028%200%200%201%2028%200%20Q44.5%200%2061%2010%20Q77.5%2010%2094%200%20Q110.5%200%20127%2010%20Q143.5%2010%20160%200%20Q176.5%200%20193%2010%20Q209.5%2010%20226%200%20Q242.5%200%20259%2010%20Q275.5%2010%20292%200%20A28%2028%200%200%201%20320%2028%20L320%20220%20L310%20386%20A14%2014%200%200%201%20296%20400%20L24%20400%20A14%2014%200%200%201%2010%20386%20L0%20220%20L0%2028%20Z'%20fill='black'/%3E%3C/svg%3E");
+  --pleat-ink:color-mix(in srgb, var(--app-bg, #FFFFFF) 72%, #000);
+  --pleat-line:color-mix(in srgb, var(--pleat-ink) 9%, transparent);
+  background-image:
+    repeating-linear-gradient(90deg, var(--pleat-line) 0 1px, transparent 1px 14px),
     linear-gradient(180deg,
       color-mix(in srgb, var(--app-accent, #EEECE8) 6%, var(--app-bg, #FFFFFF)),
       var(--app-bg, #FFFFFF)
     );
+  background-repeat:no-repeat,no-repeat;
+  background-position:bottom,0 0;
+  background-size:100% 45%,100% 100%;
   border:1px solid var(--line);
-  border-radius:24px;
+  border-radius:28px 28px 14px 14px;
   --frost-color:var(--app-accent, var(--line));
   overflow:hidden;
   padding:calc(28px + 60px) 28px 28px;
@@ -130,6 +137,14 @@ a:hover{color:var(--accent)}
   min-height:260px;
   position:relative;
   color:var(--app-fg, var(--ink));
+  -webkit-mask-image:var(--cupcake-mask);
+  mask-image:var(--cupcake-mask);
+  -webkit-mask-size:100% 100%;
+  mask-size:100% 100%;
+  -webkit-mask-position:center;
+  mask-position:center;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
 }
 .app-card[style*="--app-bg:#006CFF"]{--frost-color:#E6F0FF}
 .app-card::before{
@@ -216,9 +231,13 @@ a:hover{color:var(--accent)}
 .app-card[style*="--app-bg:#0A0A0A"],
 .app-card[style*="--app-bg:#006CFF"]{
   border-color:rgba(255,255,255,.14);
-  background:
+  background-image:
+    repeating-linear-gradient(90deg, var(--pleat-line) 0 1px, transparent 1px 14px),
     radial-gradient(400px 220px at 12% 0%, color-mix(in srgb, var(--app-accent) 28%, transparent), transparent 60%),
     linear-gradient(180deg, color-mix(in srgb, var(--app-bg) 92%, #000), var(--app-bg));
+  background-repeat:no-repeat,no-repeat,no-repeat;
+  background-position:bottom,0 0,0 0;
+  background-size:100% 45%,100% 100%,100% 100%;
 }
 .app-card[style*="--app-bg:#0A0A0A"] .status.soon,
 .app-card[style*="--app-bg:#006CFF"] .status.soon{
