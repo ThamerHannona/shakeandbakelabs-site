@@ -6,6 +6,11 @@
   --line:#EEECE8;
   --panel:#F7F6F3;
   --paper:#FFFFFF;
+
+  /* Frosting drip masks (single path, no seams): 22px cap + 5 connected teardrop drips (14–30px). */
+  --drip-mask-1:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201000%2054'%3E%3Cpath%20fill='white'%20d='M0,0H1000V22H0Z%20M106.50,21.00H133.50A1.50,1.50%200%200%201%20135.00,22.50V22.50A1.50,1.50%200%200%201%20133.50,24.00H106.50A1.50,1.50%200%200%201%20105.00,22.50V22.50A1.50,1.50%200%200%201%20106.50,21.00Z%20M126.00,29.00A6.00,6.00%200%201%200%20114.00,29.00A6.00,6.00%200%201%200%20126.00,29.00Z%20M306.50,21.00H333.50A2.50,2.50%200%200%201%20336.00,23.50V23.50A2.50,2.50%200%200%201%20333.50,26.00H306.50A2.50,2.50%200%200%201%20304.00,23.50V23.50A2.50,2.50%200%200%201%20306.50,21.00Z%20M327.00,32.00A7.00,7.00%200%201%200%20313.00,32.00A7.00,7.00%200%201%200%20327.00,32.00Z%20M506.50,21.00H533.50A3.50,3.50%200%200%201%20537.00,24.50V24.50A3.50,3.50%200%200%201%20533.50,28.00H506.50A3.50,3.50%200%200%201%20503.00,24.50V24.50A3.50,3.50%200%200%201%20506.50,21.00Z%20M529.00,36.00A9.00,9.00%200%201%200%20511.00,36.00A9.00,9.00%200%201%200%20529.00,36.00Z%20M683.50,21.00H716.50A3.50,3.50%200%200%201%20720.00,24.50V24.50A3.50,3.50%200%200%201%20716.50,28.00H683.50A3.50,3.50%200%200%201%20680.00,24.50V24.50A3.50,3.50%200%200%201%20683.50,21.00Z%20M712.00,39.00A12.00,12.00%200%201%200%20688.00,39.00A12.00,12.00%200%201%200%20712.00,39.00Z%20M885.50,21.00H914.50A2.50,2.50%200%200%201%20917.00,23.50V23.50A2.50,2.50%200%200%201%20914.50,26.00H885.50A2.50,2.50%200%200%201%20883.00,23.50V23.50A2.50,2.50%200%200%201%20885.50,21.00Z%20M908.00,33.00A8.00,8.00%200%201%200%20892.00,33.00A8.00,8.00%200%201%200%20908.00,33.00Z'/%3E%3C/svg%3E");
+  --drip-mask-2:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201000%2054'%3E%3Cpath%20fill='white'%20d='M0,0H1000V22H0Z%20M125.50,21.00H154.50A2.50,2.50%200%200%201%20157.00,23.50V23.50A2.50,2.50%200%200%201%20154.50,26.00H125.50A2.50,2.50%200%200%201%20123.00,23.50V23.50A2.50,2.50%200%200%201%20125.50,21.00Z%20M148.00,33.00A8.00,8.00%200%201%200%20132.00,33.00A8.00,8.00%200%201%200%20148.00,33.00Z%20M326.50,21.00H353.50A1.50,1.50%200%200%201%20355.00,22.50V22.50A1.50,1.50%200%200%201%20353.50,24.00H326.50A1.50,1.50%200%200%201%20325.00,22.50V22.50A1.50,1.50%200%200%201%20326.50,21.00Z%20M346.00,29.00A6.00,6.00%200%201%200%20334.00,29.00A6.00,6.00%200%201%200%20346.00,29.00Z%20M543.50,21.00H576.50A3.50,3.50%200%200%201%20580.00,24.50V24.50A3.50,3.50%200%200%201%20576.50,28.00H543.50A3.50,3.50%200%200%201%20540.00,24.50V24.50A3.50,3.50%200%200%201%20543.50,21.00Z%20M572.00,39.00A12.00,12.00%200%201%200%20548.00,39.00A12.00,12.00%200%201%200%20572.00,39.00Z%20M746.50,21.00H773.50A2.50,2.50%200%200%201%20776.00,23.50V23.50A2.50,2.50%200%200%201%20773.50,26.00H746.50A2.50,2.50%200%200%201%20744.00,23.50V23.50A2.50,2.50%200%200%201%20746.50,21.00Z%20M767.00,32.00A7.00,7.00%200%201%200%20753.00,32.00A7.00,7.00%200%201%200%20767.00,32.00Z%20M916.50,21.00H943.50A3.50,3.50%200%200%201%20947.00,24.50V24.50A3.50,3.50%200%200%201%20943.50,28.00H916.50A3.50,3.50%200%200%201%20913.00,24.50V24.50A3.50,3.50%200%200%201%20916.50,21.00Z%20M939.00,36.00A9.00,9.00%200%201%200%20921.00,36.00A9.00,9.00%200%201%200%20939.00,36.00Z'/%3E%3C/svg%3E");
+  --drip-mask-3:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201000%2054'%3E%3Cpath%20fill='white'%20d='M0,0H1000V22H0Z%20M93.50,21.00H126.50A3.50,3.50%200%200%201%20130.00,24.50V24.50A3.50,3.50%200%200%201%20126.50,28.00H93.50A3.50,3.50%200%200%201%2090.00,24.50V24.50A3.50,3.50%200%200%201%2093.50,21.00Z%20M122.00,39.00A12.00,12.00%200%201%200%2098.00,39.00A12.00,12.00%200%201%200%20122.00,39.00Z%20M286.50,21.00H313.50A2.50,2.50%200%200%201%20316.00,23.50V23.50A2.50,2.50%200%200%201%20313.50,26.00H286.50A2.50,2.50%200%200%201%20284.00,23.50V23.50A2.50,2.50%200%200%201%20286.50,21.00Z%20M307.00,32.00A7.00,7.00%200%201%200%20293.00,32.00A7.00,7.00%200%201%200%20307.00,32.00Z%20M485.50,21.00H514.50A2.50,2.50%200%200%201%20517.00,23.50V23.50A2.50,2.50%200%200%201%20514.50,26.00H485.50A2.50,2.50%200%200%201%20483.00,23.50V23.50A2.50,2.50%200%200%201%20485.50,21.00Z%20M508.00,33.00A8.00,8.00%200%201%200%20492.00,33.00A8.00,8.00%200%201%200%20508.00,33.00Z%20M706.50,21.00H733.50A1.50,1.50%200%200%201%20735.00,22.50V22.50A1.50,1.50%200%200%201%20733.50,24.00H706.50A1.50,1.50%200%200%201%20705.00,22.50V22.50A1.50,1.50%200%200%201%20706.50,21.00Z%20M726.00,29.00A6.00,6.00%200%201%200%20714.00,29.00A6.00,6.00%200%201%200%20726.00,29.00Z%20M886.50,21.00H913.50A3.50,3.50%200%200%201%20917.00,24.50V24.50A3.50,3.50%200%200%201%20913.50,28.00H886.50A3.50,3.50%200%200%201%20883.00,24.50V24.50A3.50,3.50%200%200%201%20886.50,21.00Z%20M909.00,36.00A9.00,9.00%200%201%200%20891.00,36.00A9.00,9.00%200%201%200%20909.00,36.00Z'/%3E%3C/svg%3E");
 }
 
 body{margin:0;background:#fff;color:var(--ink);font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif}
@@ -109,30 +114,63 @@ a:hover{color:var(--accent)}
 .hub-sub{margin:0;font-size:18px;line-height:1.55;color:var(--muted);max-width:72ch}
 .hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
 .app-card{
-  background:
+  --cupcake-mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20320%20400'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%2028%20A28%2028%200%200%201%2028%200%20Q44.5%200%2061%2010%20Q77.5%2010%2094%200%20Q110.5%200%20127%2010%20Q143.5%2010%20160%200%20Q176.5%200%20193%2010%20Q209.5%2010%20226%200%20Q242.5%200%20259%2010%20Q275.5%2010%20292%200%20A28%2028%200%200%201%20320%2028%20L320%20220%20L310%20386%20A14%2014%200%200%201%20296%20400%20L24%20400%20A14%2014%200%200%201%2010%20386%20L0%20220%20L0%2028%20Z'%20fill='black'/%3E%3C/svg%3E");
+  --pleat-ink:color-mix(in srgb, var(--app-bg, #FFFFFF) 72%, #000);
+  --pleat-line:color-mix(in srgb, var(--pleat-ink) 9%, transparent);
+  background-image:
+    repeating-linear-gradient(90deg, var(--pleat-line) 0 1px, transparent 1px 14px),
     linear-gradient(180deg,
       color-mix(in srgb, var(--app-accent, #EEECE8) 6%, var(--app-bg, #FFFFFF)),
       var(--app-bg, #FFFFFF)
     );
+  background-repeat:no-repeat,no-repeat;
+  background-position:bottom,0 0;
+  background-size:100% 45%,100% 100%;
   border:1px solid var(--line);
-  border-radius:24px;
-  padding:28px;
+  border-radius:28px 28px 14px 14px;
+  --frost-color:var(--app-accent, var(--line));
+  overflow:hidden;
+  padding:calc(28px + 60px) 28px 28px;
   display:flex;
   flex-direction:column;
   gap:22px;
   min-height:260px;
   position:relative;
   color:var(--app-fg, var(--ink));
+  -webkit-mask-image:var(--cupcake-mask);
+  mask-image:var(--cupcake-mask);
+  -webkit-mask-size:100% 100%;
+  mask-size:100% 100%;
+  -webkit-mask-position:center;
+  mask-position:center;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
 }
+.app-card[style*="--app-bg:#006CFF"]{--frost-color:#E6F0FF}
 .app-card::before{
   content:"";
   position:absolute;
   left:-1px;
   right:-1px;
   top:-1px;
-  height:3px;
-  background:var(--app-accent, var(--line));
-  border-radius:24px 24px 0 0
+  height:60px;
+  background:var(--frost-color);
+  pointer-events:none;
+  z-index:1;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-position:top center;
+  mask-position:top center;
+  -webkit-mask-size:100% 100%;
+  mask-size:100% 100%;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20320%2060'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%200%20H320%20V20%20H301%20Q291%2020%20291%2030%20V48%20A6%206%200%200%201%20279%2048%20V30%20Q279%2020%20269%2020%20H231%20Q221%2020%20221%2030%20V36%20A6%206%200%200%201%20209%2036%20V30%20Q209%2020%20199%2020%20H166%20Q156%2020%20156%2030%20V54%20A6%206%200%200%201%20144%2054%20V30%20Q144%2020%20134%2020%20H101%20Q91%2020%2091%2030%20V40%20A6%206%200%200%201%2079%2040%20V30%20Q79%2020%2069%2020%20H46%20Q36%2020%2036%2030%20V32%20A6%206%200%200%201%2024%2032%20V30%20Q24%2020%2014%2020%20H0%20Z'%20fill='black'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20320%2060'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%200%20H320%20V20%20H301%20Q291%2020%20291%2030%20V48%20A6%206%200%200%201%20279%2048%20V30%20Q279%2020%20269%2020%20H231%20Q221%2020%20221%2030%20V36%20A6%206%200%200%201%20209%2036%20V30%20Q209%2020%20199%2020%20H166%20Q156%2020%20156%2030%20V54%20A6%206%200%200%201%20144%2054%20V30%20Q144%2020%20134%2020%20H101%20Q91%2020%2091%2030%20V40%20A6%206%200%200%201%2079%2040%20V30%20Q79%2020%2069%2020%20H46%20Q36%2020%2036%2030%20V32%20A6%206%200%200%201%2024%2032%20V30%20Q24%2020%2014%2020%20H0%20Z'%20fill='black'/%3E%3C/svg%3E");
+}
+.app-card > *{position:relative;z-index:2}
+.apps-grid > .app-card:nth-child(even)::before,
+.hub-grid > .app-card:nth-child(even)::before{
+  transform:scaleX(-1);
+  transform-origin:center top;
 }
 .app-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .app-icon{width:64px;height:64px;border-radius:16px;display:block;box-shadow:0 0 0 1px rgba(10,10,10,0.08), 0 4px 12px rgba(10,10,10,0.08);object-fit:cover}
@@ -193,9 +231,13 @@ a:hover{color:var(--accent)}
 .app-card[style*="--app-bg:#0A0A0A"],
 .app-card[style*="--app-bg:#006CFF"]{
   border-color:rgba(255,255,255,.14);
-  background:
+  background-image:
+    repeating-linear-gradient(90deg, var(--pleat-line) 0 1px, transparent 1px 14px),
     radial-gradient(400px 220px at 12% 0%, color-mix(in srgb, var(--app-accent) 28%, transparent), transparent 60%),
     linear-gradient(180deg, color-mix(in srgb, var(--app-bg) 92%, #000), var(--app-bg));
+  background-repeat:no-repeat,no-repeat,no-repeat;
+  background-position:bottom,0 0,0 0;
+  background-size:100% 45%,100% 100%,100% 100%;
 }
 .app-card[style*="--app-bg:#0A0A0A"] .status.soon,
 .app-card[style*="--app-bg:#006CFF"] .status.soon{
@@ -278,20 +320,150 @@ a:hover{color:var(--accent)}
   .footer-inner{padding:24px 18px}
 }
 
-/* Tight mobile actions: clean grid at 390px */
+/* ------------------------------------------------------------ */
+/* Cupcake cards (v13): robust icing+liner structure (no global clip) */
+/* Applies to homepage + hub grids only                               */
+/* ------------------------------------------------------------ */
+:where(.apps-grid,.hub-grid) .cupcake{
+  --drip-h:40px;
+  --frost:var(--frost, var(--app-accent, var(--line)));
+  --card-tint:var(--card-tint, var(--app-bg, #FFFFFF));
+  --icing-ink:var(--icing-fg, var(--app-fg, var(--ink)));
+  --pleat-color:rgba(0,0,0,0.16);
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  background:transparent;
+  border:0;
+  padding:0;
+  transition:transform .2s ease, filter .2s ease;
+}
+:where(.apps-grid,.hub-grid) .cupcake:hover{
+  transform:translateY(-2px);
+}
+
+/* More visible pleats on dark liners */
+:where(.apps-grid,.hub-grid) .cupcake[style*="--card-tint:#0A0A0A"],
+:where(.apps-grid,.hub-grid) .cupcake[style*="--card-tint:#006CFF"]{
+  --pleat-color:rgba(255,255,255,0.22);
+}
+
+/* Single-path icing mask: lobed crown + flat sides/body + v6 drips. */
+:where(.apps-grid,.hub-grid) .cupcake .icing{
+  --icing-mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20320%20240'%20preserveAspectRatio='none'%3E%3Cpath%20fill='black'%20d='M0%2054%20C8%2014%2044%200%2070%2030%20C90%200%20118%200%20140%2030%20C160%2010%20180%2010%20200%2030%20C222%200%20250%200%20270%2030%20C296%200%20312%2014%20320%2054%20L320%20200%20V214.815%20H301%20Q291%20214.815%20291%20222.222%20V235.556%20A4.444%204.444%200%200%201%20279%20235.556%20V222.222%20Q279%20214.815%20269%20214.815%20H231%20Q221%20214.815%20221%20222.222%20V226.667%20A4.444%204.444%200%200%201%20209%20226.667%20V222.222%20Q209%20214.815%20199%20214.815%20H166%20Q156%20214.815%20156%20222.222%20V240%20A4.444%204.444%200%200%201%20144%20240%20V222.222%20Q144%20214.815%20134%20214.815%20H101%20Q91%20214.815%2091%20222.222%20V229.63%20A4.444%204.444%200%200%201%2079%20229.63%20V222.222%20Q79%20214.815%2069%20214.815%20H46%20Q36%20214.815%2036%20222.222%20V223.704%20A4.444%204.444%200%200%201%2024%20223.704%20V222.222%20Q24%20214.815%2014%20214.815%20H0%20V200%20L0%2054%20Z'/%3E%3C/svg%3E");
+  position:relative;
+  z-index:2;
+  background:transparent;
+  color:var(--icing-ink);
+  /* Icing height is content-driven (no fixed height): icon row + 16px + name + 24px + drips. */
+  padding:36px 28px calc(24px + var(--drip-h));
+  -webkit-mask-image:var(--icing-mask);
+  mask-image:var(--icing-mask);
+  -webkit-mask-size:100% 100%;
+  mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-position:center;
+  mask-position:center;
+}
+:where(.apps-grid,.hub-grid) .cupcake .icing::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:var(--frost);
+  -webkit-mask-image:var(--icing-mask);
+  mask-image:var(--icing-mask);
+  -webkit-mask-size:100% 100%;
+  mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-position:center;
+  mask-position:center;
+  z-index:0;
+  pointer-events:none;
+  filter:drop-shadow(0 10px 24px rgba(10,10,10,0.12));
+}
+:where(.apps-grid,.hub-grid) .cupcake .icing > *{position:relative;z-index:1}
+
+:where(.apps-grid,.hub-grid) .cupcake .app-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+}
+:where(.apps-grid,.hub-grid) .cupcake .app-name{
+  margin:0;
+  margin-top:16px;
+  font-size:26px;
+  font-weight:800;
+  letter-spacing:-0.02em;
+}
+
+:where(.apps-grid,.hub-grid) .cupcake .liner{
+  position:relative;
+  z-index:1;
+  width:100%;
+  margin-top:calc(-1 * var(--drip-h));
+  padding:56px 16% 24px;
+  background:transparent;
+  clip-path:polygon(3% 0, 97% 0, 90% 100%, 10% 100%);
+  color:var(--app-fg, var(--ink));
+  box-sizing:border-box;
+}
+:where(.apps-grid,.hub-grid) .cupcake .liner::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(90deg, var(--pleat-color) 0 1px, transparent 1px 18px),
+    var(--card-tint);
+  clip-path:polygon(3% 0, 97% 0, 90% 100%, 10% 100%);
+  z-index:0;
+  pointer-events:none;
+  filter:drop-shadow(0 18px 44px rgba(10,10,10,0.14));
+}
+:where(.apps-grid,.hub-grid) .cupcake .liner > *{position:relative;z-index:1}
+
+:where(.apps-grid,.hub-grid) .cupcake .app-desc{
+  margin:0 0 16px;
+  font-size:16px;
+  line-height:1.5;
+  color:var(--app-muted, var(--muted));
+  max-width:52ch;
+}
+
+:where(.apps-grid,.hub-grid) .cupcake .app-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  border-top:1px solid color-mix(in srgb, var(--app-fg, #0A0A0A) 12%, transparent);
+  padding-top:16px;
+  align-items:center;
+}
+:where(.apps-grid,.hub-grid) .cupcake .app-actions .btn{
+  flex:0 0 auto;
+  width:auto;
+}
+
+/* Ensure icons render at full opacity and are not affected by any masking/shadows. */
+:where(.apps-grid,.hub-grid) .cupcake .app-icon{
+  opacity:1 !important;
+  filter:none !important;
+  mix-blend-mode:normal !important;
+}
+
+/* Badge legibility on light icings */
+:where(.apps-grid,.hub-grid) .cupcake .status.soon{
+  background:rgba(10,10,10,0.82);
+  border:1px solid rgba(10,10,10,0.18);
+  color:rgba(255,255,255,0.92);
+  box-shadow:0 6px 18px rgba(10,10,10,0.10);
+}
+
 @media (max-width: 420px){
-  .app-actions{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:10px;
-    align-items:stretch;
+  :where(.apps-grid,.hub-grid) .cupcake .liner{
+    padding-left:14%;
+    padding-right:14%;
   }
-  .app-actions .btn,
-  .app-actions a.btn,
-  .app-actions span.btn{
-    width:100%;
-  }
-  /* If there are 5 buttons, make the last one span full width for balance */
-  .app-actions > :nth-child(5){grid-column:1 / -1}
-  .app-actions > :nth-child(6){grid-column:1 / -1}
 }

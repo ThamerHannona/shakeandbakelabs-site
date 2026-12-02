@@ -11,6 +11,7 @@ const APPS = [
     cardBg: "#FFF7FB",
     cardFg: "#0A0A0A",
     cardMuted: "#5E5B55",
+    icingFg: "#FFFFFF",
     href: "/volliq/",
     appStoreHref: "https://apps.apple.com/us/app/volliq/id6821212934",
     supportHref: "/volliq/support.html",
@@ -29,6 +30,7 @@ const APPS = [
     cardBg: "#F4EDE0",
     cardFg: "#14110D",
     cardMuted: "#4A3F32",
+    icingFg: "#FFFFFF",
     href: "/honeydinner/",
     appStoreHref: "https://apps.apple.com/us/app/honey-dinner/id6833699460",
     supportHref: "/honeydinner/support/",
@@ -47,6 +49,7 @@ const APPS = [
     cardBg: "#FFFBF1",
     cardFg: "#0A0A0A",
     cardMuted: "#5E5B55",
+    icingFg: "#0A0A0A",
     href: "/inspo/",
     appStoreHref: "https://apps.apple.com/us/app/inspo-daily/id6826293552",
     supportHref: "/inspo/support.html",
@@ -64,6 +67,7 @@ const APPS = [
     cardBg: "#F7FFF2",
     cardFg: "#0A0A0A",
     cardMuted: "#5E5B55",
+    icingFg: "#0A0A0A",
     href: "https://pepyeah.com",
     appStoreHref: "https://apps.apple.com/us/app/pep-yeah/id6771521607",
   },
@@ -79,6 +83,7 @@ const APPS = [
     cardBg: "#F2FFF8",
     cardFg: "#0A0A0A",
     cardMuted: "#5E5B55",
+    icingFg: "#FFFFFF",
     href: "https://cousinsai.com",
     appStoreHref: "https://apps.apple.com/us/app/cousins-birthdays-gifts/id6773212380",
   },
@@ -94,6 +99,7 @@ const APPS = [
     cardBg: "#FFF6F2",
     cardFg: "#0A0A0A",
     cardMuted: "#5E5B55",
+    icingFg: "#FFFFFF",
     href: "https://coffeesnob.net",
     appStoreHref: "https://apps.apple.com/us/app/coffeesnob-list/id6782519300",
   },
@@ -102,13 +108,14 @@ const APPS = [
     name: "SPOTTER",
     desc: "Find someone to spot you at the gym, right now.",
     live: false,
-    icon: "/spotter/brand/spotter-icon-1024.png",
+    icon: "/spotter/brand/spotter-icon-256.png",
     iconAlt: "Spotter app icon",
     mono: "Sp",
     appAccent: "#FFD426",
     cardBg: "#0A0A0A",
     cardFg: "#FFFFFF",
     cardMuted: "#8C8C8C",
+    icingFg: "#0A0A0A",
     href: "/spotter/",
     supportHref: "/spotter/support/",
     privacyHref: "/spotter/privacy/",
@@ -118,13 +125,14 @@ const APPS = [
     name: "Meds AI: Medication Tracker",
     desc: "A modern, calm companion for your medications.",
     live: false,
-    icon: "/img/meds-ai-icon-1024.png",
+    icon: "/img/meds-ai-icon-256.png",
     iconAlt: "Meds AI app icon",
     mono: "Md",
     appAccent: "#006CFF",
     cardBg: "#006CFF",
     cardFg: "#FFFFFF",
     cardMuted: "rgba(255,255,255,.78)",
+    icingFg: "#0A0A0A",
     href: "https://mymeds.site",
   },
 ];
@@ -154,7 +162,7 @@ function cardForApp(app) {
   const statusClass = app.live ? "status live" : "status soon";
 
   const iconNode = app.icon
-    ? el("img", { src: app.icon, alt: app.iconAlt || "", class: "app-icon", loading: "lazy", decoding: "async" })
+    ? el("img", { src: app.icon, alt: app.iconAlt || "", class: "app-icon", loading: "eager", decoding: "async", fetchpriority: "high" })
     : el("div", { class: "app-fallback", "aria-hidden": "true", text: app.mono || "" });
 
   const actions = el("div", { class: "app-actions", role: "group", "aria-label": `${app.name} actions` }, []);
@@ -185,22 +193,31 @@ function cardForApp(app) {
   if (app.privacyHref) actions.appendChild(el("a", { href: app.privacyHref, class: "btn btn-ghost", text: "Privacy" }));
   if (app.termsHref) actions.appendChild(el("a", { href: app.termsHref, class: "btn btn-ghost", text: "Terms" }));
 
+  const icing = el("div", { class: "icing" }, [
+    el("div", { class: "app-top" }, [iconNode, el("span", { class: statusClass, text: status })]),
+    el("h3", { class: "app-name", text: app.name }),
+  ]);
+
+  const liner = el("div", { class: "liner" }, [
+    el("p", { class: "app-desc", text: app.desc }),
+    actions,
+  ]);
+
   const article = el(
     "article",
     {
-      class: "card app-card",
+      class: "cupcake",
       style: [
         `--app-accent:${app.appAccent || "#EEECE8"}`,
         `--app-bg:${app.cardBg || "#FFFFFF"}`,
         `--app-fg:${app.cardFg || "#0A0A0A"}`,
         `--app-muted:${app.cardMuted || "#5E5B55"}`,
+        `--icing-fg:${app.icingFg || app.cardFg || "#0A0A0A"}`,
+        `--frost:${app.key === "medsai" ? "#E6F0FF" : app.appAccent || "#EEECE8"}`,
+        `--card-tint:${app.cardBg || "#FFFFFF"}`,
       ].join(";"),
     },
-    [
-    el("div", { class: "app-top" }, [iconNode, el("span", { class: statusClass, text: status })]),
-    el("div", { class: "app-mid" }, [el("h3", { text: app.name }), el("p", { text: app.desc })]),
-      actions,
-    ]
+    [icing, liner]
   );
 
   article.dataset.live = app.live ? "true" : "false";
