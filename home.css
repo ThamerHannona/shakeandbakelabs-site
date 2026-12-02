@@ -476,11 +476,14 @@ a:hover{color:var(--accent)}
   width:auto;
 }
 
-/* Ensure icons render at full opacity and are not affected by any masking/shadows. */
+/* Ensure icons render at full opacity and add a subtle shadow that isn't clipped. */
 :where(.apps-grid,.hub-grid) .cupcake .app-icon{
-  opacity:1 !important;
-  filter:none !important;
-  mix-blend-mode:normal !important;
+  opacity:1;
+  mix-blend-mode:normal;
+  /* Shadow is applied to the icon itself (not the masked icing), so it stays crisp. */
+  filter:
+    drop-shadow(0 4px 10px rgba(0,0,0,.22))
+    drop-shadow(0 1px 2px rgba(0,0,0,.18));
 }
 
 /* Badge legibility on light icings */
