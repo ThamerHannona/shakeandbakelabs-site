@@ -64,6 +64,7 @@ a:hover{color:var(--accent)}
 .ticker-track{
   display:flex;
   width:max-content;
+  gap:56px; /* keep seam spacing identical between duplicated groups */
   will-change:transform;
   animation:sbl-marquee 28s linear infinite;
 }
@@ -105,7 +106,14 @@ a:hover{color:var(--accent)}
 .chip:hover{background:rgba(10,10,10,0.06)}
 .chip[aria-pressed="true"]:hover{background:var(--ink)}
 
-.apps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:16px}
+.apps-grid{display:grid;grid-template-columns:1fr;gap:16px;align-content:start}
+@media (min-width: 740px){
+  .apps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width: 1120px){
+  /* Keep 3 columns even when filters reduce the item count (no auto-fit stretch). */
+  .apps-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 
 /* HUB PAGES (Support / Privacy) */
 .hub{max-width:1240px;margin:0 auto;padding:96px 32px 80px;display:flex;flex-direction:column;gap:32px}
@@ -326,6 +334,8 @@ a:hover{color:var(--accent)}
 /* ------------------------------------------------------------ */
 :where(.apps-grid,.hub-grid) .cupcake{
   --drip-h:40px;
+  --icing-h:192px; /* fixed icing height for uniform cards (fits 2-line name) */
+  --liner-h:248px; /* fixed liner height for uniform cards (fits 2 rows of buttons) */
   --frost:var(--frost, var(--app-accent, var(--line)));
   --card-tint:var(--card-tint, var(--app-bg, #FFFFFF));
   --icing-ink:var(--icing-fg, var(--app-fg, var(--ink)));
@@ -356,8 +366,12 @@ a:hover{color:var(--accent)}
   z-index:2;
   background:transparent;
   color:var(--icing-ink);
+  box-sizing:border-box;
+  height:var(--icing-h);
   /* Icing height is content-driven (no fixed height): icon row + 16px + name + 24px + drips. */
   padding:36px 28px calc(24px + var(--drip-h));
+  display:flex;
+  flex-direction:column;
   -webkit-mask-image:var(--icing-mask);
   mask-image:var(--icing-mask);
   -webkit-mask-size:100% 100%;
@@ -398,6 +412,11 @@ a:hover{color:var(--accent)}
   font-size:26px;
   font-weight:800;
   letter-spacing:-0.02em;
+  line-height:1.05;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
 }
 
 :where(.apps-grid,.hub-grid) .cupcake .liner{
@@ -405,11 +424,14 @@ a:hover{color:var(--accent)}
   z-index:1;
   width:100%;
   margin-top:calc(-1 * var(--drip-h));
+  box-sizing:border-box;
+  height:var(--liner-h);
+  display:flex;
+  flex-direction:column;
   padding:56px 16% 24px;
   background:transparent;
   clip-path:polygon(3% 0, 97% 0, 90% 100%, 10% 100%);
   color:var(--app-fg, var(--ink));
-  box-sizing:border-box;
 }
 :where(.apps-grid,.hub-grid) .cupcake .liner::before{
   content:"";
@@ -431,6 +453,10 @@ a:hover{color:var(--accent)}
   line-height:1.5;
   color:var(--app-muted, var(--muted));
   max-width:52ch;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
 }
 
 :where(.apps-grid,.hub-grid) .cupcake .app-actions{
@@ -440,6 +466,7 @@ a:hover{color:var(--accent)}
   border-top:1px solid color-mix(in srgb, var(--app-fg, #0A0A0A) 12%, transparent);
   padding-top:16px;
   align-items:center;
+  margin-top:auto; /* align actions consistently at bottom of liner */
 }
 :where(.apps-grid,.hub-grid) .cupcake .app-actions .btn{
   flex:0 0 auto;
