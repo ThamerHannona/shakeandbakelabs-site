@@ -193,37 +193,31 @@ function cardForApp(app) {
   if (app.privacyHref) actions.appendChild(el("a", { href: app.privacyHref, class: "btn btn-ghost", text: "Privacy" }));
   if (app.termsHref) actions.appendChild(el("a", { href: app.termsHref, class: "btn btn-ghost", text: "Terms" }));
 
-  const icing = el(
-    "div",
-    { class: "cupcake-icing" },
-    [
-      el("div", { class: "app-top" }, [iconNode, el("span", { class: statusClass, text: status })]),
-      el("h3", { text: app.name }),
-    ]
-  );
+  const icing = el("div", { class: "icing" }, [
+    el("div", { class: "app-top" }, [iconNode, el("span", { class: statusClass, text: status })]),
+    el("h3", { class: "app-name", text: app.name }),
+  ]);
 
-  const wrapper = el(
-    "div",
-    { class: "cupcake-wrapper" },
-    [
-      el("p", { class: "app-desc", text: app.desc }),
-      actions,
-    ]
-  );
+  const liner = el("div", { class: "liner" }, [
+    el("p", { class: "app-desc", text: app.desc }),
+    actions,
+  ]);
 
   const article = el(
     "article",
     {
-      class: "card app-card",
+      class: "cupcake",
       style: [
         `--app-accent:${app.appAccent || "#EEECE8"}`,
         `--app-bg:${app.cardBg || "#FFFFFF"}`,
         `--app-fg:${app.cardFg || "#0A0A0A"}`,
         `--app-muted:${app.cardMuted || "#5E5B55"}`,
         `--icing-fg:${app.icingFg || app.cardFg || "#0A0A0A"}`,
+        `--frost:${app.key === "medsai" ? "#E6F0FF" : app.appAccent || "#EEECE8"}`,
+        `--card-tint:${app.cardBg || "#FFFFFF"}`,
       ].join(";"),
     },
-    [icing, wrapper]
+    [icing, liner]
   );
 
   article.dataset.live = app.live ? "true" : "false";

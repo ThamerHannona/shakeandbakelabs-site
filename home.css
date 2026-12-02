@@ -320,163 +320,119 @@ a:hover{color:var(--accent)}
   .footer-inner{padding:24px 18px}
 }
 
-/* Tight mobile actions: clean grid at 390px */
-@media (max-width: 420px){
-  .app-actions{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:10px;
-    align-items:stretch;
-  }
-  .app-actions .btn,
-  .app-actions a.btn,
-  .app-actions span.btn{
-    width:100%;
-  }
-  /* If there are 5 buttons, make the last one span full width for balance */
-  .app-actions > :nth-child(5){grid-column:1 / -1}
-  .app-actions > :nth-child(6){grid-column:1 / -1}
-}
-
 /* ------------------------------------------------------------ */
-/* Cupcake cards (v9): real cupcake silhouette (icing + wrapper) */
-/* Applies to homepage + hub grids only                          */
+/* Cupcake cards (v13): robust icing+liner structure (no global clip) */
+/* Applies to homepage + hub grids only                               */
 /* ------------------------------------------------------------ */
-:where(.apps-grid,.hub-grid) .app-card{
-  --icing-mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20320%20220'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%2090%20Q6%2046%2034%2050%20Q56%208%2086%2034%20Q110%200%20136%2028%20Q160%202%20184%2028%20Q210%200%20234%2034%20Q264%208%20286%2050%20Q314%2046%20320%2090%20L320%20160%20L0%20160%20Z'%20fill='black'/%3E%3Cpath%20d='M0%200%20H320%20V20%20H301%20Q291%2020%20291%2030%20V48%20A6%206%200%200%201%20279%2048%20V30%20Q279%2020%20269%2020%20H231%20Q221%2020%20221%2030%20V36%20A6%206%200%200%201%20209%2036%20V30%20Q209%2020%20199%2020%20H166%20Q156%2020%20156%2030%20V54%20A6%206%200%200%201%20144%2054%20V30%20Q144%2020%20134%2020%20H101%20Q91%2020%2091%2030%20V40%20A6%206%200%200%201%2079%2040%20V30%20Q79%2020%2069%2020%20H46%20Q36%2020%2036%2030%20V32%20A6%206%200%200%201%2024%2032%20V30%20Q24%2020%2014%2020%20H0%20Z'%20fill='black'%20transform='translate(0%20160)'/%3E%3C/svg%3E");
-  --wrapper-mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20320%20310'%20preserveAspectRatio='none'%3E%3Cpath%20d='M13%200%20H307%20L282%20300%20A10%2010%200%200%201%20272%20310%20H48%20A10%2010%200%200%201%2038%20300%20L13%200%20Z'%20fill='black'/%3E%3C/svg%3E");
-  --frost-color:var(--app-accent, var(--line));
-  --icing-text:var(--icing-fg, var(--app-fg, var(--ink)));
-  --wrapper-pad:32px;
-  --icing-h:232px;
-  /* Drip SVG is 60px tall; overlap wrapper by 60px so wrapper starts at the drip base (no white gap). */
-  --wrapper-overlap:60px;
-  --pleat-color:rgba(0,0,0,0.18);
-
-  background:transparent!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  padding:0!important;
-  overflow:visible!important;
-}
-:where(.apps-grid,.hub-grid) .app-card[style*="--app-bg:#0A0A0A"]{--pleat-color:rgba(255,255,255,0.22);--icing-text:#0A0A0A}
-:where(.apps-grid,.hub-grid) .app-card[style*="--app-bg:#006CFF"]{--pleat-color:rgba(255,255,255,0.22);--icing-text:#0A0A0A;--frost-color:#E6F0FF}
-/* Icing text contrast per brand (also covers static hub pages that don't set --icing-fg). */
-:where(.apps-grid,.hub-grid) .app-card[style*="--app-accent:#E0368F"]{--icing-text:#FFFFFF}
-:where(.apps-grid,.hub-grid) .app-card[style*="--app-accent:#1AAE37"]{--icing-text:#FFFFFF}
-:where(.apps-grid,.hub-grid) .app-card[style*="--app-accent:#108040"]{--icing-text:#FFFFFF}
-:where(.apps-grid,.hub-grid) .app-card[style*="--app-accent:#FE4F17"]{--icing-text:#FFFFFF}
-
-:where(.apps-grid,.hub-grid) .app-card::before,
-:where(.apps-grid,.hub-grid) .app-card::after{
-  content:none!important;
-}
-
-:where(.apps-grid,.hub-grid) .app-card .cupcake-icing{
+:where(.apps-grid,.hub-grid) .cupcake{
+  --drip-h:40px;
+  --frost:var(--frost, var(--app-accent, var(--line)));
+  --card-tint:var(--card-tint, var(--app-bg, #FFFFFF));
+  --icing-ink:var(--icing-fg, var(--app-fg, var(--ink)));
+  --pleat-color:rgba(0,0,0,0.16);
   position:relative;
-  height:var(--icing-h);
-  margin:0;
-  /* Keep icon/badge/name fully inside the frosting silhouette (avoid lobe bumps). */
-  padding:52px calc(var(--wrapper-pad) + 8px) 40px;
-  color:var(--icing-text);
-  z-index:2;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  background:transparent;
+  border:0;
+  padding:0;
+  filter:drop-shadow(0 18px 44px rgba(10,10,10,0.12));
+  transition:transform .2s ease, filter .2s ease;
 }
-:where(.apps-grid,.hub-grid) .app-card .cupcake-icing::before{
-  content:"";
-  position:absolute;
-  inset:0 -10px 0 -10px;
-  background:var(--frost-color);
+:where(.apps-grid,.hub-grid) .cupcake:hover{
+  transform:translateY(-2px);
+  filter:drop-shadow(0 26px 60px rgba(10,10,10,0.14));
+}
+
+/* More visible pleats on dark liners */
+:where(.apps-grid,.hub-grid) .cupcake[style*="--card-tint:#0A0A0A"],
+:where(.apps-grid,.hub-grid) .cupcake[style*="--card-tint:#006CFF"]{
+  --pleat-color:rgba(255,255,255,0.22);
+}
+
+/* Single-path icing mask: lobed crown + flat sides/body + v6 drips. */
+:where(.apps-grid,.hub-grid) .cupcake .icing{
+  --icing-mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20320%20240'%20preserveAspectRatio='none'%3E%3Cpath%20fill='black'%20d='M0%2054%20C8%2014%2044%200%2070%2030%20C90%200%20118%200%20140%2030%20C160%2010%20180%2010%20200%2030%20C222%200%20250%200%20270%2030%20C296%200%20312%2014%20320%2054%20L320%20200%20V214.815%20H301%20Q291%20214.815%20291%20222.222%20V235.556%20A4.444%204.444%200%200%201%20279%20235.556%20V222.222%20Q279%20214.815%20269%20214.815%20H231%20Q221%20214.815%20221%20222.222%20V226.667%20A4.444%204.444%200%200%201%20209%20226.667%20V222.222%20Q209%20214.815%20199%20214.815%20H166%20Q156%20214.815%20156%20222.222%20V240%20A4.444%204.444%200%200%201%20144%20240%20V222.222%20Q144%20214.815%20134%20214.815%20H101%20Q91%20214.815%2091%20222.222%20V229.63%20A4.444%204.444%200%200%201%2079%20229.63%20V222.222%20Q79%20214.815%2069%20214.815%20H46%20Q36%20214.815%2036%20222.222%20V223.704%20A4.444%204.444%200%200%201%2024%20223.704%20V222.222%20Q24%20214.815%2014%20214.815%20H0%20V200%20L0%2054%20Z'/%3E%3C/svg%3E");
+  position:relative;
+  z-index:2;
+  background:var(--frost);
+  color:var(--icing-ink);
+  height:240px;
+  padding:36px 28px calc(28px + var(--drip-h));
+  display:flex;
+  flex-direction:column;
+  gap:22px;
   -webkit-mask-image:var(--icing-mask);
   mask-image:var(--icing-mask);
   -webkit-mask-size:100% 100%;
   mask-size:100% 100%;
   -webkit-mask-repeat:no-repeat;
   mask-repeat:no-repeat;
-  -webkit-mask-position:top center;
-  mask-position:top center;
-  pointer-events:none;
-  z-index:0;
-  filter:drop-shadow(0 10px 24px rgba(10,10,10,0.10));
+  -webkit-mask-position:center;
+  mask-position:center;
 }
-:where(.apps-grid,.hub-grid) .app-card:nth-child(even) .cupcake-icing::before{
-  transform:scaleX(-1);
-  transform-origin:center top;
+
+:where(.apps-grid,.hub-grid) .cupcake .app-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
 }
-:where(.apps-grid,.hub-grid) .app-card .cupcake-icing > *{position:relative;z-index:1}
-:where(.apps-grid,.hub-grid) .app-card .cupcake-icing h3{
+:where(.apps-grid,.hub-grid) .cupcake .app-name{
   margin:0;
   margin-top:auto;
   font-size:26px;
   font-weight:800;
   letter-spacing:-0.02em;
-  text-shadow:0 1px 0 rgba(0,0,0,0.06);
-}
-:where(.apps-grid,.hub-grid) .app-card[style*="--icing-fg:#FFFFFF"] .cupcake-icing h3,
-:where(.apps-grid,.hub-grid) .app-card[style*="--app-accent:#E0368F"] .cupcake-icing h3,
-:where(.apps-grid,.hub-grid) .app-card[style*="--app-accent:#1AAE37"] .cupcake-icing h3,
-:where(.apps-grid,.hub-grid) .app-card[style*="--app-accent:#108040"] .cupcake-icing h3,
-:where(.apps-grid,.hub-grid) .app-card[style*="--app-accent:#FE4F17"] .cupcake-icing h3{
-  text-shadow:0 1px 0 rgba(0,0,0,0.18);
 }
 
-/* Badge legibility on light icings (Spotter yellow icing, Meds light icing, etc.) */
-:where(.apps-grid,.hub-grid) .app-card .cupcake-icing .status{
-  border:1px solid rgba(10,10,10,0.12);
-  box-shadow:0 6px 18px rgba(10,10,10,0.10);
-}
-:where(.apps-grid,.hub-grid) .app-card .cupcake-icing .status.soon{
-  background:rgba(10,10,10,0.82);
-  border-color:rgba(10,10,10,0.18);
-  color:rgba(255,255,255,0.92);
-}
-
-:where(.apps-grid,.hub-grid) .app-card .cupcake-wrapper{
+:where(.apps-grid,.hub-grid) .cupcake .liner{
   position:relative;
-  width:94%;
-  margin:calc(-1 * var(--wrapper-overlap)) auto 0;
-  padding:34px var(--wrapper-pad) 30px;
-  color:var(--app-fg, var(--ink));
   z-index:1;
-}
-:where(.apps-grid,.hub-grid) .app-card .cupcake-wrapper::before{
-  content:"";
-  position:absolute;
-  inset:0;
+  width:100%;
+  margin-top:calc(-1 * var(--drip-h));
+  padding:56px 16% 24px;
   background:
-    repeating-linear-gradient(90deg, var(--pleat-color) 0 2px, transparent 2px 18px),
-    var(--app-bg, #FFFFFF);
-  -webkit-mask-image:var(--wrapper-mask);
-  mask-image:var(--wrapper-mask);
-  -webkit-mask-size:100% 100%;
-  mask-size:100% 100%;
-  -webkit-mask-repeat:no-repeat;
-  mask-repeat:no-repeat;
-  -webkit-mask-position:top center;
-  mask-position:top center;
-  pointer-events:none;
-  z-index:0;
-  filter:drop-shadow(0 18px 44px rgba(10,10,10,0.16));
+    repeating-linear-gradient(90deg, var(--pleat-color) 0 1px, transparent 1px 18px),
+    var(--card-tint);
+  clip-path:polygon(3% 0, 97% 0, 90% 100%, 10% 100%);
+  color:var(--app-fg, var(--ink));
+  box-sizing:border-box;
 }
-:where(.apps-grid,.hub-grid) .app-card .cupcake-wrapper > *{position:relative;z-index:1}
 
-:where(.apps-grid,.hub-grid) .app-card .app-desc{
-  margin:0 0 18px;
+:where(.apps-grid,.hub-grid) .cupcake .app-desc{
+  margin:0 0 16px;
   font-size:16px;
   line-height:1.5;
   color:var(--app-muted, var(--muted));
-  max-width:44ch;
+  max-width:52ch;
 }
-:where(.apps-grid,.hub-grid) .app-card .cupcake-wrapper .app-actions{
+
+:where(.apps-grid,.hub-grid) .cupcake .app-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
   border-top:1px solid color-mix(in srgb, var(--app-fg, #0A0A0A) 12%, transparent);
-  padding-top:18px;
-  gap:12px;
+  padding-top:16px;
+  align-items:center;
 }
-:where(.apps-grid,.hub-grid) .app-card .cupcake-wrapper .app-actions .btn{
-  flex:1 1 116px;
+:where(.apps-grid,.hub-grid) .cupcake .app-actions .btn{
+  flex:0 0 auto;
+  width:auto;
+}
+
+/* Badge legibility on light icings */
+:where(.apps-grid,.hub-grid) .cupcake .status.soon{
+  background:rgba(10,10,10,0.82);
+  border:1px solid rgba(10,10,10,0.18);
+  color:rgba(255,255,255,0.92);
+  box-shadow:0 6px 18px rgba(10,10,10,0.10);
 }
 
 @media (max-width: 420px){
-  :where(.apps-grid,.hub-grid) .app-card{--wrapper-pad:22px}
-  :where(.apps-grid,.hub-grid) .app-card .cupcake-wrapper{width:96%}
+  :where(.apps-grid,.hub-grid) .cupcake .liner{
+    padding-left:14%;
+    padding-right:14%;
+  }
 }
