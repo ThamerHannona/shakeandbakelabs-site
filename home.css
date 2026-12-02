@@ -334,7 +334,8 @@ a:hover{color:var(--accent)}
 /* ------------------------------------------------------------ */
 :where(.apps-grid,.hub-grid) .cupcake{
   --drip-h:40px;
-  --icing-h:192px; /* fixed icing height for uniform cards (fits 2-line name) */
+  /* Fixed heights so all 8 cards are identical. Icing height must clear icon + name above drips. */
+  --icing-h:252px; /* fits 2-line Meds AI name + breathing room above drip band */
   --liner-h:248px; /* fixed liner height for uniform cards (fits 2 rows of buttons) */
   --frost:var(--frost, var(--app-accent, var(--line)));
   --card-tint:var(--card-tint, var(--app-bg, #FFFFFF));
@@ -363,7 +364,7 @@ a:hover{color:var(--accent)}
 :where(.apps-grid,.hub-grid) .cupcake .icing{
   --icing-mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20320%20240'%20preserveAspectRatio='none'%3E%3Cpath%20fill='black'%20d='M0%2054%20C8%2014%2044%200%2070%2030%20C90%200%20118%200%20140%2030%20C160%2010%20180%2010%20200%2030%20C222%200%20250%200%20270%2030%20C296%200%20312%2014%20320%2054%20L320%20200%20V214.815%20H301%20Q291%20214.815%20291%20222.222%20V235.556%20A4.444%204.444%200%200%201%20279%20235.556%20V222.222%20Q279%20214.815%20269%20214.815%20H231%20Q221%20214.815%20221%20222.222%20V226.667%20A4.444%204.444%200%200%201%20209%20226.667%20V222.222%20Q209%20214.815%20199%20214.815%20H166%20Q156%20214.815%20156%20222.222%20V240%20A4.444%204.444%200%200%201%20144%20240%20V222.222%20Q144%20214.815%20134%20214.815%20H101%20Q91%20214.815%2091%20222.222%20V229.63%20A4.444%204.444%200%200%201%2079%20229.63%20V222.222%20Q79%20214.815%2069%20214.815%20H46%20Q36%20214.815%2036%20222.222%20V223.704%20A4.444%204.444%200%200%201%2024%20223.704%20V222.222%20Q24%20214.815%2014%20214.815%20H0%20V200%20L0%2054%20Z'/%3E%3C/svg%3E");
   position:relative;
-  z-index:2;
+  z-index:3;
   background:transparent;
   color:var(--icing-ink);
   box-sizing:border-box;
@@ -413,6 +414,8 @@ a:hover{color:var(--accent)}
   font-weight:800;
   letter-spacing:-0.02em;
   line-height:1.05;
+  position:relative;
+  z-index:4; /* ensure name stays above overlapping liner */
   display:-webkit-box;
   -webkit-line-clamp:2;
   -webkit-box-orient:vertical;
