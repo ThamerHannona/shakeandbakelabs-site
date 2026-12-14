@@ -33,7 +33,7 @@
 
 <div class="sticky-bar" id="stickyBar" aria-hidden="true">
   <a class="brand-lockup brand-lockup--sm" href="/honeydinner/" aria-label="Honey, Dinner?">
-    <img class="logo-mark logo-mark--bar" src="/honeydinner/brand/logo-bubble.svg" alt="" width="116" height="81" decoding="async">
+    <img class="logo-mark logo-mark--bar" src="/honeydinner/brand/logo-bubble.png" srcset="/honeydinner/brand/logo-bubble.png 480w, /honeydinner/brand/logo-bubble@2x.png 960w" sizes="36px" alt="" width="48" height="48" decoding="async">
   </a>
   <a class="app-store-link app-store-link--sticky" href="#" data-ct="hd-site-sticky" aria-label="Download on the App Store">
     <img src="/honeydinner/img/download-on-the-app-store.svg" alt="" width="118" height="40" loading="eager" fetchpriority="high" decoding="async">
@@ -42,7 +42,7 @@
 
 <header class="wrap site-nav">
   <a class="brand-lockup" href="/honeydinner/" aria-label="Honey, Dinner?">
-    <img class="logo-mark logo-mark--nav" src="/honeydinner/brand/logo-bubble.svg" alt="" width="116" height="81" decoding="async">
+    <img class="logo-mark logo-mark--nav" src="/honeydinner/brand/logo-bubble.png" srcset="/honeydinner/brand/logo-bubble.png 480w, /honeydinner/brand/logo-bubble@2x.png 960w" sizes="40px" alt="" width="48" height="48" decoding="async">
   </a>
   <nav aria-label="Site">
     <a href="/honeydinner/support/">Support</a>
@@ -60,26 +60,17 @@
   <div class="wrap hero-v2__grid">
   <div class="hero-v2__copy">
     <a class="hero-logo-link" href="/honeydinner/" aria-label="Honey, Dinner?">
-      <svg class="logo-mark logo-mark--hero logo-mark--splash" viewBox="0 0 232 162" width="232" height="162" aria-hidden="true" focusable="false">
-        <g class="logo-mark__tilt" transform="rotate(-3 116 81)">
-          <g class="logo-mark__stamp">
-            <path class="logo-mark__bubble" fill="#1DAF3A" d="M10 0h212a10 10 0 0 1 10 10v126a10 10 0 0 1-10 10H26L0 162V10A10 10 0 0 1 10 0z"/>
-            <text class="logo-mark__honey" x="116" y="54" text-anchor="middle" fill="#FBF6EA" font-family="'Barlow Condensed', sans-serif" font-weight="800" font-size="52" letter-spacing="1.26">HONEY,</text>
-            <text class="logo-mark__dinner" x="90" y="108" text-anchor="end" fill="#FBF6EA" font-family="'Barlow Condensed', sans-serif" font-weight="800" font-size="52" letter-spacing="1.26">DINNER</text>
-            <g class="logo-mark__q-wrap"><g class="logo-mark__q-wiggle"><text class="logo-mark__q" x="142" y="108" text-anchor="start" fill="#FBF6EA" font-family="'Barlow Condensed', sans-serif" font-weight="800" font-size="52" letter-spacing="1.26">?</text></g></g>
-          </g>
-        </g>
-      </svg>
+      <img class="logo-mark logo-mark--hero logo-mark--splash" src="/honeydinner/brand/logo-bubble.png" srcset="/honeydinner/brand/logo-bubble.png 480w, /honeydinner/brand/logo-bubble@2x.png 960w" sizes="(max-width:900px) 160px, 200px" alt="" width="160" height="161" fetchpriority="high" decoding="async">
     </a>
 
-    <div class="convo reveal" id="heroConvo">
+    <div class="convo" id="heroConvo">
       <p class="speech speech--ask" id="hero-title"><span class="speech__text display display--bubble">Honey, what&rsquo;s for dinner?</span></p>
       <p class="speech speech--answer" hidden><span class="speech__text display display--answer">Already planned.</span></p>
     </div>
 
-    <p class="hero-v2__sub reveal">Save recipes from TikTok and Instagram, plan the week from what&rsquo;s in your kitchen, and cook hands-free.</p>
+    <p class="hero-v2__sub">Save recipes from TikTok and Instagram, plan the week from what&rsquo;s in your kitchen, and cook hands-free.</p>
 
-    <div class="hero-v2__cta reveal">
+    <div class="hero-v2__cta">
       <a class="app-store-link app-store-link--lg" href="#" data-ct="hd-site-hero" aria-label="Download on the App Store">
         <img src="/honeydinner/img/download-on-the-app-store.svg" alt="Download on the App Store" width="156" height="52" fetchpriority="high" decoding="async">
       </a>
@@ -87,7 +78,7 @@
     </div>
   </div>
 
-  <div class="hero-v2__phone reveal" aria-hidden="true">
+  <div class="hero-v2__phone">
     <div class="device device--hero">
       <div class="device__island"></div>
       <div class="device__screen">
@@ -327,13 +318,21 @@ document.querySelectorAll('.app-store-link[data-ct]').forEach(function(a){
   }
 
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('.reveal').forEach(function(el){
-    if(reduced){el.classList.add('is-visible');return;}
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target);}});
-    },{rootMargin:'0px 0px -8% 0px',threshold:0.12});
-    io.observe(el);
-  });
+  var revealEls=document.querySelectorAll('.reveal');
+  if(revealEls.length){
+    if(reduced){
+      revealEls.forEach(function(el){el.classList.add('is-visible');});
+    }else{
+      document.documentElement.classList.add('js-reveal');
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target);}});
+      },{rootMargin:'0px 0px -6% 0px',threshold:0.08});
+      revealEls.forEach(function(el){io.observe(el);});
+      setTimeout(function(){
+        revealEls.forEach(function(el){el.classList.add('is-visible');});
+      },2200);
+    }
+  }
 
   var answer=document.querySelector('.speech--answer');
   if(answer&&!reduced){
