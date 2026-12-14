@@ -21,7 +21,7 @@ html:has(.page-honey-landing){margin:0}
 }
 .page-honey-landing img,.page-honey-landing video{max-width:100%;height:auto;display:block}
 .page-honey-landing a{color:var(--forest)}
-.page-honey-landing .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.page-honey-landing .wrap{max-width:1120px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
 
 .page-honey-landing .site-nav{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
