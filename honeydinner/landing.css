@@ -37,35 +37,74 @@ html:has(.page-honey-landing){margin:0;scroll-behavior:smooth}
 
 .page-honey-landing .wrap{max-width:1120px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
 
-/* Brand lockup */
-.page-honey-landing .brand-lockup{
-  display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);
+/* Green speech-bubble logo (vector from app LogoBubble lg) */
+.page-honey-landing .brand-lockup{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);flex-shrink:1;min-width:0}
+.page-honey-landing .brand-lockup--sm{flex:1;min-width:0}
+.page-honey-landing .logo-mark{display:block;height:auto;border:0;box-shadow:none;border-radius:0;flex:0 0 auto}
+.page-honey-landing .logo-mark--nav{width:40px}
+.page-honey-landing .logo-mark--bar{width:36px}
+.page-honey-landing .logo-mark--hero{width:160px;max-width:min(170px,44vw)}
+.page-honey-landing .hero-logo-link{display:block;line-height:0;text-decoration:none;overflow:visible;padding:4px 8px;margin:-4px -8px}
+.page-honey-landing .logo-mark--hero{overflow:visible}
+.page-honey-landing .hero-lockup{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:4px;text-align:center}
+.page-honey-landing .hero-lockup__text{width:100%;max-width:36rem}
+.page-honey-landing .logo-mark--splash .logo-mark__stamp{transform-origin:116px 81px}
+.page-honey-landing .logo-mark--splash .logo-mark__honey,
+.page-honey-landing .logo-mark--splash .logo-mark__dinner,
+.page-honey-landing .logo-mark--splash .logo-mark__q-wrap{opacity:0}
+.page-honey-landing .logo-mark--splash .logo-mark__stamp{
+  animation:logo-bubble-stamp 0.42s cubic-bezier(0.34,1.45,0.48,1) forwards;
 }
-.page-honey-landing .brand-lockup--sm{gap:8px;min-width:0;flex:1}
-.page-honey-landing .brand-icon{
-  width:40px;height:40px;border-radius:22%;
-  border:var(--border) solid var(--ink);
-  box-shadow:2px 2px 0 var(--ink);
-  flex:0 0 auto;object-fit:cover;
+.page-honey-landing .logo-mark--splash .logo-mark__honey{
+  transform-box:fill-box;transform-origin:center;
+  animation:logo-pop 0.34s cubic-bezier(0.34,1.55,0.48,1) 0.42s forwards;
 }
-.page-honey-landing .brand-lockup--sm .brand-icon{width:30px;height:30px;border-radius:22%;box-shadow:1px 1px 0 var(--ink)}
-.page-honey-landing .brand-wordmark{
-  font-family:"Barlow Condensed",sans-serif;
-  font-weight:800;
-  font-size:1.05rem;
-  letter-spacing:.11em;
-  text-transform:uppercase;
-  line-height:1.05;
+.page-honey-landing .logo-mark--splash .logo-mark__dinner{
+  transform-box:fill-box;transform-origin:center;
+  animation:logo-pop 0.34s cubic-bezier(0.34,1.55,0.48,1) 0.72s forwards;
 }
-.page-honey-landing .brand-wordmark .brand-q{color:var(--forest)}
-.page-honey-landing .hero-lockup{display:flex;gap:16px;align-items:flex-start;margin-bottom:4px}
-.page-honey-landing .hero-app-icon{
-  width:80px;height:80px;border-radius:22%;
-  border:var(--border) solid var(--ink);
-  box-shadow:4px 4px 0 var(--ink);
-  flex:0 0 auto;object-fit:cover;
+.page-honey-landing .logo-mark--splash .logo-mark__q-wrap{
+  transform-box:fill-box;transform-origin:142px 108px;
+  animation:logo-q-pop 0.43s cubic-bezier(0.28,1.35,0.42,1) 1.02s forwards;
 }
-.page-honey-landing .hero-lockup__text{flex:1;min-width:0}
+.page-honey-landing .logo-mark--splash .logo-mark__q-wiggle{
+  transform-box:fill-box;transform-origin:142px 108px;
+  animation:logo-q-wiggle 0.31s ease-out 1.2s forwards;
+}
+@keyframes logo-bubble-stamp{
+  0%{opacity:0;transform:scale(0.42) rotate(8deg)}
+  55%{opacity:1;transform:scale(1.07) rotate(-0.5deg)}
+  78%{transform:scale(0.98) rotate(0.3deg)}
+  100%{opacity:1;transform:scale(1) rotate(0deg)}
+}
+@keyframes logo-pop{
+  0%{opacity:0;transform:scale(0.35)}
+  55%{opacity:1;transform:scale(1.1)}
+  100%{opacity:1;transform:scale(1)}
+}
+@keyframes logo-q-pop{
+  0%{opacity:0;transform:scale(0.15)}
+  45%{opacity:1;transform:scale(1.38)}
+  72%{transform:scale(0.96)}
+  100%{opacity:1;transform:scale(1)}
+}
+@keyframes logo-q-wiggle{
+  0%{transform:rotate(0deg)}
+  23%{transform:rotate(8deg)}
+  49%{transform:rotate(-7deg)}
+  72%{transform:rotate(4deg)}
+  100%{transform:rotate(0deg)}
+}
+@keyframes logo-fade-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .page-honey-landing .logo-mark--splash .logo-mark__stamp,
+  .page-honey-landing .logo-mark--splash .logo-mark__honey,
+  .page-honey-landing .logo-mark--splash .logo-mark__dinner,
+  .page-honey-landing .logo-mark--splash .logo-mark__q-wrap{
+    animation:logo-fade-in 0.4s ease forwards;
+    opacity:1;transform:none;
+  }
+}
 .page-honey-landing .eyebrow{
   font-family:"Barlow Condensed",sans-serif;
   font-weight:700;
@@ -255,17 +294,19 @@ html:has(.page-honey-landing){margin:0;scroll-behavior:smooth}
 }
 .page-honey-landing .sticky-bar.is-visible{transform:translateY(0);pointer-events:auto}
 .page-honey-landing .sticky-bar .brand-lockup{flex:1;min-width:0}
-.page-honey-landing .sticky-bar .brand-wordmark{font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.page-honey-landing .sticky-bar .app-store-link img{width:118px}
+.page-honey-landing .sticky-bar .app-store-link img{width:118px;height:auto;opacity:1}
+.page-honey-landing .app-store-link--sticky img,
+.page-honey-landing .app-store-link--sticky:hover img{opacity:1}
 
 .page-honey-landing .center{text-align:center}
 .page-honey-landing .center .lede,.page-honey-landing .center .body-copy{margin-left:auto;margin-right:auto}
 
 .page-honey-landing .hero-grid.band__grid{align-items:center}
 
+@media (min-width:901px){
+  .page-honey-landing .logo-mark--hero{width:200px;max-width:none}
+}
 @media (max-width:900px){
-  .page-honey-landing .hero-lockup{flex-direction:column;align-items:center;text-align:center}
-  .page-honey-landing .hero-app-icon{width:72px;height:72px}
   .page-honey-landing .band__grid{grid-template-columns:1fr}
   .page-honey-landing .band__grid.flip .band__phones{order:0}
   .page-honey-landing .band__grid.flip .band__copy{order:0}
