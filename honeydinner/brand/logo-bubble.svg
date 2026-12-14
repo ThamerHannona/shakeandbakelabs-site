@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 162" width="232" height="162" role="img" aria-label="Honey, Dinner?">
+  <title>Honey, Dinner?</title>
+  <!-- LogoBubble lg silhouette — from honeydinner mobile brand.tsx / launch-intro.tsx (no ink shadow) -->
+  <path fill="#1DAF3A" d="M10 0h212a10 10 0 0 1 10 10v126a10 10 0 0 1-10 10H26L0 162V10A10 10 0 0 1 10 0z"/>
+  <text x="116" y="54" text-anchor="middle" fill="#FBF6EA" font-family="'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif" font-weight="800" font-size="52" letter-spacing="1.26">HONEY,</text>
+  <text x="90" y="108" text-anchor="end" fill="#FBF6EA" font-family="'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif" font-weight="800" font-size="52" letter-spacing="1.26">DINNER</text>
+  <text x="142" y="108" text-anchor="start" fill="#FBF6EA" font-family="'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif" font-weight="800" font-size="52" letter-spacing="1.26">?</text>
+</svg>
