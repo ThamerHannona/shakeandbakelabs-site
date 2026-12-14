@@ -19,9 +19,8 @@
 <meta name="twitter:title" content="Honey, Dinner? · Save recipes, plan meals, cook hands-free">
 <meta name="twitter:description" content="Turn saved recipe videos into dinners you can actually cook. iPhone only.">
 <meta name="twitter:image" content="https://shakeandbakelabs.com/honeydinner/og-share.jpg">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/honeydinner/brand/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/honeydinner/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Caveat+Brush&family=Fraunces:ital,wght@0,600;1,600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -31,14 +30,20 @@
 <a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
 
 <div class="sticky-bar" id="stickyBar" aria-hidden="true">
-  <span class="logo-wordmark">Honey, Dinner?</span>
+  <a class="brand-lockup brand-lockup--sm" href="/honeydinner/">
+    <img class="brand-icon" src="/honeydinner/brand/icon-192.png" alt="" width="30" height="30" decoding="async">
+    <span class="brand-wordmark">Honey, Dinner<span class="brand-q">?</span></span>
+  </a>
   <a class="app-store-link" href="#" data-ct="hd-site-sticky" aria-label="Download on the App Store">
     <img src="/honeydinner/img/download-on-the-app-store.svg" alt="" width="118" height="40" decoding="async">
   </a>
 </div>
 
 <header class="wrap site-nav">
-  <a class="logo-wordmark" href="/honeydinner/">Honey, Dinner?</a>
+  <a class="brand-lockup" href="/honeydinner/">
+    <img class="brand-icon" src="/honeydinner/brand/icon-192.png" alt="" width="40" height="40" decoding="async">
+    <span class="brand-wordmark">Honey, Dinner<span class="brand-q">?</span></span>
+  </a>
   <nav aria-label="Site">
     <a href="/honeydinner/support/">Support</a>
     <a href="/honeydinner/privacy/">Privacy</a>
@@ -54,8 +59,13 @@
 <section class="band band--cream hero-band">
   <div class="wrap hero-grid band__grid">
     <div class="band__copy">
-      <p class="eyebrow">iPhone · On the App Store</p>
-      <h1 class="display">Turn saves into <em class="hl">dinner.</em></h1>
+      <div class="hero-lockup">
+        <img class="hero-app-icon" src="/honeydinner/brand/icon-256.png" alt="" width="80" height="80" fetchpriority="high" decoding="async">
+        <div class="hero-lockup__text">
+          <p class="eyebrow">iPhone · On the App Store</p>
+          <h1 class="display">Turn saves into <em class="hl">dinner.</em></h1>
+        </div>
+      </div>
       <p class="lede">Share a recipe video. Plan the week. Cook with your hands free.</p>
       <div class="hero-actions">
         <a class="app-store-link app-store-link--lg" href="#" data-ct="hd-site-hero" aria-label="Download on the App Store">
@@ -84,11 +94,14 @@
   <div class="wrap demo-wrap" style="margin-top:32px">
     <div class="device device--wide">
       <div class="device__island" aria-hidden="true"></div>
-      <div class="device__screen">
-        <video id="demoVideo" width="600" height="1224" muted loop playsinline preload="none" poster="/honeydinner/media/demo-receipt-to-plan-poster.jpg" aria-label="App demo: receipt scan through meal planning">
-          <source src="/honeydinner/media/demo-receipt-to-plan.webm" type="video/webm">
+      <div class="device__screen device__screen--video">
+        <video id="demoVideo" width="600" height="1224" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="/honeydinner/media/demo-receipt-to-plan-poster.jpg" aria-label="App demo: receipt scan through meal planning">
           <source src="/honeydinner/media/demo-receipt-to-plan.mp4" type="video/mp4">
+          <source src="/honeydinner/media/demo-receipt-to-plan.webm" type="video/webm">
         </video>
+        <button type="button" class="video-play-overlay" id="demoPlayOverlay" hidden aria-label="Play demo video">
+          <span class="video-play-overlay__btn">Play demo</span>
+        </button>
       </div>
     </div>
   </div>
@@ -329,17 +342,41 @@ document.querySelectorAll('.app-store-link[data-ct]').forEach(function(a){
   }
 
   var v=document.getElementById('demoVideo');
+  var overlay=document.getElementById('demoPlayOverlay');
   if(!v)return;
-  function play(){try{var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
+  v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;
+  var userActivated=false;
+  function showOverlay(){if(overlay&&!userActivated)overlay.hidden=false;}
+  function hideOverlay(){if(overlay)overlay.hidden=true;}
+  function play(){
+    hideOverlay();
+    try{
+      v.muted=true;
+      var p=v.play();
+      if(p&&p.catch)p.catch(function(){showOverlay();});
+    }catch(e){showOverlay();}
+  }
+  function onInteract(){userActivated=true;play();}
+  ['touchstart','scroll','click','pointerdown'].forEach(function(ev){
+    window.addEventListener(ev,onInteract,{once:true,passive:true});
+  });
+  if(overlay){
+    overlay.addEventListener('click',function(){userActivated=true;play();});
+  }
   if('IntersectionObserver'in window){
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){
         if(e.isIntersecting){v.preload='auto';play();}
-        else v.pause();
+        else{v.pause();}
       });
     },{rootMargin:'80px'});
     io.observe(v);
   }else{v.preload='auto';play();}
+  v.addEventListener('loadeddata',play);
+  window.addEventListener('load',play);
+  setTimeout(function(){
+    if(v.paused||v.currentTime<0.05)showOverlay();
+  },2500);
 })();
 </script>
 </body>

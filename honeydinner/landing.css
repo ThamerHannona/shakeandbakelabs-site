@@ -37,16 +37,35 @@ html:has(.page-honey-landing){margin:0;scroll-behavior:smooth}
 
 .page-honey-landing .wrap{max-width:1120px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
 
-/* Type */
-.page-honey-landing .logo-wordmark{
+/* Brand lockup */
+.page-honey-landing .brand-lockup{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);
+}
+.page-honey-landing .brand-lockup--sm{gap:8px;min-width:0;flex:1}
+.page-honey-landing .brand-icon{
+  width:40px;height:40px;border-radius:22%;
+  border:var(--border) solid var(--ink);
+  box-shadow:2px 2px 0 var(--ink);
+  flex:0 0 auto;object-fit:cover;
+}
+.page-honey-landing .brand-lockup--sm .brand-icon{width:30px;height:30px;border-radius:22%;box-shadow:1px 1px 0 var(--ink)}
+.page-honey-landing .brand-wordmark{
   font-family:"Barlow Condensed",sans-serif;
   font-weight:800;
-  font-size:1.15rem;
-  letter-spacing:.12em;
+  font-size:1.05rem;
+  letter-spacing:.11em;
   text-transform:uppercase;
-  text-decoration:none;
-  color:var(--ink);
+  line-height:1.05;
 }
+.page-honey-landing .brand-wordmark .brand-q{color:var(--forest)}
+.page-honey-landing .hero-lockup{display:flex;gap:16px;align-items:flex-start;margin-bottom:4px}
+.page-honey-landing .hero-app-icon{
+  width:80px;height:80px;border-radius:22%;
+  border:var(--border) solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);
+  flex:0 0 auto;object-fit:cover;
+}
+.page-honey-landing .hero-lockup__text{flex:1;min-width:0}
 .page-honey-landing .eyebrow{
   font-family:"Barlow Condensed",sans-serif;
   font-weight:700;
@@ -152,6 +171,23 @@ html:has(.page-honey-landing){margin:0;scroll-behavior:smooth}
 .page-honey-landing .device__screen img,.page-honey-landing .device__screen video{
   width:100%;height:100%;object-fit:cover;object-position:top center;
 }
+.page-honey-landing .device__screen--video{position:relative}
+.page-honey-landing .video-play-overlay{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  border:0;padding:0;margin:0;cursor:pointer;
+  background:rgba(20,17,13,.45);color:#fff;z-index:4;
+  font-family:Nunito,sans-serif;font-weight:800;font-size:1rem;
+}
+.page-honey-landing .video-play-overlay[hidden]{display:none}
+.page-honey-landing .video-play-overlay__btn{
+  display:flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;
+  background:var(--green);border:var(--border) solid var(--ink);
+  box-shadow:var(--shadow-cta);color:var(--on-green);
+}
+.page-honey-landing .video-play-overlay__btn::before{
+  content:"";width:0;height:0;border-style:solid;
+  border-width:8px 0 8px 14px;border-color:transparent transparent transparent currentColor;
+}
 .page-honey-landing .device-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;align-items:flex-end}
 .page-honey-landing .device-row .device{width:min(220px,42vw);transform:scale(.96)}
 .page-honey-landing .device-row .device:last-child{transform:scale(1)}
@@ -218,7 +254,8 @@ html:has(.page-honey-landing){margin:0;scroll-behavior:smooth}
   transform:translateY(110%);transition:transform .25s ease;pointer-events:none;
 }
 .page-honey-landing .sticky-bar.is-visible{transform:translateY(0);pointer-events:auto}
-.page-honey-landing .sticky-bar .logo-wordmark{font-size:1rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.page-honey-landing .sticky-bar .brand-lockup{flex:1;min-width:0}
+.page-honey-landing .sticky-bar .brand-wordmark{font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .page-honey-landing .sticky-bar .app-store-link img{width:118px}
 
 .page-honey-landing .center{text-align:center}
@@ -227,6 +264,8 @@ html:has(.page-honey-landing){margin:0;scroll-behavior:smooth}
 .page-honey-landing .hero-grid.band__grid{align-items:center}
 
 @media (max-width:900px){
+  .page-honey-landing .hero-lockup{flex-direction:column;align-items:center;text-align:center}
+  .page-honey-landing .hero-app-icon{width:72px;height:72px}
   .page-honey-landing .band__grid{grid-template-columns:1fr}
   .page-honey-landing .band__grid.flip .band__phones{order:0}
   .page-honey-landing .band__grid.flip .band__copy{order:0}
