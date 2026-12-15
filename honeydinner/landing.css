@@ -41,15 +41,26 @@ html.motion-gentle .logo-mark--nav.is-wiggle{animation:logo-wiggle-gentle .4s ea
 .hd-splash-overlay.is-fading .hd-splash-overlay__logo{opacity:0}
 .hd-splash-overlay__logo{width:min(160px,42vw);height:auto;transform-origin:center center;will-change:transform,opacity}
 @media (min-width:960px){.hd-splash-overlay__logo{width:200px}}
-.hd-splash-overlay__logo:not(.is-gentle){animation:logo-bubble-stamp .85s cubic-bezier(.34,1.45,.48,1) forwards}
-.hd-splash-overlay__logo.is-gentle{animation:logo-bubble-gentle .55s ease-out forwards}
-@keyframes logo-bubble-stamp{0%{opacity:0;transform:scale(.42) rotate(8deg)}55%{opacity:1;transform:scale(1.07) rotate(-.5deg)}78%{transform:scale(.98) rotate(.3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
-@keyframes logo-bubble-gentle{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
-@keyframes rise{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
-@keyframes rise-gentle{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hd-splash-overlay__logo.is-stamp-full{animation:logo-bubble-stamp .9s cubic-bezier(.34,1.45,.48,1) forwards}
+.hd-splash-overlay__logo.is-stamp-gentle{animation:logo-bubble-stamp-gentle .75s cubic-bezier(.22,1,.36,1) forwards}
+.hd-splash-overlay.is-short .hd-splash-overlay__logo{width:min(120px,34vw)}
+@keyframes logo-bubble-stamp{0%{opacity:0;transform:scale(.5) rotate(8deg)}55%{opacity:1;transform:scale(1.08) rotate(-.5deg)}78%{transform:scale(.98) rotate(.3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes logo-bubble-stamp-gentle{0%{opacity:0;transform:scale(.5)}58%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(48px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes rise-gentle{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes rise-pop{0%{opacity:0;transform:translateY(44px) scale(.9)}72%{transform:translateY(-2px) scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes rise-pop-gentle{0%{opacity:0;transform:translateY(32px) scale(.92)}78%{transform:translateY(0) scale(1.02)}100%{opacity:1;transform:none}}
+@keyframes rise-num{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
 @keyframes slide{to{transform:translateX(-50%)}}
-@keyframes speech-answer-pop{0%{opacity:0;transform:scale(.35) translateY(10px)}55%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
-@keyframes speech-answer-gentle{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@keyframes speech-answer-pop{0%{opacity:0;transform:scale(.5) translateY(10px)}55%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes speech-answer-gentle{0%{opacity:0;transform:scale(.85)}72%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes logo-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes logo-breathe-gentle{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes phone-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes phone-float-gentle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes cta-pulse{0%,100%{box-shadow:6px 6px 0 var(--ink)}50%{box-shadow:8px 9px 0 var(--ink),0 0 0 2px rgba(255,194,26,.45)}}
+@keyframes cta-pulse-yellow{0%,100%{box-shadow:4px 4px 0 var(--ink)}50%{box-shadow:6px 7px 0 var(--ink),0 0 0 2px rgba(255,194,26,.55)}}
+@keyframes faq-answer-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 .hd-type-anton{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase}
 .hd-type-mono{font-family:"Space Mono",ui-monospace,monospace;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
@@ -59,13 +70,36 @@ html.motion-gentle .logo-mark--nav.is-wiggle{animation:logo-wiggle-gentle .4s ea
 .hd-page .lift:hover{transform:translateY(-8px)}
 .hd-page .cta{transition:transform .2s ease,box-shadow .2s ease}
 .hd-page .cta:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)!important}
+.hd-page .cta:active{transform:translate(3px,3px)!important;box-shadow:3px 3px 0 var(--ink)!important}
+.hd-btn--red.hd-btn--pulse{animation:cta-pulse 3s ease-in-out infinite}
+.hd-btn--yellow.hd-btn--pulse{animation:cta-pulse-yellow 3s ease-in-out infinite}
+.logo-mark--nav.is-revealed{animation:logo-breathe 4.2s ease-in-out infinite}
+html.motion-gentle .logo-mark--nav.is-revealed{animation-name:logo-breathe-gentle}
 
 /* Reveals: visible by default; JS enables motion (IO on all WebKit) */
 .hd-page .rv{opacity:1;transform:none}
-html.js-rv .hd-page .rv:not(.is-visible){opacity:0;transform:translateY(56px)}
-html.js-rv .hd-page .rv.is-visible{animation:rise .7s cubic-bezier(.22,1,.36,1) forwards}
-html.motion-gentle.js-rv .hd-page .rv:not(.is-visible){transform:translateY(12px)}
-html.motion-gentle.js-rv .hd-page .rv.is-visible{animation:rise-gentle .55s ease-out forwards}
+html.js-rv .hd-page .rv:not(.rv-stagger):not(.is-visible){opacity:0;transform:translateY(48px) scale(.94)}
+html.js-rv .hd-page .rv:not(.rv-stagger).is-visible{animation:rise .85s cubic-bezier(.22,1,.36,1) forwards}
+html.js-rv .hd-page .rv.rv-sec:not(.is-visible){transform:translateX(-24px) scale(1);opacity:0}
+html.js-rv .hd-page .rv.rv-sec.is-visible{animation:rise-num .75s cubic-bezier(.22,1,.36,1) forwards}
+html.motion-gentle.js-rv .hd-page .rv:not(.rv-stagger):not(.is-visible){transform:translateY(30px) scale(.96)}
+html.motion-gentle.js-rv .hd-page .rv:not(.rv-stagger).is-visible{animation:rise-gentle .75s cubic-bezier(.22,1,.36,1) forwards}
+html.js-rv .hd-page .rv.rv-stagger:not(.is-visible){opacity:1;transform:none}
+html.js-rv .hd-page .rv.rv-stagger:not(.is-visible)>*{opacity:0}
+html.js-rv .hd-page .rv.rv-stagger:not(.is-visible)>.hd-how__num{transform:translateX(-24px)}
+html.js-rv .hd-page .rv.rv-stagger:not(.is-visible)>*:not(.hd-how__num){transform:translateY(40px) scale(.9)}
+html.js-rv .hd-page .rv.rv-stagger.is-visible>*{animation:rise-pop .85s cubic-bezier(.22,1,.36,1) forwards}
+html.js-rv .hd-page .rv.rv-stagger.is-visible>.hd-how__num{animation-name:rise-num}
+html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(1){animation-delay:0ms}
+html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(2){animation-delay:90ms}
+html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(3){animation-delay:180ms}
+html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(4){animation-delay:270ms}
+html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(5){animation-delay:360ms}
+html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(6){animation-delay:450ms}
+html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(7){animation-delay:540ms}
+html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(8){animation-delay:630ms}
+html.motion-gentle.js-rv .hd-page .rv.rv-stagger:not(.is-visible)>*:not(.hd-how__num){transform:translateY(30px) scale(.92)}
+html.motion-gentle.js-rv .hd-page .rv.rv-stagger.is-visible>*{animation-name:rise-pop-gentle;animation-duration:.8s}
 
 /* Nav */
 .hd-nav{position:sticky;top:0;z-index:30;background:rgba(245,239,227,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:2px solid var(--ink);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
@@ -121,24 +155,26 @@ html.motion-gentle.js-rv .hd-page .rv.is-visible{animation:rise-gentle .55s ease
 .hd-hero__answer.is-live{animation:speech-answer-pop .45s cubic-bezier(.28,1.35,.42,1) forwards}
 html.motion-gentle .hd-hero__answer.is-live{animation:speech-answer-gentle .5s ease-out forwards}
 
-html.hero-wait .hd-hero-seq:not(.hd-hero-seq--answer){opacity:0;transform:translateY(18px)}
+html.hero-wait .hd-hero-seq:not(.hd-hero-seq--answer){opacity:0;transform:translateY(28px) scale(.97)}
 html.hero-wait .hd-hero-seq--answer{opacity:0}
-html.hero-intro .hd-hero-seq:not(.hd-hero-seq--answer){animation:hero-rise .45s cubic-bezier(.22,1,.36,1) forwards}
-html.hero-intro .hd-hero__kicker{animation-delay:.02s}
-html.hero-intro .hd-hero-seq--l1{animation-delay:.08s}
-html.hero-intro .hd-hero-seq--l2{animation-delay:.14s}
-html.hero-intro .hd-hero-seq--hl{animation-name:hero-hl-slap;animation-delay:.22s;animation-duration:.35s}
-html.hero-intro .hd-hero-seq--lede{animation-delay:.58s}
-html.hero-intro .hd-hero-seq--cta{animation-delay:.66s}
-html.hero-intro .hd-hero-seq--chips{animation-delay:.72s}
-html.hero-intro .hd-hero-seq--badge{animation-delay:.78s}
-html.hero-intro .hd-hero-seq--phone{animation-delay:.74s}
-html.motion-gentle.hero-intro .hd-hero-seq{animation-name:hero-rise-gentle;animation-duration:.4s}
-html.motion-gentle.hero-intro .hd-hero-seq--hl{animation-name:hero-hl-gentle}
-@keyframes hero-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes hero-rise-gentle{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes hero-hl-slap{0%{opacity:0;transform:rotate(6deg) scale(.9)}70%{transform:rotate(-3deg) scale(1.04)}100%{opacity:1;transform:rotate(-2deg) scale(1)}}
-@keyframes hero-hl-gentle{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:rotate(-2deg) scale(1)}}
+html.hero-intro .hd-hero-seq:not(.hd-hero-seq--answer){animation:hero-rise .55s cubic-bezier(.22,1,.36,1) forwards}
+html.hero-intro .hd-hero__kicker{animation-delay:.05s}
+html.hero-intro .hd-hero-seq--l1{animation-delay:.12s}
+html.hero-intro .hd-hero-seq--l2{animation-delay:.22s}
+html.hero-intro .hd-hero-seq--hl{animation-name:hero-hl-slap;animation-delay:.34s;animation-duration:.42s}
+html.hero-intro .hd-hero-seq--lede{animation-delay:.62s}
+html.hero-intro .hd-hero-seq--cta{animation-delay:.78s}
+html.hero-intro .hd-hero-seq--chips{animation-delay:.94s}
+html.hero-intro .hd-hero-seq--badge{animation-delay:1.06s}
+html.hero-intro .hd-hero-seq--phone{animation-delay:.88s}
+html.motion-gentle.hero-intro .hd-hero-seq:not(.hd-hero-seq--hl){animation-name:hero-rise-gentle;animation-duration:.5s}
+html.motion-gentle.hero-intro .hd-hero-seq--hl{animation-name:hero-hl-gentle;animation-duration:.45s}
+@keyframes hero-rise{from{opacity:0;transform:translateY(32px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes hero-rise-gentle{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes hero-hl-slap{0%{opacity:0;transform:rotate(6deg) scale(.88)}70%{transform:rotate(-3deg) scale(1.05)}100%{opacity:1;transform:rotate(-2deg) scale(1)}}
+@keyframes hero-hl-gentle{0%{opacity:0;transform:rotate(3deg) scale(.92)}100%{opacity:1;transform:rotate(-2deg) scale(1)}}
+.hd-hero__visual .hd-phone{animation:phone-float 4s ease-in-out infinite}
+html.motion-gentle .hd-hero__visual .hd-phone{animation-name:phone-float-gentle}
 .hd-hero__see-how{
   text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.06em;
   padding:14px 10px;min-height:44px;display:inline-flex;align-items:center;gap:8px;
@@ -265,8 +301,8 @@ html.motion-gentle.hero-intro .hd-hero-seq--hl{animation-name:hero-hl-gentle}
 
 /* Marquee */
 .hd-marquee-wrap{background:var(--yellow);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);overflow:hidden;white-space:nowrap;padding:18px 0}
-.hd-marquee{display:inline-flex;gap:48px;font-family:Anton,Impact,sans-serif;font-size:clamp(28px,6vw,44px);text-transform:uppercase;width:max-content;animation:slide 28s linear infinite}
-html.motion-gentle .hd-marquee{animation-duration:56s}
+.hd-marquee{display:inline-flex;gap:48px;font-family:Anton,Impact,sans-serif;font-size:clamp(28px,6vw,44px);text-transform:uppercase;width:max-content;animation:slide 26s linear infinite}
+html.motion-gentle .hd-marquee{animation-duration:28s}
 
 /* Pricing */
 .hd-pricing{padding:72px 0}
@@ -296,8 +332,10 @@ html.motion-gentle .hd-marquee{animation-duration:56s}
 .hd-faq__q{flex:1;line-height:1.25;padding:2px 0}
 .hd-faq__icon{
   flex:0 0 32px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;
-  font-size:22px;line-height:1;font-weight:800;
+  font-size:22px;line-height:1;font-weight:800;transition:transform .28s cubic-bezier(.22,1,.36,1);
 }
+.hd-faq details[open] .hd-faq__icon{transform:rotate(45deg)}
+.hd-faq details>p{animation:faq-answer-in .4s cubic-bezier(.22,1,.36,1)}
 .hd-faq p{margin:12px 0 0;color:#333;line-height:1.55}
 
 /* Final */
@@ -315,7 +353,6 @@ html.motion-gentle .hd-marquee{animation-duration:56s}
   padding:12px max(16px,env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right));
   background:var(--ink);color:var(--cream);align-items:center;justify-content:space-between;gap:10px;
 }
-.hd-dock.is-visible{display:flex}
 .hd-dock .hd-type-anton{font-size:clamp(15px,4vw,18px);line-height:1.05;padding-top:2px}
 
 /* Footer */
@@ -353,6 +390,11 @@ html.motion-gentle .hd-marquee{animation-duration:56s}
   .hd-nav__links{display:none}
   .hd-hero__actions{align-items:flex-start}
   .hd-hero__actions .hd-btn--red{width:auto;max-width:100%}
+  .hd-dock{
+    display:flex;transform:translateY(110%);opacity:0;pointer-events:none;visibility:hidden;
+    transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .45s ease,visibility 0s linear .5s;
+  }
+  .hd-dock.is-visible{transform:translateY(0);opacity:1;pointer-events:auto;visibility:visible;transition-delay:0s}
 }
 html.motion-gentle .hd-page .lift:hover{transform:translateY(-4px)}
 html.motion-gentle .hd-page .cta:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)!important}
