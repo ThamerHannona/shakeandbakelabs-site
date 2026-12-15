@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://shakeandbakelabs.com/honeydinner/og-share.jpg">
 <link rel="icon" type="image/png" href="/honeydinner/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/honeydinner/brand/apple-touch-icon.png">
-<link rel="preload" href="/honeydinner/screens/07-weekly-plan-this-week.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="/honeydinner/media/loops/hero-weekly-plan-poster.jpg" as="image" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -89,7 +89,10 @@ document.documentElement.classList.add('js-rv','hero-wait');
       <div class="hd-phone">
         <div class="hd-phone__island"></div>
         <div class="hd-phone__screen">
-          <img class="hd-screen-img hd-screen-img--plan" src="/honeydinner/screens/07-weekly-plan-this-week.webp" alt="" width="780" height="1592" fetchpriority="high" decoding="async">
+          <video class="hd-screen-loop hd-screen-loop--plan" data-loop-slot="hero-weekly-plan" width="590" height="1278" poster="/honeydinner/media/loops/hero-weekly-plan-poster.jpg" muted playsinline webkit-playsinline loop autoplay preload="metadata" aria-hidden="true">
+            <source src="/honeydinner/media/loops/hero-weekly-plan.webm" type="video/webm">
+            <source src="/honeydinner/media/loops/hero-weekly-plan.mp4" type="video/mp4">
+          </video>
         </div>
       </div>
     </div>
@@ -147,9 +150,9 @@ document.documentElement.classList.add('js-rv','hero-wait');
     <div class="hd-phone" style="max-width:min(340px,92vw)">
       <div class="hd-phone__island"></div>
       <div class="hd-phone__screen" id="demoPhone">
-        <video id="demoVideo" poster="/honeydinner/media/demo-receipt-to-plan-poster.jpg" playsinline webkit-playsinline muted loop autoplay preload="metadata" aria-label="Demo: receipt scan filling your meal plan">
-          <source src="/honeydinner/media/demo-receipt-to-plan.webm" type="video/webm">
-          <source src="/honeydinner/media/demo-receipt-to-plan.mp4" type="video/mp4">
+        <video id="demoVideo" class="hd-screen-loop" data-loop-slot="demo-receipt-to-plan" width="590" height="1278" poster="/honeydinner/media/loops/demo-receipt-to-plan-poster.jpg" playsinline webkit-playsinline muted loop autoplay preload="metadata" aria-label="Demo: receipt scan filling your meal plan">
+          <source src="/honeydinner/media/loops/demo-receipt-to-plan.webm" type="video/webm">
+          <source src="/honeydinner/media/loops/demo-receipt-to-plan.mp4" type="video/mp4">
         </video>
         <button type="button" id="demoPlayOverlay" hidden style="position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(0,0,0,.35);color:#fff;font-weight:800;cursor:pointer">Tap to play demo</button>
       </div>
@@ -243,7 +246,7 @@ document.documentElement.classList.add('js-rv','hero-wait');
         <figure class="hd-card__media">
           <div class="hd-phone">
             <div class="hd-phone__island"></div>
-            <div class="hd-phone__screen"><img class="hd-screen-img" src="/honeydinner/screens/01-import-instagram-share.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
+            <div class="hd-phone__screen"><video class="hd-screen-loop hd-screen-loop--lazy" data-loop-slot="card01-import" width="590" height="1278" poster="/honeydinner/media/loops/card01-import-poster.jpg" muted playsinline webkit-playsinline loop autoplay preload="none" aria-hidden="true"><source src="/honeydinner/media/loops/card01-import.webm" type="video/webm"><source src="/honeydinner/media/loops/card01-import.mp4" type="video/mp4"></video></div>
           </div>
         </figure>
         <p class="hd-card__tag">01 / IMPORT</p>
@@ -254,7 +257,7 @@ document.documentElement.classList.add('js-rv','hero-wait');
         <figure class="hd-card__media">
           <div class="hd-phone">
             <div class="hd-phone__island"></div>
-            <div class="hd-phone__screen"><img class="hd-screen-img" src="/honeydinner/screens/05-receipt-scan.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
+            <div class="hd-phone__screen"><video class="hd-screen-loop hd-screen-loop--lazy" data-loop-slot="card02-receipt-scan" width="590" height="1278" poster="/honeydinner/media/loops/card02-receipt-scan-poster.jpg" muted playsinline webkit-playsinline loop autoplay preload="none" aria-hidden="true"><source src="/honeydinner/media/loops/card02-receipt-scan.webm" type="video/webm"><source src="/honeydinner/media/loops/card02-receipt-scan.mp4" type="video/mp4"></video></div>
           </div>
         </figure>
         <p class="hd-card__tag">02 / SCAN</p>
@@ -265,7 +268,7 @@ document.documentElement.classList.add('js-rv','hero-wait');
         <figure class="hd-card__media">
           <div class="hd-phone">
             <div class="hd-phone__island"></div>
-            <div class="hd-phone__screen"><img class="hd-screen-img" src="/honeydinner/screens/04-cook-mode-step.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
+            <div class="hd-phone__screen"><video class="hd-screen-loop hd-screen-loop--lazy" data-loop-slot="card03-cook-mode" width="590" height="1278" poster="/honeydinner/media/loops/card03-cook-mode-poster.jpg" muted playsinline webkit-playsinline loop autoplay preload="none" aria-hidden="true"><source src="/honeydinner/media/loops/card03-cook-mode.webm" type="video/webm"><source src="/honeydinner/media/loops/card03-cook-mode.mp4" type="video/mp4"></video></div>
           </div>
         </figure>
         <p class="hd-card__tag">03 / COOK</p>
@@ -276,7 +279,7 @@ document.documentElement.classList.add('js-rv','hero-wait');
         <figure class="hd-card__media">
           <div class="hd-phone">
             <div class="hd-phone__island"></div>
-            <div class="hd-phone__screen"><img class="hd-screen-img" src="/honeydinner/screens/08-recipe-library.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
+            <div class="hd-phone__screen"><video class="hd-screen-loop hd-screen-loop--lazy" data-loop-slot="card04-recipe-library" width="590" height="1278" poster="/honeydinner/media/loops/card04-recipe-library-poster.jpg" muted playsinline webkit-playsinline loop autoplay preload="none" aria-hidden="true"><source src="/honeydinner/media/loops/card04-recipe-library.webm" type="video/webm"><source src="/honeydinner/media/loops/card04-recipe-library.mp4" type="video/mp4"></video></div>
           </div>
         </figure>
         <p class="hd-card__tag">04 / DISCOVER</p>
@@ -287,7 +290,7 @@ document.documentElement.classList.add('js-rv','hero-wait');
         <figure class="hd-card__media">
           <div class="hd-phone">
             <div class="hd-phone__island"></div>
-            <div class="hd-phone__screen"><img class="hd-screen-img" src="/honeydinner/screens/06-kitchen-list.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
+            <div class="hd-phone__screen"><video class="hd-screen-loop hd-screen-loop--lazy" data-loop-slot="card05-kitchen" width="590" height="1278" poster="/honeydinner/media/loops/card05-kitchen-poster.jpg" muted playsinline webkit-playsinline loop autoplay preload="none" aria-hidden="true"><source src="/honeydinner/media/loops/card05-kitchen.webm" type="video/webm"><source src="/honeydinner/media/loops/card05-kitchen.mp4" type="video/mp4"></video></div>
           </div>
         </figure>
         <p class="hd-card__tag">05 / SHOP</p>
@@ -298,7 +301,7 @@ document.documentElement.classList.add('js-rv','hero-wait');
         <figure class="hd-card__media">
           <div class="hd-phone">
             <div class="hd-phone__island"></div>
-            <div class="hd-phone__screen"><img class="hd-screen-img" src="/honeydinner/screens/07-weekly-plan-this-week.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
+            <div class="hd-phone__screen"><video class="hd-screen-loop hd-screen-loop--lazy" data-loop-slot="card06-share-weekly-plan" width="590" height="1278" poster="/honeydinner/media/loops/card06-share-weekly-plan-poster.jpg" muted playsinline webkit-playsinline loop autoplay preload="none" aria-hidden="true"><source src="/honeydinner/media/loops/card06-share-weekly-plan.webm" type="video/webm"><source src="/honeydinner/media/loops/card06-share-weekly-plan.mp4" type="video/mp4"></video></div>
           </div>
         </figure>
         <p class="hd-card__tag">06 / SHARE</p>
@@ -617,19 +620,49 @@ document.querySelectorAll('.app-store-link[data-ct]').forEach(function(a){
     window.addEventListener('scroll',toggleDock,{passive:true});
   }
 
-  var demoScreen=document.getElementById('demoPhone');
-  var v=document.getElementById('demoVideo');
-  var overlay=document.getElementById('demoPlayOverlay');
-  if(v){
-    v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
-    v.autoplay=true;
-    if(demoScreen){demoScreen.style.position='relative';}
-    function play(){if(overlay)overlay.hidden=true;try{var p=v.play();if(p&&p.catch)p.catch(function(){if(overlay)overlay.hidden=false;});}catch(e){if(overlay)overlay.hidden=false;}}
-    if('IntersectionObserver'in window){
-      new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){v.preload='auto';play();}else v.pause();});},{rootMargin:'80px'}).observe(v);
-    }else play();
-    if(overlay)overlay.addEventListener('click',play);
+  function prepLoopVideo(v){
+    v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;
+    v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.loop=true;v.autoplay=true;
   }
+  function wireLoopVideo(v,opts){
+    opts=opts||{};
+    prepLoopVideo(v);
+    var overlay=opts.overlay||null;
+    function play(){
+      if(overlay)overlay.hidden=true;
+      try{
+        var p=v.play();
+        if(p&&p.catch)p.catch(function(){if(overlay)overlay.hidden=false;});
+      }catch(e){if(overlay)overlay.hidden=false;}
+    }
+    if(!('IntersectionObserver'in window)){play();return;}
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          if(opts.lazy&&v.getAttribute('preload')==='none')v.preload='auto';
+          play();
+        }else v.pause();
+      });
+    },{rootMargin:opts.rootMargin||'100px',threshold:0.12}).observe(v);
+  }
+
+  var demoScreen=document.getElementById('demoPhone');
+  var overlay=document.getElementById('demoPlayOverlay');
+  if(demoScreen){demoScreen.style.position='relative';}
+  var demoV=document.getElementById('demoVideo');
+  if(demoV){
+    wireLoopVideo(demoV,{overlay:overlay,lazy:false,rootMargin:'80px'});
+    if(overlay)overlay.addEventListener('click',function(){
+      demoV.preload='auto';
+      try{var p=demoV.play();if(p&&p.catch)p.catch(function(){overlay.hidden=false;});}catch(e){overlay.hidden=false;}
+    });
+  }
+  document.querySelectorAll('.hd-screen-loop--lazy').forEach(function(el){
+    if(el===demoV)return;
+    wireLoopVideo(el,{lazy:true});
+  });
+  var heroLoop=document.querySelector('.hd-screen-loop--plan');
+  if(heroLoop&&heroLoop!==demoV)wireLoopVideo(heroLoop,{lazy:false,rootMargin:'40px'});
 })();
 </script>
 </body>

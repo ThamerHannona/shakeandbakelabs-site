@@ -226,10 +226,14 @@ html.motion-gentle .hd-hero__visual .hd-phone{animation-name:phone-float-sway}
   position:relative;width:100%;aspect-ratio:390/844;border-radius:32px;overflow:hidden;
   background:#0a0a0a;flex:0 0 auto;
 }
-.hd-phone__screen img,.hd-phone__screen video,.hd-screen-img{
+.hd-phone__screen img,.hd-screen-img{
   position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;
   object-fit:contain;object-position:top center;background:#111;
   transform:scale(.94);transform-origin:top center;
+}
+.hd-phone__screen video,.hd-screen-loop{
+  position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;
+  object-fit:cover;object-position:center top;background:#111;border:0;display:block;
 }
 .hd-card__media .hd-phone{padding:7px 6px 8px;border-width:6px;border-radius:32px;box-shadow:6px 6px 0 var(--ink)}
 .hd-card__media .hd-phone__screen{border-radius:22px}
