@@ -635,22 +635,26 @@ document.querySelectorAll('.app-store-link[data-ct]').forEach(function(a){
         if(p&&p.catch)p.catch(function(){if(overlay)overlay.hidden=false;});
       }catch(e){if(overlay)overlay.hidden=false;}
     }
-    function playWhenReady(){
-      if(v.readyState>=2){play();return;}
-      v.addEventListener('loadeddata',function(){play();},{once:true});
+    function kick(){
+      if(opts.lazy&&v.getAttribute('preload')==='none'){
+        v.preload='auto';
+        if(v.networkState===HTMLMediaElement.NETWORK_EMPTY)v.load();
+      }
+      play();
+      if(v.readyState<2){
+        v.addEventListener('loadeddata',play,{once:true});
+        v.addEventListener('canplay',play,{once:true});
+      }
+      setTimeout(play,180);
+      setTimeout(play,520);
     }
-    if(!('IntersectionObserver'in window)){playWhenReady();return;}
+    if(!('IntersectionObserver'in window)){kick();return;}
     new IntersectionObserver(function(es){
       es.forEach(function(e){
-        if(e.isIntersecting){
-          if(opts.lazy&&v.getAttribute('preload')==='none'){
-            v.preload='auto';
-            if(v.networkState===HTMLMediaElement.NETWORK_EMPTY)v.load();
-          }
-          playWhenReady();
-        }else v.pause();
+        if(e.isIntersecting)kick();
+        else v.pause();
       });
-    },{rootMargin:opts.rootMargin||'100px',threshold:0.12}).observe(v);
+    },{rootMargin:opts.rootMargin||'100px',threshold:0.08}).observe(v);
   }
 
   var demoScreen=document.getElementById('demoPhone');
