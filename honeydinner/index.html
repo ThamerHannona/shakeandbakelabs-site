@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/honeydinner/landing.css">
 <script>
-document.documentElement.classList.add('js-rv','js-splash-lazy');
+document.documentElement.classList.add('js-rv','hero-wait');
 (function(){
   var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
   function upd(){document.documentElement.classList.toggle('motion-gentle',mq.matches);}
@@ -41,15 +41,15 @@ document.documentElement.classList.add('js-rv','js-splash-lazy');
 
 <div class="hd-nav">
 <header class="hd-wrap hd-nav__inner">
-  <a class="hd-nav__brand hd-anchor" href="#top" aria-label="Honey, Dinner? home">
-    <img class="logo-mark logo-mark--nav logo-mark--splash" src="/honeydinner/brand/logo-bubble.png" srcset="/honeydinner/brand/logo-bubble.png 480w, /honeydinner/brand/logo-bubble@2x.png 960w" sizes="40px" alt="" width="48" height="48" decoding="async">
+  <a class="hd-nav__brand hd-anchor" href="#top" aria-label="Honey, Dinner? home" id="navLogoLink">
+    <img class="logo-mark logo-mark--nav" id="navLogo" src="/honeydinner/brand/logo-bubble.png" srcset="/honeydinner/brand/logo-bubble.png 480w, /honeydinner/brand/logo-bubble@2x.png 960w" sizes="40px" alt="" width="40" height="40" decoding="async">
   </a>
   <nav class="hd-nav__links" aria-label="Main">
     <a class="hd-anchor" href="#how">How it works</a>
     <a class="hd-anchor" href="#features">Features</a>
     <a class="hd-anchor" href="#pricing">Plans</a>
     <a class="hd-anchor" href="#faq">FAQ</a>
-    <a class="cta hd-btn hd-btn--yellow app-store-link" href="#" data-ct="hd-site-hero">Get it free ↗</a>
+    <a class="cta hd-btn hd-btn--yellow app-store-link" href="#" data-ct="hd-site-hero"><span class="hd-btn__label">Get it free ↗</span></a>
   </nav>
 </header>
 </div>
@@ -58,35 +58,38 @@ document.documentElement.classList.add('js-rv','js-splash-lazy');
 
 <section class="hd-hero" id="top">
   <div class="hd-wrap hd-hero__grid">
-    <div class="hd-hero__copy">
-      <p class="hd-hero__kicker">001 — THE DINNER APP FOR REAL HOUSEHOLDS</p>
-      <h1 class="hd-hero__title" id="hero-title">Honey,<br>what&rsquo;s for <span class="hd-highlight">dinner?</span></h1>
-      <p class="hd-hero__answer" id="heroAnswer" hidden aria-hidden="true">Already planned.</p>
-      <p class="hd-hero__lede">Other apps save recipes. <strong>Honey, Dinner? decides dinner.</strong> Save from TikTok and Instagram, scan your groceries, and get tonight&rsquo;s pick from what&rsquo;s already in your kitchen.</p>
-      <div class="hd-hero__actions">
+    <div class="hd-hero__copy" id="heroCopy">
+      <p class="hd-hero__kicker hd-hero-seq">001 — THE DINNER APP FOR REAL HOUSEHOLDS</p>
+      <h1 class="hd-hero__title" id="hero-title">
+        <span class="hd-hero-seq hd-hero-seq--l1">Honey,</span>
+        <span class="hd-hero-seq hd-hero-seq--l2">what&rsquo;s for <span class="hd-highlight hd-hero-seq--hl">dinner?</span></span>
+      </h1>
+      <p class="hd-hero__answer hd-hero-seq hd-hero-seq--answer" id="heroAnswer" hidden aria-hidden="true"><span class="hd-hero__answer-text">Already planned.</span></p>
+      <p class="hd-hero__lede hd-hero-seq hd-hero-seq--lede">Other apps save recipes. <strong>Honey, Dinner? decides dinner.</strong> Save from TikTok and Instagram, scan your groceries, and get tonight&rsquo;s pick from what&rsquo;s already in your kitchen.</p>
+      <div class="hd-hero__actions hd-hero-seq hd-hero-seq--cta">
         <a class="cta hd-btn hd-btn--red app-store-link" href="#" data-ct="hd-site-hero" aria-label="Get Honey, Dinner? on the App Store">
           <svg aria-hidden="true" width="18" height="22" viewBox="0 0 18 22" fill="#FFF"><path d="M14.9 11.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM12.4 4.1c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg>
-          Get tonight&rsquo;s dinner free
+          <span class="hd-btn__label">Get tonight&rsquo;s dinner free</span>
         </a>
         <a class="hd-hero__see-how hd-type-mono hd-anchor" href="#how">See how it works →</a>
       </div>
-      <div class="hd-hero__chips" role="list">
+      <div class="hd-hero__chips hd-hero-seq hd-hero-seq--chips" role="list">
         <span role="listitem">✓ Free on iPhone</span>
         <span role="listitem">✓ No ads, ever</span>
         <span role="listitem">✓ No account needed</span>
       </div>
-      <div class="hd-hero__badge">
+      <div class="hd-hero__badge hd-hero-seq hd-hero-seq--badge">
         <a class="app-store-link app-store-link--lg" href="#" data-ct="hd-site-hero" aria-label="Download on the App Store">
           <img src="/honeydinner/img/download-on-the-app-store.svg" alt="Download on the App Store" width="156" height="52" decoding="async">
         </a>
       </div>
     </div>
-    <div class="hd-hero__visual" aria-hidden="true">
+    <div class="hd-hero__visual hd-hero-seq hd-hero-seq--phone" aria-hidden="true">
       <div class="hd-hero__visual-bg"></div>
       <div class="hd-phone">
         <div class="hd-phone__island"></div>
         <div class="hd-phone__screen">
-          <img src="/honeydinner/screens/07-weekly-plan-this-week.webp" alt="" width="780" height="1592" fetchpriority="high" decoding="async">
+          <img class="hd-screen-img hd-screen-img--plan" src="/honeydinner/screens/07-weekly-plan-this-week.webp" alt="" width="780" height="1592" fetchpriority="high" decoding="async">
         </div>
       </div>
     </div>
@@ -137,7 +140,7 @@ document.documentElement.classList.add('js-rv','js-splash-lazy');
       <span class="hd-how__step">Cook</span>
       <span class="hd-how__label">Hands-free, with voice</span>
       <p>Big steps, timers and a voice that reads them out. Step pictures come with Plus.</p>
-      <a class="cta hd-btn hd-btn--black app-store-link" href="#" data-ct="hd-site-feature" style="align-self:flex-start;padding:12px 20px;margin-top:8px">Start free →</a>
+      <a class="cta hd-btn hd-btn--black app-store-link" href="#" data-ct="hd-site-feature" style="align-self:flex-start;padding:12px 20px;margin-top:8px"><span class="hd-btn__label">Start free →</span></a>
     </div>
   </div>
   <div class="hd-wrap hd-how__demo rv">
@@ -214,7 +217,7 @@ document.documentElement.classList.add('js-rv','js-splash-lazy');
         <figure class="hd-card__media">
           <div class="hd-phone">
             <div class="hd-phone__island"></div>
-            <div class="hd-phone__screen"><img src="/honeydinner/screens/01-import-instagram-share.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
+            <div class="hd-phone__screen"><img class="hd-screen-img" src="/honeydinner/screens/01-import-instagram-share.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
           </div>
         </figure>
         <p class="hd-card__tag">01 / IMPORT</p>
@@ -225,7 +228,7 @@ document.documentElement.classList.add('js-rv','js-splash-lazy');
         <figure class="hd-card__media">
           <div class="hd-phone">
             <div class="hd-phone__island"></div>
-            <div class="hd-phone__screen"><img src="/honeydinner/screens/05-receipt-scan.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
+            <div class="hd-phone__screen"><img class="hd-screen-img" src="/honeydinner/screens/05-receipt-scan.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
           </div>
         </figure>
         <p class="hd-card__tag">02 / SCAN</p>
@@ -236,7 +239,7 @@ document.documentElement.classList.add('js-rv','js-splash-lazy');
         <figure class="hd-card__media">
           <div class="hd-phone">
             <div class="hd-phone__island"></div>
-            <div class="hd-phone__screen"><img src="/honeydinner/screens/04-cook-mode-step.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
+            <div class="hd-phone__screen"><img class="hd-screen-img" src="/honeydinner/screens/04-cook-mode-step.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
           </div>
         </figure>
         <p class="hd-card__tag">03 / COOK</p>
@@ -247,7 +250,7 @@ document.documentElement.classList.add('js-rv','js-splash-lazy');
         <figure class="hd-card__media">
           <div class="hd-phone">
             <div class="hd-phone__island"></div>
-            <div class="hd-phone__screen"><img src="/honeydinner/screens/08-recipe-library.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
+            <div class="hd-phone__screen"><img class="hd-screen-img" src="/honeydinner/screens/08-recipe-library.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
           </div>
         </figure>
         <p class="hd-card__tag">04 / DISCOVER</p>
@@ -258,7 +261,7 @@ document.documentElement.classList.add('js-rv','js-splash-lazy');
         <figure class="hd-card__media">
           <div class="hd-phone">
             <div class="hd-phone__island"></div>
-            <div class="hd-phone__screen"><img src="/honeydinner/screens/06-kitchen-list.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
+            <div class="hd-phone__screen"><img class="hd-screen-img" src="/honeydinner/screens/06-kitchen-list.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
           </div>
         </figure>
         <p class="hd-card__tag">05 / SHOP</p>
@@ -269,7 +272,7 @@ document.documentElement.classList.add('js-rv','js-splash-lazy');
         <figure class="hd-card__media">
           <div class="hd-phone">
             <div class="hd-phone__island"></div>
-            <div class="hd-phone__screen"><img src="/honeydinner/screens/07-weekly-plan-this-week.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
+            <div class="hd-phone__screen"><img class="hd-screen-img" src="/honeydinner/screens/07-weekly-plan-this-week.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
           </div>
         </figure>
         <p class="hd-card__tag">06 / SHARE</p>
@@ -296,7 +299,7 @@ document.documentElement.classList.add('js-rv','js-splash-lazy');
     <div class="hd-pricing__grid">
       <div class="rv">
         <div class="hd-price-card hd-price-card--free">
-          <p class="hd-price-card__tier">FREE</p>
+          <p class="hd-price-card__tier">STARTER</p>
           <p class="hd-price-card__name">Free</p>
           <ul>
             <li>Save and organize recipes</li>
@@ -305,20 +308,21 @@ document.documentElement.classList.add('js-rv','js-splash-lazy');
             <li>Meal plan and grocery list</li>
             <li>Cook mode with text steps</li>
           </ul>
-          <a class="cta hd-btn hd-btn--black app-store-link" href="#" data-ct="hd-site-feature">Download free</a>
+          <a class="cta hd-btn hd-btn--black app-store-link" href="#" data-ct="hd-site-feature"><span class="hd-btn__label">Download free</span></a>
         </div>
       </div>
       <div class="rv">
         <div class="hd-price-card hd-price-card--plus">
-          <p class="hd-price-card__tier">PLUS · 7-DAY FREE TRIAL</p>
-          <p class="hd-price-card__name" style="font-size:clamp(40px,8vw,56px)">Plus</p>
+          <p class="hd-price-card__tier">UPGRADE</p>
+          <p class="hd-price-card__name">Plus</p>
+          <p class="hd-price-card__sub">7-day free trial</p>
           <ul>
             <li>Unlimited imports and scans</li>
             <li>Voice cook mode with step pictures</li>
             <li>Unlimited FridgeGenie ideas</li>
             <li>Cancel anytime in Apple settings</li>
           </ul>
-          <a class="cta hd-btn hd-btn--yellow app-store-link" href="#" data-ct="hd-site-feature" style="border-width:3px">Start your free week</a>
+          <a class="cta hd-btn hd-btn--yellow app-store-link" href="#" data-ct="hd-site-feature"><span class="hd-btn__label">Start your free week</span></a>
         </div>
       </div>
     </div>
@@ -353,9 +357,9 @@ document.documentElement.classList.add('js-rv','js-splash-lazy');
   <div class="hd-wrap hd-final__grid">
     <div class="hd-final__main rv" id="finalCta">
       <span class="hd-type-mono" style="font-size:14px">007</span>
-      <img class="logo-mark logo-mark--final logo-mark--splash-lazy" data-splash-target src="/honeydinner/brand/logo-bubble.png" srcset="/honeydinner/brand/logo-bubble.png 480w, /honeydinner/brand/logo-bubble@2x.png 960w" sizes="56px" alt="" width="56" height="56" loading="lazy" decoding="async">
+      <img class="logo-mark logo-mark--final" src="/honeydinner/brand/logo-bubble.png" srcset="/honeydinner/brand/logo-bubble.png 480w, /honeydinner/brand/logo-bubble@2x.png 960w" sizes="56px" alt="" width="56" height="56" loading="lazy" decoding="async">
       <h2 class="hd-final__title" id="final-title">Stop asking.<br><span style="color:#D93A20">Start eating.</span></h2>
-      <a class="cta hd-btn hd-btn--red app-store-link" href="#" data-ct="hd-site-footer" aria-label="Download free on the App Store">Download free on the App Store ↗</a>
+      <a class="cta hd-btn hd-btn--red app-store-link" href="#" data-ct="hd-site-footer" aria-label="Download free on the App Store"><span class="hd-btn__label">Download free on the App Store ↗</span></a>
       <p style="margin-top:20px;font-family:'Space Mono',monospace;font-size:13px;font-weight:700;text-transform:uppercase">Free · No ads · No account · iPhone</p>
       <a class="app-store-link app-store-link--lg" href="#" data-ct="hd-site-footer" aria-label="Download on the App Store" style="display:inline-block;margin-top:16px">
         <img src="/honeydinner/img/download-on-the-app-store.svg" alt="Download on the App Store" width="156" height="52" loading="lazy" decoding="async">
@@ -374,9 +378,9 @@ document.documentElement.classList.add('js-rv','js-splash-lazy');
 </main>
 
 <div class="hd-dock" id="hdDock" aria-hidden="true">
-  <img class="logo-mark logo-mark--dock logo-mark--splash-lazy" data-splash-target src="/honeydinner/brand/logo-bubble.png" alt="" width="32" height="32" decoding="async" aria-hidden="true">
+  <img class="logo-mark logo-mark--dock" src="/honeydinner/brand/logo-bubble.png" alt="" width="32" height="32" decoding="async" aria-hidden="true">
   <span class="hd-type-anton" style="font-size:18px;flex:1;text-transform:uppercase" aria-hidden="true">Dinner, decided.</span>
-  <a class="cta hd-btn hd-btn--yellow hd-btn--dock app-store-link" href="#" data-ct="hd-site-sticky">Get it free</a>
+  <a class="cta hd-btn hd-btn--yellow hd-btn--dock app-store-link" href="#" data-ct="hd-site-sticky"><span class="hd-btn__label">Get it free</span></a>
 </div>
 
 <footer class="hd-footer">
@@ -440,13 +444,92 @@ document.querySelectorAll('.app-store-link[data-ct]').forEach(function(a){
     });
   });
 
-  var answer=document.getElementById('heroAnswer');
-  if(answer){
-    setTimeout(function(){
+  var gentle=document.documentElement.classList.contains('motion-gentle');
+  var heroStarted=false;
+  var navLogo=document.getElementById('navLogo');
+  var SPLASH_LOGO='/honeydinner/brand/logo-bubble.png';
+  var SPLASH_LOGO2='/honeydinner/brand/logo-bubble@2x.png';
+
+  function startHeroIntro(){
+    if(heroStarted)return;
+    heroStarted=true;
+    document.documentElement.classList.remove('hero-wait');
+    document.documentElement.classList.add('hero-intro');
+    var answer=document.getElementById('heroAnswer');
+    var t0=performance.now();
+    function step(ms,fn){setTimeout(fn,ms);}
+    step(480,function(){
+      if(!answer)return;
       answer.removeAttribute('hidden');
       answer.setAttribute('aria-hidden','false');
       answer.classList.add('is-live');
-    },1500);
+    });
+    setTimeout(function(){
+      document.documentElement.classList.add('hero-intro-done');
+    },820);
+  }
+
+  function skipSplash(){
+    document.documentElement.classList.add('splash-done');
+    startHeroIntro();
+  }
+
+  function runLaunchSplash(done){
+    var skip=location.hash||sessionStorage.getItem('hdSplashSeen');
+    if(skip||!navLogo){skipSplash();if(done)done();return;}
+    sessionStorage.setItem('hdSplashSeen','1');
+    document.documentElement.classList.add('hd-splash-active');
+    var ov=document.createElement('div');
+    ov.className='hd-splash-overlay';
+    ov.setAttribute('aria-hidden','true');
+    var img=document.createElement('img');
+    img.className='hd-splash-overlay__logo'+(gentle?' is-gentle':'');
+    img.src=SPLASH_LOGO;
+    img.srcset=SPLASH_LOGO+' 480w, '+SPLASH_LOGO2+' 960w';
+    img.sizes='(max-width:960px) 160px, 200px';
+    img.alt='';
+    img.width=200;img.height=200;
+    ov.appendChild(img);
+    document.body.appendChild(ov);
+    var kill=setTimeout(function(){finish();},1600);
+    function finish(){
+      clearTimeout(kill);
+      if(ov.parentNode)ov.parentNode.removeChild(ov);
+      document.documentElement.classList.remove('hd-splash-active');
+      document.documentElement.classList.add('splash-done');
+      if(navLogo)navLogo.classList.add('is-revealed');
+      startHeroIntro();
+      if(done)done();
+    }
+    function handoff(){
+      startHeroIntro();
+      var n=navLogo.getBoundingClientRect();
+      var b=img.getBoundingClientRect();
+      if(!b.width||!n.width){finish();return;}
+      var scale=n.width/b.width;
+      var dx=(n.left+n.width/2)-(b.left+b.width/2);
+      var dy=(n.top+n.height/2)-(b.top+b.height/2);
+      img.style.animation='none';
+      img.style.transition='none';
+      img.style.transform='translate('+dx+'px,'+dy+'px) scale('+scale+')';
+      ov.classList.add('is-handoff');
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          img.style.transition=gentle?'transform .35s ease, opacity .25s ease':'transform .5s cubic-bezier(.4,0,.2,1), opacity .25s ease';
+        });
+      });
+      setTimeout(function(){ov.classList.add('is-fading');},gentle?120:200);
+      setTimeout(finish,gentle?380:520);
+    }
+    var stampMs=gentle?620:900;
+    setTimeout(handoff,stampMs);
+  }
+  runLaunchSplash();
+
+  if(navLogo){
+    var wiggle=function(){navLogo.classList.remove('is-wiggle');void navLogo.offsetWidth;navLogo.classList.add('is-wiggle');};
+    document.getElementById('navLogoLink').addEventListener('click',function(e){if(location.hash==='#top'){e.preventDefault();wiggle();}});
+    navLogo.addEventListener('animationend',function(ev){if(ev.animationName==='logo-wiggle')navLogo.classList.remove('is-wiggle');});
   }
 
   var rvEls=document.querySelectorAll('.rv');
@@ -465,20 +548,6 @@ document.querySelectorAll('.app-store-link[data-ct]').forEach(function(a){
           rvEls.forEach(function(el){el.classList.add('is-visible');});
         }
       },2200);
-    }
-  }
-
-  var splashLazy=document.querySelectorAll('[data-splash-target]');
-  if(splashLazy.length){
-    if(!('IntersectionObserver'in window)){
-      splashLazy.forEach(function(el){el.classList.add('is-splashed');});
-    }else{
-      var splashIo=new IntersectionObserver(function(entries){
-        entries.forEach(function(e){
-          if(e.isIntersecting){e.target.classList.add('is-splashed');splashIo.unobserve(e.target);}
-        });
-      },{threshold:0.35,rootMargin:'0px 0px -10% 0px'});
-      splashLazy.forEach(function(el){splashIo.observe(el);});
     }
   }
 
