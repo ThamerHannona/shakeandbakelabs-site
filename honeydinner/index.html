@@ -635,12 +635,19 @@ document.querySelectorAll('.app-store-link[data-ct]').forEach(function(a){
         if(p&&p.catch)p.catch(function(){if(overlay)overlay.hidden=false;});
       }catch(e){if(overlay)overlay.hidden=false;}
     }
-    if(!('IntersectionObserver'in window)){play();return;}
+    function playWhenReady(){
+      if(v.readyState>=2){play();return;}
+      v.addEventListener('loadeddata',function(){play();},{once:true});
+    }
+    if(!('IntersectionObserver'in window)){playWhenReady();return;}
     new IntersectionObserver(function(es){
       es.forEach(function(e){
         if(e.isIntersecting){
-          if(opts.lazy&&v.getAttribute('preload')==='none')v.preload='auto';
-          play();
+          if(opts.lazy&&v.getAttribute('preload')==='none'){
+            v.preload='auto';
+            if(v.networkState===HTMLMediaElement.NETWORK_EMPTY)v.load();
+          }
+          playWhenReady();
         }else v.pause();
       });
     },{rootMargin:opts.rootMargin||'100px',threshold:0.12}).observe(v);
