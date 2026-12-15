@@ -3,275 +3,381 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F4EDE0">
+<meta name="theme-color" content="#F5EFE3">
 <meta name="apple-itunes-app" content="app-id=6833699460">
-<title>Honey, Dinner? · Tonight’s dinner, already decided</title>
-<meta name="description" content="Save recipes from TikTok and Instagram, plan the week from what’s in your kitchen, and cook hands-free on iPhone. Free to download. No ads. No account required.">
+<title>Honey, Dinner? — dinner, decided</title>
+<meta name="description" content="Honey, Dinner? decides dinner: save recipes from TikTok and Instagram, scan your groceries, and get tonight's pick from what's in your kitchen.">
 <link rel="canonical" href="https://shakeandbakelabs.com/honeydinner/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shakeandbakelabs.com/honeydinner/">
-<meta property="og:title" content="Honey, Dinner? · Tonight’s dinner, already decided">
-<meta property="og:description" content="The question every home asks at 6pm — answered. Save recipes, plan the week, cook hands-free on iPhone.">
+<meta property="og:title" content="Honey, Dinner? — dinner, decided">
+<meta property="og:description" content="Save recipes, scan your fridge or receipt, and get tonight's dinner from what's already in your kitchen. Free on iPhone.">
 <meta property="og:image" content="https://shakeandbakelabs.com/honeydinner/og-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Honey, Dinner? · Tonight’s dinner, already decided">
-<meta name="twitter:description" content="Save recipes from TikTok and Instagram, plan the week, cook hands-free.">
+<meta name="twitter:title" content="Honey, Dinner? — dinner, decided">
+<meta name="twitter:description" content="The dinner app for real households. No ads. No account needed.">
 <meta name="twitter:image" content="https://shakeandbakelabs.com/honeydinner/og-share.jpg">
 <link rel="icon" type="image/png" href="/honeydinner/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/honeydinner/brand/apple-touch-icon.png">
-<link rel="preload" href="/honeydinner/screens/02-import-reading-your-post.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="/honeydinner/screens/07-weekly-plan-this-week.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Caveat+Brush&family=Fraunces:ital,wght@0,600;1,600&family=Nunito:wght@500;600;700;800&display=swap" as="style">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Caveat+Brush&family=Fraunces:ital,wght@0,600;1,600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/honeydinner/landing.css">
 </head>
-<body class="page-honey-landing">
-<a class="skip" href="#main">Skip to content</a>
+<body class="page-honey-landing hd-page">
+<a class="hd-skip" href="#main">Skip to content</a>
 
-<div class="sticky-bar" id="stickyBar" aria-hidden="true">
-  <a class="brand-lockup brand-lockup--sm" href="/honeydinner/" aria-label="Honey, Dinner?">
-    <img class="logo-mark logo-mark--bar" src="/honeydinner/brand/logo-bubble.png" srcset="/honeydinner/brand/logo-bubble.png 480w, /honeydinner/brand/logo-bubble@2x.png 960w" sizes="36px" alt="" width="48" height="48" decoding="async">
+<div class="hd-nav">
+<header class="hd-wrap hd-nav__inner">
+  <a class="hd-nav__brand" href="#top" aria-label="Honey, Dinner? home">
+    <img class="logo-mark logo-mark--nav logo-mark--splash" src="/honeydinner/brand/logo-bubble.png" srcset="/honeydinner/brand/logo-bubble.png 480w, /honeydinner/brand/logo-bubble@2x.png 960w" sizes="40px" alt="" width="48" height="48" decoding="async">
   </a>
-  <a class="app-store-link app-store-link--sticky" href="#" data-ct="hd-site-sticky" aria-label="Download on the App Store">
-    <img src="/honeydinner/img/download-on-the-app-store.svg" alt="" width="118" height="40" loading="eager" fetchpriority="high" decoding="async">
-  </a>
-</div>
-
-<header class="wrap site-nav">
-  <a class="brand-lockup" href="/honeydinner/" aria-label="Honey, Dinner?">
-    <img class="logo-mark logo-mark--nav" src="/honeydinner/brand/logo-bubble.png" srcset="/honeydinner/brand/logo-bubble.png 480w, /honeydinner/brand/logo-bubble@2x.png 960w" sizes="40px" alt="" width="48" height="48" decoding="async">
-  </a>
-  <nav aria-label="Site">
-    <a href="/honeydinner/support/">Support</a>
-    <a href="/honeydinner/privacy/">Privacy</a>
-    <a href="/honeydinner/terms/">Terms</a>
-    <a class="app-store-link nav-cta" href="#" data-ct="hd-site-hero" aria-label="Download on the App Store">
-      <img src="/honeydinner/img/download-on-the-app-store.svg" alt="" width="120" height="40" decoding="async">
-    </a>
+  <nav class="hd-nav__links" aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#pricing">Plans</a>
+    <a href="#faq">FAQ</a>
+    <a class="cta hd-btn hd-btn--yellow app-store-link" href="#" data-ct="hd-site-hero">Get it free ↗</a>
   </nav>
 </header>
+</div>
 
 <main id="main">
 
-<section class="hero-v2 band--cream" aria-labelledby="hero-title">
-  <div class="wrap hero-v2__grid">
-  <div class="hero-v2__copy">
-    <a class="hero-logo-link" href="/honeydinner/" aria-label="Honey, Dinner?">
-      <img class="logo-mark logo-mark--hero logo-mark--splash" src="/honeydinner/brand/logo-bubble.png" srcset="/honeydinner/brand/logo-bubble.png 480w, /honeydinner/brand/logo-bubble@2x.png 960w" sizes="(max-width:900px) 160px, 200px" alt="" width="160" height="161" fetchpriority="high" decoding="async">
-    </a>
-
-    <div class="convo" id="heroConvo">
-      <p class="speech speech--ask" id="hero-title"><span class="speech__text display display--bubble">Honey, what&rsquo;s for dinner?</span></p>
-      <p class="speech speech--answer" hidden><span class="speech__text display display--answer">Already planned.</span></p>
+<section class="hd-hero" id="top">
+  <div class="hd-wrap hd-hero__grid">
+    <div class="hd-hero__copy">
+      <p class="hd-hero__kicker">001 — THE DINNER APP FOR REAL HOUSEHOLDS</p>
+      <h1 class="hd-hero__title" id="hero-title">Honey,<br>what&rsquo;s for <span class="hd-highlight">dinner?</span></h1>
+      <p class="hd-hero__answer" id="heroAnswer" hidden aria-hidden="true">Already planned.</p>
+      <p class="hd-hero__lede">Other apps save recipes. <strong>Honey, Dinner? decides dinner.</strong> Save from TikTok and Instagram, scan your groceries, and get tonight&rsquo;s pick from what&rsquo;s already in your kitchen.</p>
+      <div class="hd-hero__actions">
+        <a class="cta hd-btn hd-btn--red app-store-link" href="#" data-ct="hd-site-hero" aria-label="Get Honey, Dinner? on the App Store">
+          <svg aria-hidden="true" width="18" height="22" viewBox="0 0 18 22" fill="#FFF"><path d="M14.9 11.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM12.4 4.1c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg>
+          Get tonight&rsquo;s dinner free
+        </a>
+        <a class="hd-type-mono" href="#how" style="text-decoration:none;font-size:14px;padding:14px 6px;display:inline-flex;align-items:center;gap:8px;text-underline-offset:6px">See how it works →</a>
+      </div>
+      <div class="hd-hero__chips" role="list">
+        <span role="listitem">✓ Free on iPhone</span>
+        <span role="listitem">✓ No ads, ever</span>
+        <span role="listitem">✓ No account needed</span>
+      </div>
+      <div style="margin-top:24px">
+        <a class="app-store-link app-store-link--lg" href="#" data-ct="hd-site-hero" aria-label="Download on the App Store">
+          <img src="/honeydinner/img/download-on-the-app-store.svg" alt="Download on the App Store" width="156" height="52" decoding="async">
+        </a>
+      </div>
     </div>
+    <div class="hd-hero__visual" aria-hidden="true">
+      <div class="hd-hero__visual-bg"></div>
+      <div class="hd-phone">
+        <div class="hd-phone__island"></div>
+        <div class="hd-phone__screen">
+          <img src="/honeydinner/screens/07-weekly-plan-this-week.webp" alt="" width="780" height="1592" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <p class="hero-v2__sub">Save recipes from TikTok and Instagram, plan the week from what&rsquo;s in your kitchen, and cook hands-free.</p>
+<section class="hd-statement" aria-label="Value statement">
+  <div class="hd-wrap hd-statement__inner rv">
+    <span class="hd-type-mono" style="font-size:14px">002</span>
+    <span class="hd-statement__word">Save</span>
+    <span class="hd-statement__rule" aria-hidden="true"></span>
+    <span class="hd-statement__word">Scan</span>
+    <span class="hd-statement__rule" aria-hidden="true"></span>
+    <span class="hd-statement__word hd-statement__word--accent">Eat</span>
+    <span class="hd-statement__aside">You saved 200 recipes. You cooked four. We fix that.</span>
+  </div>
+</section>
 
-    <div class="hero-v2__cta">
-      <a class="app-store-link app-store-link--lg" href="#" data-ct="hd-site-hero" aria-label="Download on the App Store">
-        <img src="/honeydinner/img/download-on-the-app-store.svg" alt="Download on the App Store" width="156" height="52" fetchpriority="high" decoding="async">
+<section class="hd-how" id="how" aria-labelledby="how-title">
+  <div class="hd-wrap hd-how__head">
+    <h2 class="hd-how__title rv" id="how-title">How dinner<br>gets decided</h2>
+    <span class="hd-type-mono rv" style="font-size:14px">003 — FOUR STEPS, ONE TABLE</span>
+  </div>
+  <div class="hd-how__panels">
+    <div class="hd-how__panel rv">
+      <span class="hd-how__num">01</span>
+      <span class="hd-how__step">Save</span>
+      <span class="hd-how__label">Any TikTok, Reel or blog</span>
+      <p>Tap Share. FridgeGenie reads the caption, the voice-over and the creator&rsquo;s own recipe page, then writes clean steps with real amounts.</p>
+      <span aria-hidden="true" style="font-size:32px">→</span>
+    </div>
+    <div class="hd-how__panel rv">
+      <span class="hd-how__num">02</span>
+      <span class="hd-how__step">Scan</span>
+      <span class="hd-how__label">Receipt or fridge</span>
+      <p>Snap the receipt or the open fridge. Everything you bought lands in your Kitchen, so the app knows what you have.</p>
+      <span aria-hidden="true" style="font-size:32px">→</span>
+    </div>
+    <div class="hd-how__panel rv">
+      <span class="hd-how__num">03</span>
+      <span class="hd-how__step">Decide</span>
+      <span class="hd-how__label">Tonight&rsquo;s pick, every day</span>
+      <p>One big answer for tonight, a plan for breakfast, lunch and dinner, and a list of only what&rsquo;s missing.</p>
+      <span aria-hidden="true" style="font-size:32px">→</span>
+    </div>
+    <div class="hd-how__panel rv">
+      <span class="hd-how__num">04</span>
+      <span class="hd-how__step">Cook</span>
+      <span class="hd-how__label">Hands-free, with voice</span>
+      <p>Big steps, timers and a voice that reads them out. Step pictures come with Plus.</p>
+      <a class="cta hd-btn hd-btn--black app-store-link" href="#" data-ct="hd-site-feature" style="align-self:flex-start;padding:12px 20px;margin-top:8px">Start free →</a>
+    </div>
+  </div>
+  <div class="hd-wrap hd-how__demo rv">
+    <div class="hd-phone" style="max-width:min(340px,92vw)">
+      <div class="hd-phone__island"></div>
+      <div class="hd-phone__screen" id="demoPhone">
+        <video id="demoVideo" poster="/honeydinner/media/demo-receipt-to-plan-poster.jpg" playsinline muted loop preload="metadata" aria-label="Demo: receipt scan filling your meal plan">
+          <source src="/honeydinner/media/demo-receipt-to-plan.webm" type="video/webm">
+          <source src="/honeydinner/media/demo-receipt-to-plan.mp4" type="video/mp4">
+        </video>
+        <button type="button" id="demoPlayOverlay" hidden style="position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(0,0,0,.35);color:#fff;font-weight:800;cursor:pointer">Tap to play demo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hd-diff" aria-labelledby="diff-title">
+  <div class="hd-wrap hd-diff__grid">
+    <div class="rv" style="flex:1 1 360px;min-width:0">
+      <span class="hd-type-mono" style="font-size:14px">004</span>
+      <h2 class="hd-diff__title" id="diff-title">Not another<br><span class="hd-diff__red">recipe box.</span></h2>
+      <p style="margin:0;font-size:19px;max-width:420px">Recipe savers stop at the save. Honey, Dinner? starts there and takes you all the way to the table.</p>
+    </div>
+    <div class="hd-table-wrap rv" role="region" aria-label="Comparison" tabindex="0">
+      <table class="hd-table">
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">Typical recipe saver</th>
+            <th scope="col" style="background:#FFC21A">Honey, Dinner?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Saves TikTok and Instagram recipes</td>
+            <td>Yes</td>
+            <td class="hd-col-hd">Yes, and checks the creator&rsquo;s site</td>
+          </tr>
+          <tr>
+            <td>Knows what&rsquo;s in your kitchen</td>
+            <td>No</td>
+            <td class="hd-col-hd">Receipt and fridge scan</td>
+          </tr>
+          <tr>
+            <td>Picks tonight&rsquo;s dinner for you</td>
+            <td>No</td>
+            <td class="hd-col-hd">Every day</td>
+          </tr>
+          <tr>
+            <td>Shared kitchen for two</td>
+            <td>Sometimes</td>
+            <td class="hd-col-hd">Join with a code</td>
+          </tr>
+          <tr>
+            <td>Ads</td>
+            <td>Often</td>
+            <td class="hd-col-hd">Never</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="hd-features" id="features" aria-labelledby="features-title">
+  <div class="hd-wrap hd-features__inner">
+    <div class="hd-features__head">
+      <h2 class="hd-features__title rv" id="features-title">Everything<br><span>dinner needs.</span></h2>
+      <span class="hd-type-mono rv" style="font-size:14px">005 — INSIDE THE APP</span>
+    </div>
+    <div class="hd-feature-grid">
+      <article class="hd-card hd-card--yellow rv lift">
+        <figure class="hd-card__media">
+          <div class="hd-phone">
+            <div class="hd-phone__island"></div>
+            <div class="hd-phone__screen"><img src="/honeydinner/screens/01-import-instagram-share.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
+          </div>
+        </figure>
+        <p class="hd-card__tag">01 / IMPORT</p>
+        <h3 class="hd-card__title">From anywhere</h3>
+        <p style="margin:0">TikTok, Instagram, Facebook, food blogs, or a photo of a cookbook page or handwritten card.</p>
+      </article>
+      <article class="hd-card hd-card--green rv lift">
+        <figure class="hd-card__media">
+          <div class="hd-phone">
+            <div class="hd-phone__island"></div>
+            <div class="hd-phone__screen"><img src="/honeydinner/screens/05-receipt-scan.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
+          </div>
+        </figure>
+        <p class="hd-card__tag">02 / SCAN</p>
+        <h3 class="hd-card__title">Receipt to plan</h3>
+        <p style="margin:0">Scan a receipt or your fridge and your kitchen updates so dinner ideas match what you have.</p>
+      </article>
+      <article class="hd-card hd-card--red rv lift">
+        <figure class="hd-card__media">
+          <div class="hd-phone">
+            <div class="hd-phone__island"></div>
+            <div class="hd-phone__screen"><img src="/honeydinner/screens/04-cook-mode-step.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
+          </div>
+        </figure>
+        <p class="hd-card__tag">03 / COOK</p>
+        <h3 class="hd-card__title">Hands-free</h3>
+        <p style="margin:0">Big steps, timers and a voice that reads them out.</p>
+      </article>
+      <article class="hd-card hd-card--cream rv lift">
+        <figure class="hd-card__media">
+          <div class="hd-phone">
+            <div class="hd-phone__island"></div>
+            <div class="hd-phone__screen"><img src="/honeydinner/screens/08-recipe-library.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
+          </div>
+        </figure>
+        <p class="hd-card__tag">04 / DISCOVER</p>
+        <h3 class="hd-card__title">Cookbook built in</h3>
+        <p style="margin:0">Ready-made dinners to browse — breakfast, lunch and dinner styles.</p>
+      </article>
+      <article class="hd-card hd-card--yellow rv lift">
+        <figure class="hd-card__media">
+          <div class="hd-phone">
+            <div class="hd-phone__island"></div>
+            <div class="hd-phone__screen"><img src="/honeydinner/screens/06-kitchen-list.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
+          </div>
+        </figure>
+        <p class="hd-card__tag">05 / SHOP</p>
+        <h3 class="hd-card__title">Only what&rsquo;s missing</h3>
+        <p style="margin:0">A grocery list built from your meal plan — only the ingredients you still need.</p>
+      </article>
+      <article class="hd-card hd-card--green rv lift">
+        <figure class="hd-card__media">
+          <div class="hd-phone">
+            <div class="hd-phone__island"></div>
+            <div class="hd-phone__screen"><img src="/honeydinner/screens/07-weekly-plan-this-week.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div>
+          </div>
+        </figure>
+        <p class="hd-card__tag">06 / SHARE</p>
+        <h3 class="hd-card__title">Made for two</h3>
+        <p style="margin:0">One kitchen, one plan, one list — join with a code to sync with your household.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="hd-marquee-wrap" aria-hidden="true">
+  <div class="hd-marquee marquee">
+    <span>Dinner, decided ✺</span><span>No ads ✺</span><span>No account ✺</span><span>Free on iPhone ✺</span>
+    <span>Dinner, decided ✺</span><span>No ads ✺</span><span>No account ✺</span><span>Free on iPhone ✺</span>
+  </div>
+</div>
+
+<section class="hd-pricing" id="pricing" aria-labelledby="pricing-title">
+  <div class="hd-wrap">
+    <div class="hd-pricing__head">
+      <h2 class="hd-pricing__title rv" id="pricing-title">Free to start.<br><span style="color:#1F7A3A">Plus for more.</span></h2>
+      <span class="hd-type-mono rv" style="font-size:14px">006 — PLANS</span>
+    </div>
+    <div class="hd-pricing__grid">
+      <div class="rv">
+        <div class="hd-price-card hd-price-card--free">
+          <p class="hd-price-card__tier">FREE</p>
+          <p class="hd-price-card__name">Free</p>
+          <ul>
+            <li>Save and organize recipes</li>
+            <li>3 imports a week</li>
+            <li>2 free scans a week</li>
+            <li>Meal plan and grocery list</li>
+            <li>Cook mode with text steps</li>
+          </ul>
+          <a class="cta hd-btn hd-btn--black app-store-link" href="#" data-ct="hd-site-feature">Download free</a>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="hd-price-card hd-price-card--plus">
+          <p class="hd-price-card__tier">PLUS · 7-DAY FREE TRIAL</p>
+          <p class="hd-price-card__name" style="font-size:clamp(40px,8vw,56px)">Plus</p>
+          <ul>
+            <li>Unlimited imports and scans</li>
+            <li>Voice cook mode with step pictures</li>
+            <li>Unlimited FridgeGenie ideas</li>
+            <li>Cancel anytime in Apple settings</li>
+          </ul>
+          <a class="cta hd-btn hd-btn--yellow app-store-link" href="#" data-ct="hd-site-feature" style="border-width:3px">Start your free week</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hd-faq hd-wrap" id="faq" aria-labelledby="faq-title">
+  <h2 class="hd-faq__title" id="faq-title">Questions</h2>
+  <details class="rv">
+    <summary>Is it really free? <span aria-hidden="true">+</span></summary>
+    <p>Yes. Saving recipes, planning and the grocery list are free, with no ads. Plus adds unlimited imports, scans, and voice cooking with step pictures.</p>
+  </details>
+  <details class="rv">
+    <summary>Do I need an account? <span aria-hidden="true">+</span></summary>
+    <p>No. Open the app and start. Your recipes stay on your phone unless you join a shared kitchen.</p>
+  </details>
+  <details class="rv">
+    <summary>Which sites can I import from? <span aria-hidden="true">+</span></summary>
+    <p>TikTok, Instagram, Facebook and most recipe websites, plus photos of cookbooks and handwritten cards.</p>
+  </details>
+  <details class="rv">
+    <summary>What if a video doesn&rsquo;t include the recipe? <span aria-hidden="true">+</span></summary>
+    <p>FridgeGenie looks for the creator&rsquo;s own recipe page first. If there isn&rsquo;t one, it writes a classic version and clearly marks it as filled in.</p>
+  </details>
+  <details class="rv">
+    <summary>Is there an Android app? <span aria-hidden="true">+</span></summary>
+    <p>Not yet. Honey, Dinner? is on iPhone today.</p>
+  </details>
+</section>
+
+<section class="hd-final" aria-labelledby="final-title">
+  <div class="hd-wrap hd-final__grid">
+    <div class="hd-final__main rv" id="finalCta">
+      <span class="hd-type-mono" style="font-size:14px">007</span>
+      <img class="logo-mark logo-mark--final logo-mark--splash-lazy" data-splash-target src="/honeydinner/brand/logo-bubble.png" srcset="/honeydinner/brand/logo-bubble.png 480w, /honeydinner/brand/logo-bubble@2x.png 960w" sizes="56px" alt="" width="56" height="56" loading="lazy" decoding="async">
+      <h2 class="hd-final__title" id="final-title">Stop asking.<br><span style="color:#D93A20">Start eating.</span></h2>
+      <a class="cta hd-btn hd-btn--red app-store-link" href="#" data-ct="hd-site-footer" aria-label="Download free on the App Store">Download free on the App Store ↗</a>
+      <p style="margin-top:20px;font-family:'Space Mono',monospace;font-size:13px;font-weight:700;text-transform:uppercase">Free · No ads · No account · iPhone</p>
+      <a class="app-store-link app-store-link--lg" href="#" data-ct="hd-site-footer" aria-label="Download on the App Store" style="display:inline-block;margin-top:16px">
+        <img src="/honeydinner/img/download-on-the-app-store.svg" alt="Download on the App Store" width="156" height="52" loading="lazy" decoding="async">
       </a>
-      <p class="hero-note">Free to download · No ads · No account required</p>
     </div>
-  </div>
-
-  <div class="hero-v2__phone">
-    <div class="device device--hero">
-      <div class="device__island"></div>
-      <div class="device__screen">
-        <img src="/honeydinner/screens/02-import-reading-your-post.webp" alt="" width="780" height="1592" fetchpriority="high" decoding="async">
+    <div class="hd-final__aside rv">
+      <div>support@shakeandbakelabs.com</div>
+      <div>Made by Shake &amp; Bake Labs</div>
+      <div style="margin-top:16px">
+        <a href="/honeydinner/support/">Support</a> · <a href="/honeydinner/privacy/">Privacy</a> · <a href="/honeydinner/terms/">Terms</a>
       </div>
     </div>
-  </div>
-  </div>
-</section>
-
-<section class="problem-band band--wheat reveal">
-  <div class="wrap problem-band__inner">
-    <p class="problem-band__line display">You saved a hundred recipes.</p>
-    <p class="problem-band__line display">You&rsquo;ve cooked <em class="hl">none</em> of them.</p>
-    <p class="problem-band__kicker">Every night, the same question.</p>
-  </div>
-</section>
-
-<section class="how-steps band--sage" id="how-it-works" aria-labelledby="how-title">
-  <div class="wrap how-steps__head reveal">
-    <p class="eyebrow">How it works</p>
-    <h2 class="display" id="how-title">Three steps. <em class="hl">One dinner.</em></h2>
-  </div>
-  <div class="wrap how-steps__layout">
-    <div class="steps-phone reveal" aria-hidden="true">
-      <div class="device device--steps">
-        <div class="device__island"></div>
-        <div class="device__screen">
-          <img class="steps-phone__shot is-active" data-step="0" src="/honeydinner/screens/01-import-instagram-share.webp" alt="" width="780" height="1592" loading="lazy" decoding="async">
-          <img class="steps-phone__shot" data-step="1" src="/honeydinner/screens/07-weekly-plan-this-week.webp" alt="" width="780" height="1592" loading="lazy" decoding="async">
-          <img class="steps-phone__shot" data-step="2" src="/honeydinner/screens/04-cook-mode-step.webp" alt="" width="780" height="1592" loading="lazy" decoding="async">
-        </div>
-      </div>
-    </div>
-    <div class="steps-track">
-      <article class="step-panel reveal" data-step="0">
-        <p class="step-label">Step 01</p>
-        <h3 class="step-title">Share a recipe video</h3>
-        <p class="step-copy">Tap Share on a TikTok or Reel. Honey reads the caption, audio, and on-screen text — then writes a recipe you can edit.</p>
-        <div class="step-phone-mobile" aria-hidden="true">
-          <div class="device device--mini"><div class="device__island"></div><div class="device__screen"><img src="/honeydinner/screens/01-import-instagram-share.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div></div>
-        </div>
-        <a class="app-store-link app-store-link--section" href="#" data-ct="hd-site-feature" aria-label="Download on the App Store"><img src="/honeydinner/img/download-on-the-app-store.svg" alt="" width="140" height="47" loading="lazy" decoding="async"></a>
-      </article>
-      <article class="step-panel reveal" data-step="1">
-        <p class="step-label">Step 02</p>
-        <h3 class="step-title">Plan the week</h3>
-        <p class="step-copy">Tonight&rsquo;s pick plus the meals ahead — from what you actually have at home.</p>
-        <div class="step-phone-mobile" aria-hidden="true">
-          <div class="device device--mini"><div class="device__island"></div><div class="device__screen"><img src="/honeydinner/screens/07-weekly-plan-this-week.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div></div>
-        </div>
-        <a class="app-store-link app-store-link--section" href="#" data-ct="hd-site-feature" aria-label="Download on the App Store"><img src="/honeydinner/img/download-on-the-app-store.svg" alt="" width="140" height="47" loading="lazy" decoding="async"></a>
-      </article>
-      <article class="step-panel reveal" data-step="2">
-        <p class="step-label">Step 03</p>
-        <h3 class="step-title">Cook hands-free</h3>
-        <p class="step-copy">Step-by-step guidance with voice and timers. Hands on the food, not the scroll hole.</p>
-        <div class="step-phone-mobile" aria-hidden="true">
-          <div class="device device--mini"><div class="device__island"></div><div class="device__screen"><img src="/honeydinner/screens/04-cook-mode-step.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div></div>
-        </div>
-        <a class="app-store-link app-store-link--section" href="#" data-ct="hd-site-feature" aria-label="Download on the App Store"><img src="/honeydinner/img/download-on-the-app-store.svg" alt="" width="140" height="47" loading="lazy" decoding="async"></a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="bento band--cream" aria-labelledby="bento-title">
-  <div class="wrap bento__head reveal">
-    <p class="eyebrow">Inside the app</p>
-    <h2 class="display" id="bento-title">Everything dinner needs, <span class="accent-hand">in one place.</span></h2>
-  </div>
-  <div class="wrap bento__grid">
-    <article class="bento-card bento-card--wheat reveal">
-      <h3 class="bento-card__title">Import from <em class="hl">Instagram</em></h3>
-      <div class="bento-card__media device device--card"><div class="device__island"></div><div class="device__screen"><img src="/honeydinner/screens/02-import-reading-your-post.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div></div>
-    </article>
-    <article class="bento-card bento-card--lilac reveal">
-      <h3 class="bento-card__title">Your recipe <em class="hl">library</em></h3>
-      <div class="bento-card__media device device--card"><div class="device__island"></div><div class="device__screen"><img src="/honeydinner/screens/08-recipe-library.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div></div>
-    </article>
-    <article class="bento-card bento-card--rose reveal">
-      <h3 class="bento-card__title">Weekly <em class="hl">plan</em></h3>
-      <div class="bento-card__media device device--card"><div class="device__island"></div><div class="device__screen"><img src="/honeydinner/screens/07-weekly-plan-this-week.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div></div>
-    </article>
-    <article class="bento-card bento-card--sage reveal">
-      <h3 class="bento-card__title">Kitchen <em class="hl">list</em></h3>
-      <div class="bento-card__media device device--card"><div class="device__island"></div><div class="device__screen"><img src="/honeydinner/screens/06-kitchen-list.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div></div>
-    </article>
-    <article class="bento-card bento-card--wheat bento-card--wide reveal">
-      <h3 class="bento-card__title">Receipt to <em class="hl">plan</em></h3>
-      <div class="bento-card__media device device--card device--video">
-        <div class="device__island"></div>
-        <div class="device__screen device__screen--video">
-          <video id="demoVideo" width="390" height="844" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="/honeydinner/media/demo-receipt-to-plan-poster.jpg" aria-label="Scan a receipt and plan meals">
-            <source src="/honeydinner/media/demo-receipt-to-plan.mp4" type="video/mp4">
-            <source src="/honeydinner/media/demo-receipt-to-plan.webm" type="video/webm">
-          </video>
-          <button type="button" class="video-play-overlay" id="demoPlayOverlay" hidden aria-label="Play demo video"><span class="video-play-overlay__btn">Play</span></button>
-        </div>
-      </div>
-    </article>
-    <article class="bento-card bento-card--forest reveal">
-      <h3 class="bento-card__title bento-card__title--light">Cook mode with <span class="accent-hand accent-hand--light">voice</span></h3>
-      <div class="bento-card__media device device--card"><div class="device__island"></div><div class="device__screen"><img src="/honeydinner/screens/04-cook-mode-step.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div></div>
-      <a class="app-store-link app-store-link--section app-store-link--on-dark" href="#" data-ct="hd-site-feature" aria-label="Download on the App Store"><img src="/honeydinner/img/download-on-the-app-store.svg" alt="" width="140" height="47" loading="lazy" decoding="async"></a>
-    </article>
-  </div>
-</section>
-
-<section class="household band--rose reveal" aria-labelledby="house-title">
-  <div class="wrap household__grid">
-    <div class="household__copy">
-      <p class="eyebrow">Made for two</p>
-      <h2 class="display" id="house-title">Decide dinner <em class="hl">together.</em></h2>
-      <p class="body-copy">Share a kitchen with a code so recipes, groceries, and the meal plan stay in sync — no group chat required.</p>
-      <a class="app-store-link app-store-link--section" href="#" data-ct="hd-site-feature" aria-label="Download on the App Store"><img src="/honeydinner/img/download-on-the-app-store.svg" alt="" width="140" height="47" loading="lazy" decoding="async"></a>
-    </div>
-    <div class="household__phone" aria-hidden="true">
-      <div class="device device--house"><div class="device__island"></div><div class="device__screen"><img src="/honeydinner/screens/07-weekly-plan-this-week.webp" alt="" width="780" height="1592" loading="lazy" decoding="async"></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="trust band--cream reveal" aria-label="Trust">
-  <div class="wrap trust__inner">
-    <ul class="trust__pills">
-      <li>Made by Shake &amp; Bake Labs</li>
-      <li>No ads</li>
-      <li>No account required</li>
-      <li>Your recipes stay private</li>
-    </ul>
-    <div class="trust__row">
-      <div class="iphone-badge" aria-label="Available on iPhone">
-        <svg class="iphone-badge__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.5 1.5c0 1.1-.45 2.1-1.2 2.8-.8.8-1.9 1.2-3 1.1-.1-1 .4-2.1 1.1-2.9.8-.8 2-1.3 3.1-1.3v.3zm3.2 16.8c-.6 1.4-1.3 2.7-2.3 3.9-1.2 1.5-2.5 3.1-4.4 3.1-1.8 0-2.3-1.1-4.3-1.1-2.1 0-2.6 1.1-4.4 1.1-1.9 0-3.3-1.8-4.5-3.3C.6 19.4-.3 15.6.1 12c.3-2.7 1.6-4.5 3.6-4.5 1.9 0 3.1 1.3 4.3 1.3 1.2 0 3.4-1.4 5.7-1.2.9 0 3.5.4 5.2 2.9-4.3 2.4-3.6 8.7.8 10.4z"/></svg>
-        <span>Available on iPhone</span>
-      </div>
-      <nav class="trust__links" aria-label="Legal">
-        <a href="/honeydinner/privacy/">Privacy</a>
-        <a href="/honeydinner/terms/">Terms</a>
-        <a href="/honeydinner/support/">Support</a>
-      </nav>
-    </div>
-  </div>
-</section>
-
-<section class="band band--cream faq-section" id="faq">
-  <div class="wrap center reveal">
-    <p class="eyebrow">FAQ</p>
-    <h2 class="display">Straight <em class="hl">answers.</em></h2>
-    <div class="faq">
-      <details>
-        <summary>Is it free?</summary>
-        <div class="faq-body">Free to download, with no ads. The free plan includes recipe saving, meal planning, and text cook mode — including <strong>2 free kitchen scans a week</strong>. Honey, Dinner? Plus is an optional subscription for more imports, scans, and voice with step pictures in cook mode (7-day trial). Manage subscriptions in Apple ID settings.</div>
-      </details>
-      <details>
-        <summary>Do I need an account?</summary>
-        <div class="faq-body">No. Start on your iPhone without signing in with email or password.</div>
-      </details>
-      <details>
-        <summary>Where can I save recipes from?</summary>
-        <div class="faq-body">Share public recipe videos from TikTok, Instagram, Facebook, or YouTube with the iOS share sheet, or paste a link from a recipe site.</div>
-      </details>
-      <details>
-        <summary>Can we plan as a household?</summary>
-        <div class="faq-body">Yes. Create a shared kitchen with a code so recipes, groceries, pantry, and the meal plan stay in sync.</div>
-      </details>
-      <details>
-        <summary>Android?</summary>
-        <div class="faq-body">iPhone on the App Store today. Android isn&rsquo;t available yet.</div>
-      </details>
-    </div>
-    <a class="app-store-link app-store-link--lg" href="#" data-ct="hd-site-footer" aria-label="Download on the App Store" style="margin-top:28px"><img src="/honeydinner/img/download-on-the-app-store.svg" alt="Download on the App Store" width="156" height="52" loading="lazy" decoding="async"></a>
-  </div>
-</section>
-
-<section class="cta-final band--forest reveal" aria-labelledby="final-cta">
-  <div class="wrap cta-final__inner">
-    <img class="cta-final__icon" src="/honeydinner/brand/icon-256.png" alt="" width="72" height="72" loading="lazy" decoding="async">
-    <h2 class="display display--final" id="final-cta">Tonight&rsquo;s dinner, <em class="hl">decided.</em></h2>
-    <a class="app-store-link app-store-link--lg" href="#" data-ct="hd-site-footer" aria-label="Download on the App Store">
-      <img src="/honeydinner/img/download-on-the-app-store.svg" alt="Download on the App Store" width="156" height="52" loading="lazy" decoding="async">
-    </a>
   </div>
 </section>
 
 </main>
 
-<footer class="site-footer wrap">
-  <p>© 2026 Shake &amp; Bake Labs LLC · Independent iOS studio · <a href="mailto:support@shakeandbakelabs.com">support@shakeandbakelabs.com</a></p>
+<div class="hd-dock" id="hdDock" aria-hidden="true">
+  <img class="logo-mark logo-mark--dock logo-mark--splash-lazy" data-splash-target src="/honeydinner/brand/logo-bubble.png" alt="" width="32" height="32" decoding="async" aria-hidden="true">
+  <span class="hd-type-anton" style="font-size:18px;flex:1;text-transform:uppercase" aria-hidden="true">Dinner, decided.</span>
+  <a class="cta hd-btn hd-btn--yellow app-store-link" href="#" data-ct="hd-site-sticky" style="padding:12px 20px">Get it free</a>
+</div>
+
+<footer class="hd-footer">
+  <div class="hd-wrap hd-footer__inner">
+    <span>© 2026 SHAKE &amp; BAKE LABS LLC</span>
+    <span>HONEY, DINNER? / DINNER, DECIDED.</span>
+  </div>
 </footer>
 
 <script>
-/* META_PIXEL_ID — paste your Meta Pixel ID to fire Lead on App Store badge taps */
+/* META_PIXEL_ID — paste your Meta Pixel ID to fire Lead on App Store taps */
 var META_PIXEL_ID = '';
 window.HONEY_APP_STORE={base:'https://apps.apple.com/us/app/honey-dinner/id6833699460',mt:'8',pt:null};
 
@@ -303,67 +409,78 @@ document.querySelectorAll('.app-store-link[data-ct]').forEach(function(a){
 });
 
 (function(){
-  var bar=document.getElementById('stickyBar');
-  var hero=document.querySelector('.hero-v2');
-  if(bar&&window.matchMedia('(max-width:900px)').matches){
-    bar.querySelectorAll('a').forEach(function(link){link.tabIndex=-1;});
-    function toggle(){
-      var show=hero?hero.getBoundingClientRect().bottom<0:window.scrollY>420;
-      bar.classList.toggle('is-visible',show);
-      bar.setAttribute('aria-hidden',show?'false':'true');
-      bar.querySelectorAll('a').forEach(function(link){link.tabIndex=show?0:-1;});
-    }
-    toggle();
-    window.addEventListener('scroll',toggle,{passive:true});
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced){
+    document.querySelectorAll('.logo-mark--splash').forEach(function(el){el.classList.remove('logo-mark--splash');el.style.animation='logo-fade-in .4s ease forwards';});
   }
 
-  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var revealEls=document.querySelectorAll('.reveal');
-  if(revealEls.length){
+  var answer=document.getElementById('heroAnswer');
+  if(answer){
     if(reduced){
-      revealEls.forEach(function(el){el.classList.add('is-visible');});
+      answer.removeAttribute('hidden');answer.removeAttribute('aria-hidden');answer.classList.add('is-live');
     }else{
-      document.documentElement.classList.add('js-reveal');
+      setTimeout(function(){
+        answer.removeAttribute('hidden');answer.setAttribute('aria-hidden','false');answer.classList.add('is-live');
+      },1500);
+    }
+  }
+
+  var rvEls=document.querySelectorAll('.rv');
+  if(rvEls.length){
+    if(reduced){
+      rvEls.forEach(function(el){el.classList.add('is-visible');});
+    }else{
+      document.documentElement.classList.add('js-rv');
+      if(CSS.supports&&CSS.supports('animation-timeline: view()')){
+        document.documentElement.classList.add('supports-view-timeline');
+      }
       var io=new IntersectionObserver(function(entries){
         entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target);}});
       },{rootMargin:'0px 0px -6% 0px',threshold:0.08});
-      revealEls.forEach(function(el){io.observe(el);});
-      setTimeout(function(){
-        revealEls.forEach(function(el){el.classList.add('is-visible');});
-      },2200);
+      rvEls.forEach(function(el){io.observe(el);});
+      setTimeout(function(){rvEls.forEach(function(el){el.classList.add('is-visible');});},2200);
     }
   }
 
-  var answer=document.querySelector('.speech--answer');
-  if(answer&&!reduced){
-    setTimeout(function(){answer.removeAttribute('hidden');answer.classList.add('is-live');},1500);
-  }else if(answer){answer.removeAttribute('hidden');answer.classList.add('is-live');}
-
-  var panels=document.querySelectorAll('.step-panel');
-  var shots=document.querySelectorAll('.steps-phone__shot');
-  if(panels.length&&shots.length){
-    var active=0;
-    function setStep(i){
-      if(i===active||i<0||i>=shots.length)return;
-      active=i;
-      shots.forEach(function(s,j){s.classList.toggle('is-active',j===i);});
-    }
-    var stepIo=new IntersectionObserver(function(entries){
+  document.documentElement.classList.add('js-splash-lazy');
+  var splashLazy=document.querySelectorAll('[data-splash-target]');
+  if(splashLazy.length&&!reduced){
+    var splashIo=new IntersectionObserver(function(entries){
       entries.forEach(function(e){
-        if(e.isIntersecting)setStep(Number(e.target.getAttribute('data-step'))||0);
+        if(e.isIntersecting){
+          e.target.classList.add('is-splashed');
+          splashIo.unobserve(e.target);
+        }
       });
-    },{rootMargin:'-35% 0px -35% 0px',threshold:0});
-    panels.forEach(function(p){stepIo.observe(p);});
-    setStep(0);
+    },{threshold:0.35});
+    splashLazy.forEach(function(el){splashIo.observe(el);});
+  }else{
+    splashLazy.forEach(function(el){el.classList.add('is-splashed');});
   }
 
+  var dock=document.getElementById('hdDock');
+  var hero=document.querySelector('.hd-hero');
+  if(dock&&window.matchMedia('(max-width:720px)').matches){
+    dock.querySelectorAll('a').forEach(function(link){link.tabIndex=-1;});
+    function toggleDock(){
+      var show=hero?hero.getBoundingClientRect().bottom<0:window.scrollY>380;
+      dock.classList.toggle('is-visible',show);
+      dock.setAttribute('aria-hidden',show?'false':'true');
+      dock.querySelectorAll('a').forEach(function(link){link.tabIndex=show?0:-1;});
+    }
+    toggleDock();
+    window.addEventListener('scroll',toggleDock,{passive:true});
+  }
+
+  var demoScreen=document.getElementById('demoPhone');
   var v=document.getElementById('demoVideo');
   var overlay=document.getElementById('demoPlayOverlay');
   if(v){
     v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;
-    function play(){if(overlay)overlay.hidden=true;try{var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
+    if(demoScreen){demoScreen.style.position='relative';}
+    function play(){if(overlay)overlay.hidden=true;try{var p=v.play();if(p&&p.catch)p.catch(function(){if(overlay)overlay.hidden=false;});}catch(e){if(overlay)overlay.hidden=false;}}
     if('IntersectionObserver'in window){
-      new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){v.preload='auto';play();}else v.pause();});},{rootMargin:'60px'}).observe(v);
+      new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){v.preload='auto';play();}else v.pause();});},{rootMargin:'80px'}).observe(v);
     }else play();
     if(overlay)overlay.addEventListener('click',play);
   }
