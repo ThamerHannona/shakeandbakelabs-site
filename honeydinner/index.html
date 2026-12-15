@@ -67,8 +67,8 @@ document.documentElement.classList.add('js-rv','hero-wait');
       <p class="hd-hero__answer hd-hero-seq hd-hero-seq--answer" id="heroAnswer" hidden aria-hidden="true"><span class="hd-hero__answer-text">Already planned.</span></p>
       <p class="hd-hero__lede hd-hero-seq hd-hero-seq--lede">Other apps save recipes. <strong>Honey, Dinner? decides dinner.</strong> Save from TikTok and Instagram, scan your groceries, and get tonight&rsquo;s pick from what&rsquo;s already in your kitchen.</p>
       <div class="hd-hero__actions hd-hero-seq hd-hero-seq--cta">
-        <a class="cta hd-btn hd-btn--red app-store-link" href="#" data-ct="hd-site-hero" aria-label="Get Honey, Dinner? on the App Store">
-          <svg aria-hidden="true" width="18" height="22" viewBox="0 0 18 22" fill="#FFF"><path d="M14.9 11.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM12.4 4.1c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg>
+        <a class="cta hd-btn hd-btn--red hd-btn--inline app-store-link" href="#" data-ct="hd-site-hero" aria-label="Get Honey, Dinner? on the App Store">
+          <span class="hd-btn__icon" aria-hidden="true"><svg width="18" height="22" viewBox="0 0 18 22" fill="#FFF"><path d="M14.9 11.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM12.4 4.1c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg></span>
           <span class="hd-btn__label">Get tonight&rsquo;s dinner free</span>
         </a>
         <a class="hd-hero__see-how hd-type-mono hd-anchor" href="#how">See how it works →</a>
@@ -164,8 +164,34 @@ document.documentElement.classList.add('js-rv','hero-wait');
       <h2 class="hd-diff__title" id="diff-title">Not another<br><span class="hd-diff__red">recipe box.</span></h2>
       <p style="margin:0;font-size:19px;max-width:420px">Recipe savers stop at the save. Honey, Dinner? starts there and takes you all the way to the table.</p>
     </div>
-    <div class="hd-table-wrap rv" role="region" aria-label="Comparison — swipe sideways on small screens" tabindex="0">
-      <p class="hd-table-scroll-hint" aria-hidden="true">Swipe to compare →</p>
+    <div class="hd-compare-cards rv" aria-label="Comparison">
+      <article class="hd-compare-card">
+        <h3 class="hd-compare-card__feat">Saves TikTok and Instagram recipes</h3>
+        <p class="hd-compare-card__row"><span class="hd-compare-card__who">Typical recipe saver:</span> Yes</p>
+        <p class="hd-compare-card__row hd-compare-card__row--hd"><span class="hd-compare-card__who">Honey, Dinner?:</span> Yes, and checks the creator&rsquo;s site</p>
+      </article>
+      <article class="hd-compare-card">
+        <h3 class="hd-compare-card__feat">Knows what&rsquo;s in your kitchen</h3>
+        <p class="hd-compare-card__row"><span class="hd-compare-card__who">Typical recipe saver:</span> No</p>
+        <p class="hd-compare-card__row hd-compare-card__row--hd"><span class="hd-compare-card__who">Honey, Dinner?:</span> Receipt and fridge scan</p>
+      </article>
+      <article class="hd-compare-card">
+        <h3 class="hd-compare-card__feat">Picks tonight&rsquo;s dinner for you</h3>
+        <p class="hd-compare-card__row"><span class="hd-compare-card__who">Typical recipe saver:</span> No</p>
+        <p class="hd-compare-card__row hd-compare-card__row--hd"><span class="hd-compare-card__who">Honey, Dinner?:</span> Every day</p>
+      </article>
+      <article class="hd-compare-card">
+        <h3 class="hd-compare-card__feat">Shared kitchen for two</h3>
+        <p class="hd-compare-card__row"><span class="hd-compare-card__who">Typical recipe saver:</span> Sometimes</p>
+        <p class="hd-compare-card__row hd-compare-card__row--hd"><span class="hd-compare-card__who">Honey, Dinner?:</span> Join with a code</p>
+      </article>
+      <article class="hd-compare-card">
+        <h3 class="hd-compare-card__feat">Ads</h3>
+        <p class="hd-compare-card__row"><span class="hd-compare-card__who">Typical recipe saver:</span> Often</p>
+        <p class="hd-compare-card__row hd-compare-card__row--hd"><span class="hd-compare-card__who">Honey, Dinner?:</span> Never</p>
+      </article>
+    </div>
+    <div class="hd-table-wrap rv hd-table-wrap--desktop" role="region" aria-label="Comparison table" tabindex="0">
       <table class="hd-table">
         <thead>
           <tr>
@@ -359,7 +385,7 @@ document.documentElement.classList.add('js-rv','hero-wait');
       <span class="hd-type-mono" style="font-size:14px">007</span>
       <img class="logo-mark logo-mark--final" src="/honeydinner/brand/logo-bubble.png" srcset="/honeydinner/brand/logo-bubble.png 480w, /honeydinner/brand/logo-bubble@2x.png 960w" sizes="56px" alt="" width="56" height="56" loading="lazy" decoding="async">
       <h2 class="hd-final__title" id="final-title">Stop asking.<br><span style="color:#D93A20">Start eating.</span></h2>
-      <a class="cta hd-btn hd-btn--red app-store-link" href="#" data-ct="hd-site-footer" aria-label="Download free on the App Store"><span class="hd-btn__label">Download free on the App Store ↗</span></a>
+      <a class="cta hd-btn hd-btn--red hd-btn--inline app-store-link" href="#" data-ct="hd-site-footer" aria-label="Download free on the App Store"><span class="hd-btn__label">Download free on the App Store ↗</span></a>
       <p style="margin-top:20px;font-family:'Space Mono',monospace;font-size:13px;font-weight:700;text-transform:uppercase">Free · No ads · No account · iPhone</p>
       <a class="app-store-link app-store-link--lg" href="#" data-ct="hd-site-footer" aria-label="Download on the App Store" style="display:inline-block;margin-top:16px">
         <img src="/honeydinner/img/download-on-the-app-store.svg" alt="Download on the App Store" width="156" height="52" loading="lazy" decoding="async">
