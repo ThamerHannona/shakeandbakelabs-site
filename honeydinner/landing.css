@@ -79,14 +79,14 @@ html.motion-gentle.js-rv .hd-page .rv.is-visible{animation:rise-gentle .55s ease
   text-align:center;padding:0 22px;
   -webkit-tap-highlight-color:transparent;font-family:Inter,system-ui,sans-serif;
 }
-.hd-btn__label{display:inline;line-height:1.15;padding:0;transform:none;white-space:nowrap}
-.hd-btn__icon{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;line-height:0;transform:translateY(1px)}
-.hd-btn__icon svg{display:block}
-.hd-btn--inline{flex-direction:row;flex-wrap:nowrap;white-space:nowrap;align-items:center;justify-content:center;gap:10px;padding:14px 20px}
+.hd-btn__label{display:inline-flex;align-items:center;line-height:1;padding:0;transform:none;white-space:nowrap}
+.hd-btn__icon{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;line-height:0}
+.hd-btn__icon svg{display:block;flex:0 0 auto}
+.hd-btn--inline{flex-direction:row;flex-wrap:nowrap;white-space:nowrap;align-items:center;justify-content:center;gap:10px;padding:14px 20px;line-height:1}
 .hd-btn--yellow{background:var(--yellow);box-shadow:4px 4px 0 var(--ink);font-size:14px;letter-spacing:.02em;min-height:44px}
 .hd-btn--red{background:var(--red);border-width:3px;font-size:clamp(14px,3.4vw,18px);box-shadow:6px 6px 0 var(--ink);min-height:50px;padding:0 20px}
-.hd-btn--red.hd-btn--inline{padding:13px 18px;min-height:48px}
-@media (max-width:380px){.hd-btn--red.hd-btn--inline{padding:12px 14px;font-size:14px;gap:8px}}
+.hd-btn--red.hd-btn--inline{padding:0 18px;min-height:48px;height:auto}
+@media (max-width:380px){.hd-btn--red.hd-btn--inline{padding:0 14px;font-size:14px;gap:8px}}
 .hd-btn--black{background:var(--ink);border-width:3px;box-shadow:6px 6px 0 var(--ink);width:100%;max-width:320px;min-height:50px}
 .hd-btn--black{min-height:50px;padding:0 24px}
 .hd-btn--black .hd-btn__label{color:var(--cream);font-size:16px;font-weight:800;white-space:normal}
@@ -318,7 +318,8 @@ html.motion-gentle .hd-marquee{animation-duration:56s}
 .hd-footer__inner{padding:24px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 /* App Store badge */
-.hd-page .app-store-link{display:inline-block;line-height:0}
+.hd-page a.app-store-link:not(.hd-btn){display:inline-block;line-height:0}
+.hd-page a.app-store-link.hd-btn{display:inline-flex;line-height:1}
 .hd-page .app-store-link img{height:auto;width:140px}
 .hd-page .app-store-link--lg img{width:156px}
 
