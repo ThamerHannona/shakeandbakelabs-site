@@ -65,14 +65,6 @@ document.documentElement.classList.add('js-rv','hero-wait');
       </a>
     </div>
   </div>
-  <div class="hd-hero__media hd-hero-seq">
-    <div class="hd-shot hd-shot--hero">
-      <picture>
-        <source type="image/webp" srcset="/honeydinner/media/appstore/01-save-660.webp 660w, /honeydinner/media/appstore/01-save-990.webp 990w" sizes="(min-width:900px) 400px, 78vw">
-        <img src="/honeydinner/media/appstore/01-save-660.jpg" width="660" height="1434" alt="App Store screenshot: share a recipe video from TikTok or Instagram to Honey, Dinner? and save it as a step-by-step recipe." fetchpriority="high" decoding="async">
-      </picture>
-    </div>
-  </div>
 </section>
 
 <!-- VIDEO -->
@@ -83,10 +75,26 @@ document.documentElement.classList.add('js-rv','hero-wait');
   </div>
   <div class="hd-section__media rv">
     <div class="hd-video">
-      <video id="previewVideo" class="hd-video__el" width="886" height="1920" poster="/honeydinner/media/appstore/app-preview-poster.jpg" muted playsinline webkit-playsinline loop autoplay preload="metadata" aria-label="App Store preview video: sharing a TikTok recipe to Honey, Dinner? and getting a step-by-step recipe.">
+      <video id="previewVideo" class="hd-video__el" width="886" height="1920" poster="/honeydinner/media/appstore/app-preview-poster.jpg" muted playsinline webkit-playsinline loop autoplay preload="auto" aria-label="App Store preview video: sharing a TikTok recipe to Honey, Dinner? and getting a step-by-step recipe.">
         <source src="/honeydinner/media/appstore/app-preview.webm" type="video/webm">
         <source src="/honeydinner/media/appstore/app-preview.mp4" type="video/mp4">
       </video>
+    </div>
+  </div>
+</section>
+
+<!-- SAVE -->
+<section class="hd-section hd-section--tint hd-section--flip" id="save" aria-labelledby="save-title">
+  <div class="hd-section__copy rv">
+    <h2 class="hd-section__title" id="save-title">Save from anywhere.</h2>
+    <p class="hd-section__text">Share any recipe video from TikTok or Instagram and get a clean, step-by-step recipe.</p>
+  </div>
+  <div class="hd-section__media rv">
+    <div class="hd-shot">
+      <picture>
+        <source type="image/webp" srcset="/honeydinner/media/appstore/01-save-660.webp 660w, /honeydinner/media/appstore/01-save-990.webp 990w" sizes="(min-width:900px) 400px, 78vw">
+        <img src="/honeydinner/media/appstore/01-save-660.jpg" width="660" height="1434" alt="App Store screenshot: share a recipe video from TikTok or Instagram to Honey, Dinner? and save it as a step-by-step recipe." loading="lazy" decoding="async">
+      </picture>
     </div>
   </div>
 </section>
