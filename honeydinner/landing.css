@@ -1,12 +1,13 @@
 /* Honey, Dinner? — Thamer design system (landing) */
-html:has(.hd-page){margin:0;scroll-behavior:smooth}
+html:has(.hd-page){margin:0;scroll-behavior:smooth;overflow-x:clip;max-width:100%}
 html.motion-gentle:has(.hd-page){scroll-behavior:smooth}
+body.hd-page{overflow-x:clip;max-width:100%}
 .hd-page{
   --cream:#F5EFE3;--ink:#111;--green:#1F7A3A;--yellow:#FFC21A;--red:#D93A20;
   --hairline:#D9CFBD;--paper:#FFF;--border:3px;--wrap-pad:24px;
   margin:0;background:var(--cream);color:var(--ink);
   font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55;
-  overflow-x:clip;-webkit-font-smoothing:antialiased;
+  overflow-x:clip;-webkit-font-smoothing:antialiased;max-width:100%;
 }
 .hd-page *,.hd-page *::before,.hd-page *::after{box-sizing:border-box}
 .hd-page img,.hd-page video{max-width:100%;height:auto;display:block}
@@ -173,19 +174,23 @@ html.motion-gentle.hero-intro .hd-hero-seq--hl{animation-name:hero-hl-gentle}
 .hd-card__media .hd-phone__island{top:12px;height:12px;width:24%}
 
 /* Statement */
-.hd-statement{background:var(--ink);color:var(--cream);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
-.hd-statement__inner{padding:36px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:16px 20px}
+.hd-statement{background:var(--ink);color:var(--cream);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);overflow-x:clip}
+.hd-statement__inner{padding:36px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:16px 20px;max-width:100%}
 .hd-statement__index{font-size:14px;flex:0 0 100%;opacity:.9}
 @media (min-width:600px){.hd-statement__index{flex:0 0 auto}}
 .hd-statement__word{
-  font-family:Anton,Impact,sans-serif;font-size:clamp(44px,11vw,112px);line-height:1;text-transform:uppercase;
-  font-style:italic;transform:skewX(-8deg);flex:0 0 auto;
+  font-family:Anton,Impact,sans-serif;font-size:clamp(32px,9vw,112px);line-height:1;text-transform:uppercase;
+  font-style:italic;transform:skewX(-6deg);flex:0 1 auto;max-width:100%;
 }
 .hd-statement__word--accent{color:var(--yellow)}
-.hd-statement__rule{flex:1 1 40px;height:2px;background:var(--cream);min-width:24px;max-width:120px}
+.hd-statement__rule{flex:1 1 40px;height:2px;background:var(--cream);min-width:16px;max-width:72px}
 .hd-statement__aside{
   font-family:"Space Mono",monospace;font-size:12px;line-height:1.45;text-transform:uppercase;
   max-width:min(260px,100%);flex:1 1 200px;
+}
+@media (max-width:480px){
+  .hd-statement__word{font-size:clamp(26px,7.2vw,40px);transform:skewX(-5deg)}
+  .hd-statement__rule{flex:0 1 28px;max-width:40px}
 }
 @media (max-width:399px){
   .hd-statement__rule{display:none}
