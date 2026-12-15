@@ -56,10 +56,25 @@ html.motion-gentle .logo-mark--nav.is-wiggle{animation:logo-wiggle-gentle .4s ea
 @keyframes speech-answer-gentle{0%{opacity:0;transform:scale(.85)}72%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
 @keyframes logo-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @keyframes logo-breathe-gentle{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-@keyframes phone-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes phone-float-gentle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes cta-pulse{0%,100%{box-shadow:6px 6px 0 var(--ink)}50%{box-shadow:8px 9px 0 var(--ink),0 0 0 2px rgba(255,194,26,.45)}}
-@keyframes cta-pulse-yellow{0%,100%{box-shadow:4px 4px 0 var(--ink)}50%{box-shadow:6px 7px 0 var(--ink),0 0 0 2px rgba(255,194,26,.55)}}
+@keyframes phone-float-sway{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  25%{transform:translateY(-5px) rotate(-1.25deg)}
+  50%{transform:translateY(-9px) rotate(0deg)}
+  75%{transform:translateY(-5px) rotate(1.25deg)}
+}
+@keyframes unit-pop{0%{opacity:0;transform:translateY(38px) scale(.92)}68%{opacity:1;transform:translateY(-2px) scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes unit-pop-gentle{0%{opacity:0;transform:translateY(32px) scale(.92)}72%{opacity:1;transform:translateY(0) scale(1.02)}100%{opacity:1;transform:none}}
+@keyframes rise-child{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes rise-child-gentle{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes cta-pulse-red{
+  0%,100%{transform:scale(1);box-shadow:6px 6px 0 var(--ink)}
+  50%{transform:scale(1.04);box-shadow:9px 9px 0 var(--ink)}
+}
+@keyframes cta-pulse-yellow{
+  0%,100%{transform:scale(1);box-shadow:4px 4px 0 var(--ink)}
+  50%{transform:scale(1.04);box-shadow:7px 7px 0 var(--ink)}
+}
+@keyframes cta-shine{0%{transform:translateX(-130%) skewX(-12deg)}40%,100%{transform:translateX(140%) skewX(-12deg)}}
 @keyframes faq-answer-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 .hd-type-anton{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase}
@@ -69,10 +84,19 @@ html.motion-gentle .logo-mark--nav.is-wiggle{animation:logo-wiggle-gentle .4s ea
 .hd-page .lift{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .hd-page .lift:hover{transform:translateY(-8px)}
 .hd-page .cta{transition:transform .2s ease,box-shadow .2s ease}
-.hd-page .cta:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)!important}
+.hd-page .cta:not(.hd-btn--pulse):hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)!important}
 .hd-page .cta:active{transform:translate(3px,3px)!important;box-shadow:3px 3px 0 var(--ink)!important}
-.hd-btn--red.hd-btn--pulse{animation:cta-pulse 3s ease-in-out infinite}
-.hd-btn--yellow.hd-btn--pulse{animation:cta-pulse-yellow 3s ease-in-out infinite}
+.hd-btn--pulse{position:relative;overflow:hidden;isolation:isolate;animation-duration:2.75s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.hd-btn--red.hd-btn--pulse{animation-name:cta-pulse-red}
+.hd-btn--yellow.hd-btn--pulse{animation-name:cta-pulse-yellow}
+.hd-btn--pulse::after{
+  content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;z-index:1;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.42) 50%,transparent 58%);
+  animation:cta-shine 2.75s ease-in-out infinite;
+}
+.hd-btn--pulse .hd-btn__label,.hd-btn--pulse .hd-btn__icon{position:relative;z-index:2}
+.hd-page .hd-btn--pulse:hover{animation-play-state:paused}
+.hd-page .hd-btn--pulse:hover::after{animation-play-state:paused}
 .logo-mark--nav.is-revealed{animation:logo-breathe 4.2s ease-in-out infinite}
 html.motion-gentle .logo-mark--nav.is-revealed{animation-name:logo-breathe-gentle}
 
@@ -84,22 +108,24 @@ html.js-rv .hd-page .rv.rv-sec:not(.is-visible){transform:translateX(-24px) scal
 html.js-rv .hd-page .rv.rv-sec.is-visible{animation:rise-num .75s cubic-bezier(.22,1,.36,1) forwards}
 html.motion-gentle.js-rv .hd-page .rv:not(.rv-stagger):not(.is-visible){transform:translateY(30px) scale(.96)}
 html.motion-gentle.js-rv .hd-page .rv:not(.rv-stagger).is-visible{animation:rise-gentle .75s cubic-bezier(.22,1,.36,1) forwards}
-html.js-rv .hd-page .rv.rv-stagger:not(.is-visible){opacity:1;transform:none}
-html.js-rv .hd-page .rv.rv-stagger:not(.is-visible)>*{opacity:0}
+html.js-rv .hd-page .rv.rv-stagger:not(.is-visible){opacity:0;transform:translateY(38px) scale(.92)}
+html.js-rv .hd-page .rv.rv-stagger.is-visible{animation:unit-pop .78s cubic-bezier(.22,1,.36,1) forwards}
+html.js-rv .hd-page .rv.rv-stagger:not(.is-visible)>*{opacity:0;visibility:hidden}
 html.js-rv .hd-page .rv.rv-stagger:not(.is-visible)>.hd-how__num{transform:translateX(-24px)}
-html.js-rv .hd-page .rv.rv-stagger:not(.is-visible)>*:not(.hd-how__num){transform:translateY(40px) scale(.9)}
-html.js-rv .hd-page .rv.rv-stagger.is-visible>*{animation:rise-pop .85s cubic-bezier(.22,1,.36,1) forwards}
+html.js-rv .hd-page .rv.rv-stagger:not(.is-visible)>*:not(.hd-how__num){transform:translateY(16px) scale(.98)}
+html.js-rv .hd-page .rv.rv-stagger.is-visible>*{visibility:visible;animation:rise-child .7s cubic-bezier(.22,1,.36,1) forwards}
 html.js-rv .hd-page .rv.rv-stagger.is-visible>.hd-how__num{animation-name:rise-num}
-html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(1){animation-delay:0ms}
-html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(2){animation-delay:90ms}
-html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(3){animation-delay:180ms}
-html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(4){animation-delay:270ms}
-html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(5){animation-delay:360ms}
-html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(6){animation-delay:450ms}
-html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(7){animation-delay:540ms}
-html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(8){animation-delay:630ms}
-html.motion-gentle.js-rv .hd-page .rv.rv-stagger:not(.is-visible)>*:not(.hd-how__num){transform:translateY(30px) scale(.92)}
-html.motion-gentle.js-rv .hd-page .rv.rv-stagger.is-visible>*{animation-name:rise-pop-gentle;animation-duration:.8s}
+html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(1){animation-delay:300ms}
+html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(2){animation-delay:390ms}
+html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(3){animation-delay:480ms}
+html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(4){animation-delay:570ms}
+html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(5){animation-delay:660ms}
+html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(6){animation-delay:750ms}
+html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(7){animation-delay:840ms}
+html.js-rv .hd-page .rv.rv-stagger.is-visible>*:nth-child(8){animation-delay:930ms}
+html.motion-gentle.js-rv .hd-page .rv.rv-stagger:not(.is-visible){transform:translateY(32px) scale(.92)}
+html.motion-gentle.js-rv .hd-page .rv.rv-stagger.is-visible{animation-name:unit-pop-gentle}
+html.motion-gentle.js-rv .hd-page .rv.rv-stagger.is-visible>*{animation-name:rise-child-gentle}
 
 /* Nav */
 .hd-nav{position:sticky;top:0;z-index:30;background:rgba(245,239,227,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:2px solid var(--ink);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
@@ -173,8 +199,8 @@ html.motion-gentle.hero-intro .hd-hero-seq--hl{animation-name:hero-hl-gentle;ani
 @keyframes hero-rise-gentle{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes hero-hl-slap{0%{opacity:0;transform:rotate(6deg) scale(.88)}70%{transform:rotate(-3deg) scale(1.05)}100%{opacity:1;transform:rotate(-2deg) scale(1)}}
 @keyframes hero-hl-gentle{0%{opacity:0;transform:rotate(3deg) scale(.92)}100%{opacity:1;transform:rotate(-2deg) scale(1)}}
-.hd-hero__visual .hd-phone{animation:phone-float 4s ease-in-out infinite}
-html.motion-gentle .hd-hero__visual .hd-phone{animation-name:phone-float-gentle}
+.hd-hero__visual .hd-phone{animation:phone-float-sway 4.5s ease-in-out infinite}
+html.motion-gentle .hd-hero__visual .hd-phone{animation-name:phone-float-sway}
 .hd-hero__see-how{
   text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.06em;
   padding:14px 10px;min-height:44px;display:inline-flex;align-items:center;gap:8px;
@@ -397,4 +423,4 @@ html.motion-gentle .hd-marquee{animation-duration:28s}
   .hd-dock.is-visible{transform:translateY(0);opacity:1;pointer-events:auto;visibility:visible;transition-delay:0s}
 }
 html.motion-gentle .hd-page .lift:hover{transform:translateY(-4px)}
-html.motion-gentle .hd-page .cta:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)!important}
+html.motion-gentle .hd-page .cta:not(.hd-btn--pulse):hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)!important}
