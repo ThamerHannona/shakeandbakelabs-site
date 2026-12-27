@@ -7,9 +7,9 @@
   --wrap:1180px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:500;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img,video{display:block;max-width:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:500;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;position:relative}
+img,video{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
 .label{font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:14px;color:var(--muted)}
@@ -452,3 +452,7 @@ a{color:inherit}
 /* Auto-Plan badge: smaller, and below the phones on narrow screens */
 @media(max-width:980px){.genie-badge{bottom:-6px;padding:7px 14px 7px 8px;font-size:14px}.genie-badge img{width:26px}.duo{margin-bottom:24px}}
 @media(max-width:520px){.genie-badge{bottom:-14px;font-size:13px}}
+
+main,section,footer{max-width:100vw}
+.c-list .shot img{width:100%;height:auto}
+.hero,.duo{overflow-x:clip}
