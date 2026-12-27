@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/800.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/900.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/700.css">
-<link rel="stylesheet" href="v2/site.css?v=2">
+<link rel="stylesheet" href="v2/site.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -374,7 +374,7 @@
     <div class="sec__head rv"><span class="label">FAQ</span><h2 class="h-lg">Good questions.</h2></div>
     <div class="faq">
       <details><summary>Is Honey, Dinner? really free?</summary><p>Yes. The free plan includes the whole built-in cookbook, your weekly plan, the shared grocery list and a few recipe saves, scans and FridgeGenie ideas every week. Plus removes the limits and adds illustrated, read-aloud cooking.</p></details>
-      <details><summary>How do I save a recipe from TikTok or Instagram?</summary><p>Open the video, tap Share, and choose Honey, Dinner?. A few seconds later it&rsquo;s a clean recipe with ingredients and steps. It works with Facebook, Snapchat, websites and photos of recipes too.</p></details>
+      <details><summary>How do I save a recipe from TikTok or Instagram?</summary><p>Open the video, tap Share, and choose Honey, Dinner?. A few seconds later it&rsquo;s a clean recipe with ingredients and steps. It works with Facebook, Pinterest, Snapchat, websites and photos of recipes too.</p></details>
       <details><summary>Can my partner use it with me?</summary><p>Yes. Invite them from the app, and you&rsquo;ll share one kitchen, one plan and one grocery list. Send them three dinner options and let them pick.</p></details>
       <details><summary>What&rsquo;s FridgeGenie?</summary><p>FridgeGenie is the little green fridge in the app. It looks at what you have, what needs using up and what you like, then suggests dinners and can plan your whole week.</p></details>
       <details><summary>Is it on Android?</summary><p>Not yet. Honey, Dinner? is on iPhone today.</p></details>
@@ -430,13 +430,16 @@ document.querySelectorAll('.app-store-link[data-ct]').forEach(function(a){a.href
     var hon=w.indexOf('\u0000')>-1||w.indexOf('\u0001')>-1; w=w.replace(/[\u0000\u0001]/g,'');
     return '<span class="w'+(hon?' honey':'')+'" style="animation-delay:'+(0.15+i*0.11)+'s">'+w+'</span>';}).join(' ');
   // sources marquee
-  var S=[['TikTok','Videos','#111','<path d="M8 5v14l11-7z" fill="currentColor"/>'],
-    ['Instagram','Reels &amp; posts','linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)','<rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/>'],
-    ['Facebook','Videos &amp; posts','#1877F2','<path d="M7 11h3V20h4v-9h3l.5-3.5H14V6c0-1 .4-1.5 1.6-1.5H17.5V1.6A23 23 0 0 0 15 1.5c-2.6 0-4 1.6-4 4.3v1.7H7z" fill="none"/><path d="M5 20l3-3h9a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v13z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'],
+  var S=[['TikTok','Videos','img:tiktok'],
+    ['Instagram','Reels &amp; posts','img:instagram'],
+    ['Facebook','Videos &amp; posts','img:facebook'],
+    ['Pinterest','Pins','img:pinterest'],
     ['Snapchat','Stories','#F5D400','<path d="M4 18l2.5-2.5H18a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z" fill="currentColor"/>'],
     ['Any website','Blogs &amp; recipe sites','#14702A','<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17" fill="none" stroke="currentColor" stroke-width="2"/>'],
     ['Your photos','Cookbooks &amp; cards','#B5770B','<rect x="3.5" y="5" width="17" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M5 18l5-5 3 3 2.5-2.5L20 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>']];
-  var row='';S.concat(S).concat(S).concat(S).forEach(function(x){row+='<div class="stile"><span class="ic" style="background:'+x[2]+'"><svg viewBox="0 0 24 24">'+x[3]+'</svg></span><div><b>'+x[0]+'</b><small>'+x[1]+'</small></div></div>';});
+  var row='';S.concat(S).concat(S).forEach(function(x){
+    var ic=x[2].indexOf('img:')===0?'<span class="ic ic--img"><img src="v2/src/'+x[2].slice(4)+'.webp" alt="" width="64" height="64"></span>':'<span class="ic" style="background:'+x[2]+'"><svg viewBox="0 0 24 24">'+x[3]+'</svg></span>';
+    row+='<div class="stile">'+ic+'<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div></div>';});
   document.getElementById('srow').innerHTML=row;
   // phone notifications
   var N=[['now','Your week is planned 🎉','5 dinners for Mon–Fri. Your grocery list is ready.'],

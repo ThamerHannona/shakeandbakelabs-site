@@ -387,3 +387,6 @@ a{color:inherit}
 .day .card2 img.lp{object-position:center 30%}
 .final__box .gi2{width:200px!important}
 @media(prefers-reduced-motion:reduce){.ph img{transform:none}.ph .chip2{opacity:1;transform:none}}
+
+.stile .ic--img{background:none;overflow:hidden;box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}
+.stile .ic--img img{width:100%;height:100%;object-fit:cover;display:block}
