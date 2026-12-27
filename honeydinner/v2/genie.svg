@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="25 6 158 220" role="img" aria-label="FridgeGenie">
+<style>
+#body{transform-origin:100px 212px;animation:fl 3s ease-in-out infinite}
+#arm{transform-origin:143px 134px;animation:wv 4.2s ease-in-out infinite}
+.lid{transform-box:fill-box;transform-origin:center;transform:scaleY(0);animation:bl 4s infinite}
+@keyframes fl{0%,100%{transform:translateY(0) scale(1.02,.98)}50%{transform:translateY(-4px) scale(.99,1.02)}}
+@keyframes wv{0%,48%,100%{transform:rotate(0)}54%,66%{transform:rotate(-30deg)}60%,72%{transform:rotate(6deg)}}
+@keyframes bl{0%,90%,94%,100%{transform:scaleY(0)}92%{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){#body,#arm,.lid{animation:none}}
+</style>
+<defs>
+<linearGradient id="gBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#62D57F"/><stop offset=".55" stop-color="#1DAF3A"/><stop offset="1" stop-color="#14702A"/></linearGradient>
+<linearGradient id="gShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="gHandle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A3"/><stop offset="1" stop-color="#F4AA22"/></linearGradient>
+<linearGradient id="gSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1E5E33"/><stop offset="1" stop-color="#2F7A45"/></linearGradient>
+<linearGradient id="gShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0B2B16" stop-opacity=".28"/></linearGradient>
+<radialGradient id="gEye" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#4A4740"/><stop offset="1" stop-color="#1B1A17"/></radialGradient>
+<radialGradient id="gCheek" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F49A7A" stop-opacity=".95"/><stop offset="1" stop-color="#F49A7A" stop-opacity="0"/></radialGradient>
+<linearGradient id="gLeaf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3E8A52"/><stop offset="1" stop-color="#9BD7A8"/></linearGradient>
+<radialGradient id="gGround" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3A2E14" stop-opacity=".32"/><stop offset=".6" stop-color="#3A2E14" stop-opacity=".12"/><stop offset="1" stop-color="#3A2E14" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="100" cy="216" rx="58" ry="8" fill="url(#gGround)"/>
+<g id="body">
+<g stroke="#1B1A17" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M79 190L77 207M122 190L121 207" fill="none"/>
+<ellipse cx="70" cy="212" rx="12.5" ry="5.8" fill="#1B1A17"/>
+<ellipse cx="130" cy="212" rx="12.5" ry="5.8" fill="#1B1A17"/>
+<path d="M57 136C40 134 35 121 39 106" fill="none"/>
+<circle cx="39" cy="104" r="4.5" fill="#fff"/>
+<path d="M103 47V33" fill="none"/>
+<path d="M103 35Q101 14 131 16Q128 37 103 35Z" fill="url(#gLeaf)"/>
+<path d="M103 39Q93 24 77 28Q83 42 103 39Z" fill="url(#gLeaf)"/>
+<rect x="63" y="39" width="90" height="151" rx="22" fill="url(#gSide)"/>
+<rect x="55" y="45" width="90" height="151" rx="22" fill="url(#gBody)"/>
+<rect x="55" y="45" width="90" height="151" rx="22" fill="url(#gShade)" stroke="none"/>
+<path d="M57 101.5H143" fill="none" stroke="#0B2B16" stroke-opacity=".25" stroke-width="2.5"/>
+<path d="M56 99H144" fill="none"/>
+<rect x="63" y="54" width="12" height="134" rx="6" fill="url(#gShine)" stroke="none"/>
+<path d="M80 52Q100 49 124 51" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+<rect x="130" y="66" width="6" height="27" rx="3" fill="#0B2B16" fill-opacity=".22" stroke="none"/>
+<rect x="130" y="113" width="6" height="36" rx="3" fill="#0B2B16" fill-opacity=".22" stroke="none"/>
+<rect x="133" y="63" width="6" height="27" rx="3" fill="url(#gHandle)" stroke-width="2"/>
+<rect x="133" y="110" width="6" height="36" rx="3" fill="url(#gHandle)" stroke-width="2"/>
+</g>
+<ellipse cx="84" cy="128" rx="7.5" ry="8.5" fill="url(#gEye)"/>
+<ellipse cx="114" cy="128" rx="7.5" ry="8.5" fill="url(#gEye)"/>
+<circle cx="86.5" cy="124.5" r="2.4" fill="#fff"/><circle cx="116.5" cy="124.5" r="2.4" fill="#fff"/>
+<circle cx="82" cy="131" r="1.1" fill="#fff" opacity=".8"/><circle cx="112" cy="131" r="1.1" fill="#fff" opacity=".8"/>
+<rect class="lid" x="75" y="118" width="18" height="20" rx="9" fill="#25B444"/>
+<rect class="lid" x="105" y="118" width="18" height="20" rx="9" fill="#25B444"/>
+<ellipse cx="75" cy="144" rx="8" ry="5.5" fill="url(#gCheek)"/>
+<ellipse cx="124" cy="144" rx="8" ry="5.5" fill="url(#gCheek)"/>
+<path d="M86 147Q100 163 114 147Z" fill="#1B1A17" stroke="#1B1A17" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M93 154Q100 158 107 154" fill="none" stroke="#F49A7A" stroke-width="3" stroke-linecap="round"/>
+<g id="arm" stroke="#1B1A17" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M143 134Q162 132 170 114" fill="none"/><circle cx="171" cy="111" r="5" fill="#fff"/>
+</g>
+</g>
+</svg>
