@@ -456,3 +456,38 @@ a{color:inherit}
 main,section,footer{max-width:100vw}
 .c-list .shot img{width:100%;height:auto}
 .hero,.duo{overflow-x:clip}
+
+/* week phones on phones: side by side, upright, badge underneath */
+@media(max-width:640px){
+  .duo{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;padding:10px 4px 0;max-width:none}
+  .duo .blob{width:300px;height:300px;margin:-150px 0 0 -150px}
+  .duo .phone{position:relative!important;width:100%!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;animation:none!important;border-radius:34px;padding:7px}
+  .duo .ph2{margin-top:36px}
+  .duo .phone__screen{border-radius:28px}
+  .duo .phone__bar{height:26px}.duo .phone__bar span{display:none}
+  .duo .phone__bar::after{width:52px;height:16px;margin-left:-26px;top:6px}
+  .duo .phone__screen img{top:26px}
+  .genie-badge{position:relative;left:auto;bottom:auto;transform:none;grid-column:1/-1;justify-self:center;margin-top:14px}
+}
+
+/* ===== realistic iPhone frame ===== */
+.phone{--b:clamp(5px,2.6%,10px);padding:var(--b);border-radius:15.5% / 7.3%;background:#0b0a09;
+  box-shadow:0 0 0 1.5px #8d877c,0 0 0 3.5px #d9d3c7,0 0 0 4.5px #a29b8f,0 50px 90px -30px rgba(20,17,13,.55),0 18px 30px -18px rgba(20,17,13,.4)}
+.phone::before,.phone::after{content:"";position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#9c9589,#dcd6ca);z-index:-1}
+.phone::before{left:-7px;top:17%;height:6%;box-shadow:0 0 0 0 transparent}
+.phone::after{right:-7px;top:24%;height:11%}
+.phone__screen{border-radius:12.5% / 5.9%}
+.phone__bar{height:7.2%;padding:0 9% 0 11%;font-size:clamp(9px,4.4cqw,15px)}
+.phone{container-type:inline-size}
+.phone__bar span{font-size:4.6cqw;font-weight:700;letter-spacing:-.01em}
+.phone__bar svg{height:3.6cqw}
+.phone__bar::after{width:31%;height:4.2%;margin-left:-15.5%;top:2.1%;border-radius:999px;background:#000}
+.phone__bar::after{height:auto;aspect-ratio:3.4/1}
+.phone__screen img{top:7.2%}
+.phone__screen .notes{top:8.6%}
+/* small phones in the How-it-works cards inherit the same proportions */
+.step .phone{border-radius:15.5% / 7.3%;padding:var(--b)}
+.step .phone__screen{border-radius:12.5% / 5.9%}
+.step .phone__bar{height:7.2%}.step .phone__bar::after{width:31%;height:auto;margin-left:-15.5%;top:2.1%}
+.step .phone__screen img{top:7.2%}
+@media(max-width:640px){.duo .phone{border-radius:15.5% / 7.3%;padding:var(--b)}.duo .phone__screen{border-radius:12.5% / 5.9%}.duo .phone__bar{height:7.2%}.duo .phone__bar::after{width:31%;height:auto;margin-left:-15.5%;top:2.1%}.duo .phone__bar span{display:block}.duo .phone__screen img{top:7.2%}}
