@@ -438,7 +438,7 @@ document.querySelectorAll('.app-store-link[data-ct]').forEach(function(a){a.href
     ['Any website','Blogs &amp; recipe sites','#14702A','<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17" fill="none" stroke="currentColor" stroke-width="2"/>'],
     ['Your photos','Cookbooks &amp; cards','#B5770B','<rect x="3.5" y="5" width="17" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M5 18l5-5 3 3 2.5-2.5L20 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>']];
   var row='';S.concat(S).concat(S).forEach(function(x){
-    var ic=x[2].indexOf('img:')===0?'<span class="ic ic--img"><img src="v2/src/'+x[2].slice(4)+'.webp" alt="" width="64" height="64"></span>':'<span class="ic" style="background:'+x[2]+'"><svg viewBox="0 0 24 24">'+x[3]+'</svg></span>';
+    var ic=x[2].indexOf('img:')===0?'<span class="ic ic--img"><img src="v2/src/'+x[2].slice(4)+'.webp?v=2" alt="" width="64" height="64"></span>':'<span class="ic" style="background:'+x[2]+'"><svg viewBox="0 0 24 24">'+x[3]+'</svg></span>';
     row+='<div class="stile">'+ic+'<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div></div>';});
   document.getElementById('srow').innerHTML=row;
   // phone notifications
