@@ -136,7 +136,7 @@ a{color:inherit}
 .genie-badge{position:absolute;z-index:5;left:50%;bottom:30px;transform:translateX(-50%);background:var(--paper);border-radius:999px;padding:10px 18px 10px 10px;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow);font-weight:800;white-space:nowrap}
 .genie-badge img{width:34px}
 @media(max-width:980px){.split{grid-template-columns:1fr;gap:30px}.duo{height:620px;max-width:520px;margin:0 auto;width:100%}.duo .phone{width:250px}}
-@media(max-width:520px){.duo{height:520px}.duo .phone{width:210px}.duo .ph1{left:0}.duo .ph2{right:0}}
+@media(max-width:520px){.duo{height:520px}.duo .phone{width:200px}.duo .ph1{left:4%}.duo .ph2{right:2%}}
 
 /* bento */
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
@@ -361,7 +361,7 @@ a{color:inherit}
 .duo .blob{animation:morph 16s ease-in-out infinite}
 .step{transition:transform .35s}.step:hover{transform:translateY(-8px)}
 .js .rv.d1{transition-delay:.12s}.js .rv.d2{transition-delay:.24s}.js .rv.d3{transition-delay:.36s}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.h-xl .w,.ntf,.ai-chat .bub,.scan span{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*:not(.srow):not(.ntf),*::before,*::after{animation:none!important;transition:none!important}.h-xl .w,.ntf,.ai-chat .bub,.scan span{opacity:1;transform:none}}
 
 /* ===== real life photos ===== */
 .life{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:380px;gap:20px}
@@ -390,3 +390,65 @@ a{color:inherit}
 
 .stile .ic--img{background:none;overflow:hidden;box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}
 .stile .ic--img img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* the logo strip and phone notifications stay on (slow, gentle) even with Reduce Motion */
+@media(prefers-reduced-motion:reduce){.srow{animation:mq 50s linear infinite!important}.ntf.on{animation:ntf-in .5s ease-out forwards!important}.ntf.off{animation:ntf-out .4s ease-in forwards!important}}
+
+/* ===== interactive ===== */
+.try{background:var(--forest);color:#fff;border-radius:0}
+.try .label{color:var(--honey-soft)}.try .lede{color:#D6EBD9}.try .honey{color:var(--honey)}.try .note{color:#BFDcC4}
+.try__grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.try__left .lede{margin:20px 0 28px}
+.pantry{display:flex;flex-wrap:wrap;gap:10px}
+.pantry button{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font:800 15px/1 var(--sans);text-transform:capitalize;cursor:pointer;transition:transform .2s cubic-bezier(.2,1.6,.4,1),background .2s,border-color .2s,color .2s}
+.pantry button span{font-size:19px}
+.pantry button:hover{transform:translateY(-2px)}
+.pantry button:active{transform:scale(.92)}
+.pantry button[aria-pressed=true]{background:var(--honey);border-color:var(--honey);color:var(--ink)}
+.pantry button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.try__right{position:relative}
+.try__genie{display:flex;align-items:flex-end;gap:14px;margin-bottom:18px}
+.try__genie img{width:96px;flex:none;transform-origin:bottom center}
+.try__genie img.boing{animation:boing .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes boing{0%{transform:scale(1,1)}30%{transform:scale(1.12,.86)}60%{transform:scale(.94,1.1) translateY(-10px)}100%{transform:none}}
+.speech{background:#fff;color:var(--ink);border-radius:20px 20px 20px 6px;padding:12px 16px;font-weight:800;font-size:16px;margin-bottom:40px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+.results{display:grid;gap:12px;min-height:330px}
+.res{display:flex;gap:14px;align-items:center;background:#fff;color:var(--ink);border-radius:22px;padding:10px;animation:resin .5s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes resin{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.res img{width:84px;height:84px;border-radius:16px;object-fit:cover;flex:none}
+.res b{display:block;font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.15}
+.res small{display:block;color:var(--muted);font-weight:700;font-size:13px;margin:4px 0 6px}
+.tag{display:inline-block;font:700 12px/1 var(--label);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--honey-soft);color:#7A4E00}
+.tag.ok{background:#DDF3E1;color:var(--forest)}
+.empty{border:2px dashed rgba(255,255,255,.3);border-radius:22px;padding:40px 24px;text-align:center;font-weight:700;color:#D6EBD9}
+@media(max-width:980px){.try__grid{grid-template-columns:1fr;gap:30px}.results{min-height:0}}
+/* vote buttons */
+.vote button{border:0;padding:0;margin:0;border-radius:16px;overflow:hidden;position:relative;aspect-ratio:3/4;cursor:pointer;background:none;transition:transform .25s}
+.vote button:hover{transform:translateY(-4px)}
+.vote button img{width:100%;height:100%;object-fit:cover}
+.vote .yes::after{content:"👍";position:absolute;right:6px;bottom:6px;background:var(--paper);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:15px;box-shadow:0 4px 10px rgba(0,0,0,.2);animation:thumbin .5s cubic-bezier(.2,1.8,.4,1)}
+@keyframes thumbin{from{transform:scale(0) rotate(-40deg)}}
+/* loved it buttons */
+.love-row button{position:relative;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;font:800 15px/1 var(--sans);background:var(--paper);color:var(--ink);border:0;cursor:pointer;transition:transform .2s cubic-bezier(.2,1.6,.4,1)}
+.love-row button:active{transform:scale(.92)}
+.love-row button.on{background:var(--forest);color:#fff}
+.love-row button:nth-child(2).on{background:var(--ink)}
+.burst{position:absolute;left:50%;top:10px;color:#E8553E;font-size:18px;pointer-events:none;animation:burst 1s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),-70px) rotate(var(--r)) scale(1.4);opacity:0}}
+/* typing bubble */
+.bubble-txt{position:relative;min-width:66px;min-height:38px}
+.bubble-txt .msg{opacity:0;transition:opacity .3s}
+.bubble-txt .dots{position:absolute;left:14px;top:50%;display:none;gap:4px;transform:translateY(-50%)}
+.bubble-txt .dots i{width:7px;height:7px;border-radius:50%;background:#8E8E93;animation:dot 1s ease-in-out infinite}
+.bubble-txt .dots i:nth-child(2){animation-delay:.15s}.bubble-txt .dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.5}}
+.bubble-txt.typing .dots{display:flex}.bubble-txt.typing .msg{opacity:0}
+.bubble-txt.sent .msg{opacity:1}
+.no-js .bubble-txt .msg{opacity:1}
+.phone--hero{cursor:pointer;transition:transform .25s ease-out}
+/* keep the interactive bits working under Reduce Motion */
+@media(prefers-reduced-motion:reduce){.res,.pantry button,.dots i,.burst,.try__genie img.boing,.vote .yes::after{animation-duration:.4s!important}}
+
+/* Auto-Plan badge: smaller, and below the phones on narrow screens */
+@media(max-width:980px){.genie-badge{bottom:-6px;padding:7px 14px 7px 8px;font-size:14px}.genie-badge img{width:26px}.duo{margin-bottom:24px}}
+@media(max-width:520px){.genie-badge{bottom:-14px;font-size:13px}}
