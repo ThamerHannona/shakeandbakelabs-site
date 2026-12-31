@@ -48,14 +48,14 @@ nav a.get:hover{background:var(--gold)!important}
 </style>
 <nav aria-label="Primary">
   <a class="logo" href="#top" aria-label="INSPO Daily, top of page">INSPO<span class="dot">.</span></a>
-  <a class="opt" href="#phrases">Phrases</a><a class="opt" href="#screens">Widgets</a><a class="opt" href="#languages">Languages</a>
+  <a class="opt" href="#phrases">Phrases</a><a class="opt" href="#screens">Widgets</a><a class="opt" href="#languages">Languages</a><a href="/inspo/store.html">Store</a>
   <a class="opt" href="/inspo/support.html">Support</a>
   <a class="get" href="https://apps.apple.com/us/app/inspo-daily/id6826293552">Get the app</a>
 </nav>
 
 <style>
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}#solid{opacity:0;pointer-events:none}
 .still{position:absolute;left:var(--g);top:92px;font-size:min(13vw,170px,calc((100svh - 310px)/3.15));line-height:1.02;visibility:hidden;white-space:pre-line}
 .flat .still{visibility:visible}.flat canvas{display:none}
 .foot{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;padding:60px var(--g) 30px;background:linear-gradient(transparent,#000c 75%)}
@@ -76,6 +76,7 @@ nav a.get:hover{background:var(--gold)!important}
 </style>
 <header class="hero" id="top">
   <canvas id="field" role="img" aria-label="Particles forming phrases from the app"></canvas>
+  <canvas id="solid" aria-hidden="true"></canvas>
   <div class="still" id="still" aria-hidden="true">Make
 excellence
 normal.</div>
@@ -207,7 +208,7 @@ footer a{padding:10px 0}footer span{padding:10px 0;margin-right:auto}
   <div class="go"><img src="/appstore-assets/inspo-daily/icon-256.png" alt="INSPO Daily app icon"><p>Free to download, with in-app purchases. No accounts, no ads, no tracking. iPhone and iPad, iOS 17 or later.</p>
     <a class="cta" href="https://apps.apple.com/us/app/inspo-daily/id6826293552"><span>View on the App Store</span></a></div>
 </section>
-<footer><span>© 2026 Shake &amp; Bake Labs LLC</span><a href="/#apps">All apps</a><a href="/inspo/support.html">Support</a><a href="/inspo/privacy.html">Privacy</a><a href="mailto:support@shakeandbakelabs.com">support@shakeandbakelabs.com</a></footer>
+<footer><span>© 2026 Shake &amp; Bake Labs LLC</span><a href="/inspo/store.html">Store</a><a href="/#apps">All apps</a><a href="/inspo/support.html">Support</a><a href="/inspo/privacy.html">Privacy</a><a href="mailto:support@shakeandbakelabs.com">support@shakeandbakelabs.com</a></footer>
 
 <script>
 {
@@ -339,7 +340,7 @@ let show=mark;tabs.forEach((b,i)=>b.onclick=()=>show(i));
 const pb=$('#pause');pb.onclick=()=>{paused=!paused;root.classList.toggle('paused',paused);pb.setAttribute('aria-label',paused?'Play motion':'Pause motion')};
 if(calm){pb.setAttribute('aria-label','Play motion');pb.append('Play motion');pb.onclick=()=>{try{localStorage.setItem('inspo-motion','on')}catch{}location.hash='motion';location.reload()}}
 
-const VS=`precision highp float;attribute vec3 a,b;attribute vec4 r;uniform float t,time,mode,sc,dpr,amp;uniform vec2 res,mouse;varying vec4 v;
+const VS=`precision highp float;attribute vec3 a,b;attribute vec4 r;uniform float t,time,mode,sc,dpr,amp,solid;uniform vec2 res,mouse;varying vec4 v;
 vec2 flow(vec2 p,float s){return vec2(sin(p.y*.008+s)+.5*sin(p.y*.021-s*1.3+p.x*.006),cos(p.x*.007-s*.8)+.5*cos(p.x*.019+s*1.1+p.y*.005));}
 void main(){vec2 p;float al,g,sz;
 if(r.w>1.){ /* the sheet: a slow data landscape under the words */
@@ -364,7 +365,7 @@ if(r.w>1.){ /* the sheet: a slow data landscape under the words */
  else p+=flow(p*.8,time*.4)*h*150.*(.4+r.y);
  p+=flow(p,time*.7)*(h*38.*(.3+r.z)+.3);
  g=mix(a.z,b.z,e);al=mix(.92,.42,h);sz=mix(1.7,1.3,h)+g*.3;
- vec2 m=p-mouse;float q=length(m);p+=normalize(m+.001)*(1.-smoothstep(0.,130.,q))*46.*(.4+r.y);
+ vec2 m=p-mouse;float q=length(m);al*=1.-solid*smoothstep(40.,130.,q);p+=normalize(m+.001)*(1.-smoothstep(0.,130.,q))*46.*(.4+r.y);
 }
  p+=flow(p,time*.5+r.z)*sc*170.;p.y-=sc*res.y*(.1+r.y*.75);al*=1.-smoothstep(.25,.95,sc);
  gl_Position=vec4(p/res*2.-1.,0.,1.);gl_Position.y*=-1.;gl_PointSize=max(1.,sz*dpr);
@@ -379,27 +380,35 @@ if(!gl)hero.classList.add('flat');else{
  const mk=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s};
  const pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,VS));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(pr));hero.classList.add('flat')}
- gl.useProgram(pr);const U={};['t','time','mode','sc','dpr','amp','res','mouse'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+ gl.useProgram(pr);const U={};['t','time','mode','sc','dpr','amp','solid','res','mouse'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
  const buf=(n,sz,data)=>{const b=gl.createBuffer(),l=gl.getAttribLocation(pr,n);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,0,0);return b};
  const R=new Float32Array(T*4);for(let i=0;i<T;i++){R[i*4]=Math.random();R[i*4+1]=Math.random();R[i*4+2]=Math.random();R[i*4+3]=i>=N?2:0}
  let A=new Float32Array(T*3),B=new Float32Array(T*3);const ba=buf('a',3,A),bb=buf('b',3,B);buf('r',4,R);
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,1);
  let W=0,H=0,D=1;const oc=document.createElement('canvas'),cx=oc.getContext('2d',{willReadFrequently:true});
- const size=()=>{W=hero.clientWidth;H=hero.clientHeight;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;gl.viewport(0,0,cv.width,cv.height)};
+ const so=$('#solid'),sx=so.getContext('2d');let drawn=-1;const sets=[];
+ const size=()=>{W=hero.clientWidth;H=hero.clientHeight;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;so.width=W*D;so.height=H*D;drawn=-1;gl.viewport(0,0,cv.width,cv.height)};
  /* set a phrase, read its pixels, hand one to every particle */
  function sample(i){const p=P[i],lines=p.lines.map(l=>p.f==='cond'?l.toUpperCase():l),out=new Float32Array(T*3),gut=clamp(W*.04,18,56);
   oc.width=W;oc.height=H;const top=86,room=H-top-(W<700?300:215),font=s=>fam[p.f].replace('S',s+'px');
   cx.font=font(100);const wide=Math.max(...lines.map(l=>cx.measureText(l).width))/100,lh=p.f==='hand'?.9:p.f==='cond'?1.1:1.02;
   const fs=Math.min((W-gut*2-(W<700?34:90))/wide,room/(lines.length*lh),250);
   cx.font=font(fs);cx.textBaseline='alphabetic';cx.clearRect(0,0,W,H);const y0=top+(room-fs*lh*lines.length)/2+fs*.82;
+  sets[i]={font:font(fs),gut,rows:lines.map((l,k)=>[l,y0+k*fs*lh])};
   lines.forEach((l,k)=>{const y=y0+k*fs*lh,lastL=k===lines.length-1;cx.fillStyle='#fff';if(lastL){const b=l.slice(0,-1);cx.fillText(b,gut,y);cx.fillStyle='#f00';cx.fillText('.',gut+cx.measureText(b).width,y)}else cx.fillText(l,gut,y)});
   const px=cx.getImageData(0,0,W,H).data,xs=[];for(let x=0;x<W;x++)for(let y=0;y<H;y++){const o=(y*W+x)*4;if(px[o+3]>120)xs.push(x,y,px[o+1]<128?1:0)}
   const n=xs.length/3;if(n)for(let j=0;j<N;j++){const f=Math.floor(clamp((j+Math.random()*N*.02)/N,0,.99999)*n)*3;out[j*3]=xs[f]+Math.random();out[j*3+1]=xs[f+1]+Math.random();out[j*3+2]=xs[f+2]}
   return out}
+ /* the finished phrase as real type, drawn exactly over its dots at full screen resolution */
+ function setSolid(i){if(drawn===i)return;drawn=i;sx.setTransform(D,0,0,D,0,0);sx.clearRect(0,0,W,H);const s=sets[i];if(!s)return;
+  sx.font=s.font;sx.textBaseline='alphabetic';s.rows.forEach(([l,y],k)=>{sx.fillStyle='#f5f3ec';if(k<s.rows.length-1){sx.fillText(l,s.gut,y);return}
+   const b=l.slice(0,-1);sx.fillText(b,s.gut,y);sx.fillStyle='#d4af37';sx.fillText('.',s.gut+sx.measureText(b).width,y)})}
  const up=(b,d)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.DYNAMIC_DRAW)};
- let clock=0,start=0,dur=2.4,see=true,prev=0,ms=[-999,-999],amp=0;const HOLD=3;
- show=i=>{A=B;B=sample(i);up(ba,A);up(bb,B);start=clock;dur=2.6;mark(i);draw()};
- const draw=()=>{const t=clamp((clock-start)/dur);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(U.t,paused?1:t);gl.uniform1f(U.time,clock);gl.uniform1f(U.mode,cur);gl.uniform1f(U.sc,hs);gl.uniform1f(U.dpr,D);gl.uniform1f(U.amp,amp);gl.uniform2f(U.res,W,H);gl.uniform2f(U.mouse,...ms);gl.drawArrays(gl.POINTS,0,T);
+ let clock=0,start=0,dur=2.4,see=true,prev=0,ms=[-999,-999],amp=0,from=-1;const HOLD=3.4;
+ show=i=>{from=cur;A=B;B=sample(i);up(ba,A);up(bb,B);start=clock;dur=2.6;mark(i);draw()};
+ const draw=()=>{const t=paused?1:clamp((clock-start)/dur),out=t<.5;setSolid(out?from:cur);
+   const k=(out?(from<0?0:1-seg(t,0,.1)):seg(t,.84,1))*(1-seg(hs,0,.12));so.style.opacity=k;gl.uniform1f(U.solid,k);
+   gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(U.t,t);gl.uniform1f(U.time,clock);gl.uniform1f(U.mode,cur);gl.uniform1f(U.sc,hs);gl.uniform1f(U.dpr,D);gl.uniform1f(U.amp,amp);gl.uniform2f(U.res,W,H);gl.uniform2f(U.mouse,...ms);gl.drawArrays(gl.POINTS,0,T);
    tabs[cur].style.setProperty('--f',clamp((clock-start)/(dur+HOLD))*100+'%')};
  const loop=now=>{const dt=Math.min(.05,(now-prev)/1000||0);prev=now;requestAnimationFrame(loop);if(!see||document.hidden)return;
    if(paused){draw();return}
