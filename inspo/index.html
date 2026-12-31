@@ -364,13 +364,16 @@ if(r.w>1.){ /* the sheet: a slow data landscape under the words */
  else p+=flow(p*.8,time*.4)*h*150.*(.4+r.y);
  p+=flow(p,time*.7)*(h*38.*(.3+r.z)+.3);
  g=mix(a.z,b.z,e);al=mix(.92,.42,h);sz=mix(1.7,1.3,h)+g*.3;
- vec2 m=p-mouse;float q=length(m);p+=normalize(m+.001)*smoothstep(130.,0.,q)*46.*(.4+r.y);
+ vec2 m=p-mouse;float q=length(m);p+=normalize(m+.001)*(1.-smoothstep(0.,130.,q))*46.*(.4+r.y);
 }
  p+=flow(p,time*.5+r.z)*sc*170.;p.y-=sc*res.y*(.1+r.y*.75);al*=1.-smoothstep(.25,.95,sc);
  gl_Position=vec4(p/res*2.-1.,0.,1.);gl_Position.y*=-1.;gl_PointSize=max(1.,sz*dpr);
  v=vec4(mix(vec3(.96,.95,.92),vec3(.9,.72,.2),g),al*amp);}`;
-const FS=`precision mediump float;varying vec4 v;void main(){vec2 q=gl_PointCoord-.5;float d=smoothstep(.5,.22,length(q));gl_FragColor=vec4(v.rgb*v.a*d,v.a*d);}`;
+const FS=`precision mediump float;varying vec4 v;void main(){vec2 q=gl_PointCoord-.5;float d=1.-smoothstep(.22,.5,length(q));gl_FragColor=vec4(v.rgb*v.a*d,v.a*d);}`;
 const gl=!calm&&cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});
+/* No WebGL: the phrases still take turns, as plain type. */
+if(!calm)setInterval(()=>{if(paused||document.hidden||!hero.classList.contains('flat'))return;mark((cur+1)%P.length);
+  go(still,[{opacity:0,filter:'blur(18px)',transform:'translateY(.25em)'},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:1400})},4800);
 if(!gl)hero.classList.add('flat');else{
  const small=innerWidth<700,N=small?46000:120000,S=small?26000:90000,T=N+S;
  const mk=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s};
@@ -401,7 +404,7 @@ if(!gl)hero.classList.add('flat');else{
  const loop=now=>{const dt=Math.min(.05,(now-prev)/1000||0);prev=now;requestAnimationFrame(loop);if(!see||document.hidden)return;
    if(paused){draw();return}
    clock+=dt;amp=Math.min(1,amp+dt*.9);if(clock-start>dur+HOLD&&hs<.3)show((cur+1)%P.length);draw()};
- hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){const r=hero.getBoundingClientRect();ms=[e.clientX-r.left,e.clientY-r.top]}});hero.addEventListener('pointerleave',()=>ms=[-999,-999]);
+ hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!paused){const r=hero.getBoundingClientRect();ms=[e.clientX-r.left,e.clientY-r.top]}});hero.addEventListener('pointerleave',()=>ms=[-999,-999]);
  watch(hero,v=>see=v);
  let rt,lw=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth===lw&&Math.abs(hero.clientHeight-H)<4)return;lw=innerWidth;size();B=sample(cur);A=B;up(ba,A);up(bb,B)},120)});
  cv.addEventListener('webglcontextlost',()=>hero.classList.add('flat'));
