@@ -340,7 +340,7 @@ let show=mark;tabs.forEach((b,i)=>b.onclick=()=>show(i));
 const pb=$('#pause');pb.onclick=()=>{paused=!paused;root.classList.toggle('paused',paused);pb.setAttribute('aria-label',paused?'Play motion':'Pause motion')};
 if(calm){pb.setAttribute('aria-label','Play motion');pb.append('Play motion');pb.onclick=()=>{try{localStorage.setItem('inspo-motion','on')}catch{}location.hash='motion';location.reload()}}
 
-const VS=`precision highp float;attribute vec3 a,b;attribute vec4 r;uniform float t,time,mode,sc,dpr,amp,solid;uniform vec2 res,mouse;varying vec4 v;
+const VS=`precision highp float;attribute vec3 a,b;attribute vec4 r;uniform float t,time,mode,sc,dpr,amp,solid,mr;uniform vec2 res,mouse;varying vec4 v;
 vec2 flow(vec2 p,float s){return vec2(sin(p.y*.008+s)+.5*sin(p.y*.021-s*1.3+p.x*.006),cos(p.x*.007-s*.8)+.5*cos(p.x*.019+s*1.1+p.y*.005));}
 void main(){vec2 p;float al,g,sz;
 if(r.w>1.){ /* the sheet: a slow data landscape under the words */
@@ -365,7 +365,10 @@ if(r.w>1.){ /* the sheet: a slow data landscape under the words */
  else p+=flow(p*.8,time*.4)*h*150.*(.4+r.y);
  p+=flow(p,time*.7)*(h*38.*(.3+r.z)+.3);
  g=mix(a.z,b.z,e);al=mix(.92,.42,h);sz=mix(1.7,1.3,h)+g*.3;
- vec2 m=p-mouse;float q=length(m);al*=1.-solid*smoothstep(40.,130.,q);p+=normalize(m+.001)*(1.-smoothstep(0.,130.,q))*46.*(.4+r.y);
+ /* inside the pointer's circle the type gives way to its dots; pushed dots never leave that circle */
+ vec2 m=p-mouse;float q=length(m),R=140.*max(mr,.01),f=(1.-smoothstep(0.,R*.75,q))*mr;
+ al*=1.-solid*smoothstep(R*.8,R,q);vec2 n=normalize(m+.001);
+ p+=f*(n*(14.+34.*r.y)+vec2(-n.y,n.x)*(r.z-.35)*34.);
 }
  p+=flow(p,time*.5+r.z)*sc*170.;p.y-=sc*res.y*(.1+r.y*.75);al*=1.-smoothstep(.25,.95,sc);
  gl_Position=vec4(p/res*2.-1.,0.,1.);gl_Position.y*=-1.;gl_PointSize=max(1.,sz*dpr);
@@ -380,7 +383,7 @@ if(!gl)hero.classList.add('flat');else{
  const mk=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s};
  const pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,VS));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(pr));hero.classList.add('flat')}
- gl.useProgram(pr);const U={};['t','time','mode','sc','dpr','amp','solid','res','mouse'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+ gl.useProgram(pr);const U={};['t','time','mode','sc','dpr','amp','solid','mr','res','mouse'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
  const buf=(n,sz,data)=>{const b=gl.createBuffer(),l=gl.getAttribLocation(pr,n);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,0,0);return b};
  const R=new Float32Array(T*4);for(let i=0;i<T;i++){R[i*4]=Math.random();R[i*4+1]=Math.random();R[i*4+2]=Math.random();R[i*4+3]=i>=N?2:0}
  let A=new Float32Array(T*3),B=new Float32Array(T*3);const ba=buf('a',3,A),bb=buf('b',3,B);buf('r',4,R);
@@ -404,16 +407,19 @@ if(!gl)hero.classList.add('flat');else{
   sx.font=s.font;sx.textBaseline='alphabetic';s.rows.forEach(([l,y],k)=>{sx.fillStyle='#f5f3ec';if(k<s.rows.length-1){sx.fillText(l,s.gut,y);return}
    const b=l.slice(0,-1);sx.fillText(b,s.gut,y);sx.fillStyle='#d4af37';sx.fillText('.',s.gut+sx.measureText(b).width,y)})}
  const up=(b,d)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.DYNAMIC_DRAW)};
- let clock=0,start=0,dur=2.4,see=true,prev=0,ms=[-999,-999],amp=0,from=-1;const HOLD=3.4;
+ let clock=0,start=0,dur=2.4,see=true,prev=0,ms=[-999,-999],mp=[-999,-999],mr=0,moved=-9,amp=0,from=-1;const HOLD=3.4;
  show=i=>{from=cur;A=B;B=sample(i);up(ba,A);up(bb,B);start=clock;dur=2.6;mark(i);draw()};
  const draw=()=>{const t=paused?1:clamp((clock-start)/dur),out=t<.5;setSolid(out?from:cur);
+   const rad=140*mr,hole=mr>.01?`radial-gradient(circle at ${mp[0]}px ${mp[1]}px,transparent ${rad*.8}px,#000 ${rad}px)`:'none';so.style.maskImage=so.style.webkitMaskImage=hole;gl.uniform1f(U.mr,mr);
    const k=(out?(from<0?0:1-seg(t,0,.1)):seg(t,.84,1))*(1-seg(hs,0,.12));so.style.opacity=k;gl.uniform1f(U.solid,k);
-   gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(U.t,t);gl.uniform1f(U.time,clock);gl.uniform1f(U.mode,cur);gl.uniform1f(U.sc,hs);gl.uniform1f(U.dpr,D);gl.uniform1f(U.amp,amp);gl.uniform2f(U.res,W,H);gl.uniform2f(U.mouse,...ms);gl.drawArrays(gl.POINTS,0,T);
+   gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(U.t,t);gl.uniform1f(U.time,clock);gl.uniform1f(U.mode,cur);gl.uniform1f(U.sc,hs);gl.uniform1f(U.dpr,D);gl.uniform1f(U.amp,amp);gl.uniform2f(U.res,W,H);gl.uniform2f(U.mouse,...mp);gl.drawArrays(gl.POINTS,0,T);
    tabs[cur].style.setProperty('--f',clamp((clock-start)/(dur+HOLD))*100+'%')};
  const loop=now=>{const dt=Math.min(.05,(now-prev)/1000||0);prev=now;requestAnimationFrame(loop);if(!see||document.hidden)return;
-   if(paused){draw();return}
+   if(paused){mr=0;draw();return}
+   /* follow the pointer softly; heal once it rests or leaves */
+   const stir=now-moved<650?1:0;mr+=(stir-mr)*(1-Math.exp(-dt*(stir?9:5)));if(mr<.012&&!stir)mr=0;for(const k of[0,1])mp[k]+=(ms[k]-mp[k])*(1-Math.exp(-dt*16));
    clock+=dt;amp=Math.min(1,amp+dt*.9);if(clock-start>dur+HOLD&&hs<.3)show((cur+1)%P.length);draw()};
- hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!paused){const r=hero.getBoundingClientRect();ms=[e.clientX-r.left,e.clientY-r.top]}});hero.addEventListener('pointerleave',()=>ms=[-999,-999]);
+ hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!paused){const r=hero.getBoundingClientRect();ms=[e.clientX-r.left,e.clientY-r.top];if(mr<.03)mp=[...ms];moved=performance.now()}});hero.addEventListener('pointerleave',()=>moved=-9999);
  watch(hero,v=>see=v);
  let rt,lw=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth===lw&&Math.abs(hero.clientHeight-H)<4)return;lw=innerWidth;size();B=sample(cur);A=B;up(ba,A);up(bb,B)},120)});
  cv.addEventListener('webglcontextlost',()=>hero.classList.add('flat'));
