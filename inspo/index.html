@@ -407,7 +407,7 @@ if(!gl)hero.classList.add('flat');else{
   sx.font=s.font;sx.textBaseline='alphabetic';s.rows.forEach(([l,y],k)=>{sx.fillStyle='#f5f3ec';if(k<s.rows.length-1){sx.fillText(l,s.gut,y);return}
    const b=l.slice(0,-1);sx.fillText(b,s.gut,y);sx.fillStyle='#d4af37';sx.fillText('.',s.gut+sx.measureText(b).width,y)})}
  const up=(b,d)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.DYNAMIC_DRAW)};
- let clock=0,start=0,dur=2.4,see=true,prev=0,ms=[-999,-999],mp=[-999,-999],mr=0,moved=-9,amp=0,from=-1;const HOLD=3.4;
+ let clock=0,start=0,dur=2.4,see=true,prev=0,ms=[-999,-999],mp=[-999,-999],mr=0,moved=-9999,amp=0,from=-1;const HOLD=3.4;
  show=i=>{from=cur;A=B;B=sample(i);up(ba,A);up(bb,B);start=clock;dur=2.6;mark(i);draw()};
  const draw=()=>{const t=paused?1:clamp((clock-start)/dur),out=t<.5;setSolid(out?from:cur);
    const rad=140*mr,hole=mr>.01?`radial-gradient(circle at ${mp[0]}px ${mp[1]}px,transparent ${rad*.8}px,#000 ${rad}px)`:'none';so.style.maskImage=so.style.webkitMaskImage=hole;gl.uniform1f(U.mr,mr);
@@ -419,7 +419,7 @@ if(!gl)hero.classList.add('flat');else{
    /* follow the pointer softly; heal once it rests or leaves */
    const stir=now-moved<650?1:0;mr+=(stir-mr)*(1-Math.exp(-dt*(stir?9:5)));if(mr<.012&&!stir)mr=0;for(const k of[0,1])mp[k]+=(ms[k]-mp[k])*(1-Math.exp(-dt*16));
    clock+=dt;amp=Math.min(1,amp+dt*.9);if(clock-start>dur+HOLD&&hs<.3)show((cur+1)%P.length);draw()};
- hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!paused){const r=hero.getBoundingClientRect();ms=[e.clientX-r.left,e.clientY-r.top];if(mr<.03)mp=[...ms];moved=performance.now()}});hero.addEventListener('pointerleave',()=>moved=-9999);
+ hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!paused){const r=hero.getBoundingClientRect();ms=[e.clientX-r.left,e.clientY-r.top];if(mr<.03||mp[0]<-500)mp=[...ms];moved=performance.now()}});hero.addEventListener('pointerleave',()=>moved=-9999);
  watch(hero,v=>see=v);
  let rt,lw=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth===lw&&Math.abs(hero.clientHeight-H)<4)return;lw=innerWidth;size();B=sample(cur);A=B;up(ba,A);up(bb,B)},120)});
  cv.addEventListener('webglcontextlost',()=>hero.classList.add('flat'));
