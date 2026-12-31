@@ -1,63 +1,79 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>INSPO Daily Privacy Policy · Shake &amp; Bake Labs</title>
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css">
-  </head>
-  <body class="page-inspo">
-    <main>
-      <header>
-        <a class="brand brand-with-icon" href="/inspo/">
-          <img class="brand-icon" src="/appstore-assets/inspo-daily/icon-128.png" alt="" width="30" height="30" decoding="async">
-          <span class="brand-text">INSPO <span>Daily</span></span>
-        </a>
-        <nav>
-          <a href="/inspo/">Home</a>
-          <a href="/inspo/support.html">Support</a>
-          <a href="/inspo/privacy.html">Privacy</a>
-          <a href="/">Shake and Bake Labs</a>
-        </nav>
-      </header>
-
-      <h1>INSPO Daily Privacy Policy</h1>
-      <p class="muted"><strong>Effective date:</strong> December 31, 2026</p>
-      <p>INSPO Daily (“the app”) is made by Shake and Bake Labs (Thamer Hannona). This policy explains how the app handles your information.</p>
-
-      <h2>Data we collect</h2>
-      <div class="card">
-        <p style="margin-top:0">INSPO Daily has no accounts, no ads, no tracking, and no advertising identifiers. Your favorites, settings, and reminders stay on your device and are not sent to us for those features.</p>
-      </div>
-
-      <h2>In-app purchases</h2>
-      <p>In-app purchases (a lifetime unlock and a free 7-day trial item) are processed by Apple. The app uses <a href="https://www.revenuecat.com/privacy">RevenueCat</a> to record and confirm purchases. RevenueCat receives purchase history (product, transaction, and receipt details) together with a random anonymous app user ID that is not linked to your identity. That information is used only to confirm purchases and for aggregated sales reporting; it is not used for tracking or advertising. Shake and Bake Labs does not receive your name or email through this process.</p>
-
-      <h2>Tap for Meaning</h2>
-      <p>When you tap a phrase to see its meaning, the phrase text and your selected language are sent to the Shake and Bake Labs server (hosted on Supabase), which may use OpenAI to generate the explanation. No personal information is sent with that request, and results are cached to avoid repeat processing.</p>
-
-      <h2>Photos permission</h2>
-      <p>If you choose to save a wallpaper, the app asks for add-only access to your photo library. That access is used only to save the image you create. The app cannot read or view your existing photos.</p>
-
-      <h2>Notifications</h2>
-      <p>Reminders are local notifications scheduled on your device. No information is sent to us or any server to deliver them.</p>
-
-      <h2>Children</h2>
-      <p>The app does not knowingly collect personal information from anyone, including children.</p>
-
-      <h2>Changes</h2>
-      <p>If this policy changes, the updated version will be posted on this page with a new effective date.</p>
-
-      <h2>Contact</h2>
-      <p>Questions: <a href="mailto:support@shakeandbakelabs.com">support@shakeandbakelabs.com</a></p>
-
-      <footer>© 2026 Shake &amp; Bake Labs LLC · <a href="mailto:support@shakeandbakelabs.com">support@shakeandbakelabs.com</a></footer>
-    </main>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INSPO Daily Privacy Policy · Shake &amp; Bake Labs</title>
+<meta name="description" content="How the INSPO Daily app handles your information.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&display=swap">
+<style>
+/* Matches /inspo/: black, thin type, gold period. */
+:root{--ink:#f5f3ec;--dim:#a3a099;--line:#262522;--pill:#1b1a19;--gold:#d4af37;--ivory:#f0ede3;--g:clamp(18px,4vw,56px);--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}html{background:#000}
+body{margin:0;background:#000;color:var(--ink);color-scheme:dark;font:300 18px/1.6 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,p{margin:0;font-weight:300}a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
+.dot{color:var(--gold)}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:8px;padding:16px var(--g);background:linear-gradient(#000 35%,transparent)}
+.logo{font-weight:800;font-size:25px;letter-spacing:-.01em;text-decoration:none;margin-right:auto;padding:8px 0}
+nav a:not(.logo){display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--pill);text-decoration:none;font-weight:500;font-size:15px;transition:background .3s}
+nav a:not(.logo):hover{background:#353330}
+nav a.get{background:var(--ivory)!important;color:#000;font-weight:650}
+nav a.get:hover{background:var(--gold)!important}
+@media(max-width:920px){nav a.opt{display:none!important}}
+nav [aria-current]{box-shadow:inset 0 0 0 1.5px var(--gold)}
+header{padding:clamp(150px,24vh,250px) var(--g) clamp(56px,9vh,100px)}
+h1{font-size:clamp(46px,9vw,148px);line-height:1;letter-spacing:-.04em;text-wrap:balance}
+.w{display:inline-block;white-space:nowrap}.l{display:inline-block}
+.intro{margin-top:34px;max-width:32em;font-size:clamp(18px,1.7vw,23px);color:#cfccc3}.intro p+p{margin-top:12px}.intro b{font-weight:500;color:var(--ink)}
+.cta{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;margin-top:32px;border-radius:99px;background:var(--ivory);color:#000;font-weight:600;font-size:17px;text-decoration:none;transition:background .4s}.cta:hover{background:var(--gold)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px 60px;border-top:1px solid var(--line);padding:clamp(30px,5vh,52px) var(--g)}
+.row h2{font-size:clamp(27px,3.1vw,46px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.row p{max-width:36em;font-size:18px;font-weight:350;color:#dcd9d0;text-wrap:pretty}
+footer{border-top:1px solid var(--line);padding:26px var(--g) 34px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px;color:var(--dim);font-weight:400}
+footer a{padding:10px 0}footer span{padding:10px 0;margin-right:auto}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Primary">
+  <a class="logo" href="/inspo/" aria-label="INSPO Daily home">INSPO<span class="dot">.</span></a>
+  <a class="opt" href="/inspo/#phrases">Phrases</a><a class="opt" href="/inspo/#screens">Widgets</a><a class="opt" href="/inspo/#languages">Languages</a><a href="/inspo/store.html">Store</a>
+  <a class="opt" href="/inspo/support.html">Support</a><a class="opt" href="/inspo/privacy.html" aria-current="page">Privacy</a>
+  <a class="get" href="https://apps.apple.com/us/app/inspo-daily/id6826293552">Get the app</a>
+</nav>
+<main>
+<header><h1>INSPO Daily Privacy Policy<span class="dot">.</span></h1><div class="intro"><p><b>Effective date:</b> December 31, 2026</p><p>INSPO Daily (“the app”) is made by Shake and Bake Labs (Thamer Hannona). This policy explains how the app handles your information.</p></div></header>
+<section class="row"><h2>Data we collect</h2><p>INSPO Daily has no accounts, no ads, no tracking, and no advertising identifiers. Your favorites, settings, and reminders stay on your device and are not sent to us for those features.</p></section>
+<section class="row"><h2>In-app purchases</h2><p>In-app purchases (a lifetime unlock and a free 7-day trial item) are processed by Apple. The app uses <a href="https://www.revenuecat.com/privacy">RevenueCat</a> to record and confirm purchases. RevenueCat receives purchase history (product, transaction, and receipt details) together with a random anonymous app user ID that is not linked to your identity. That information is used only to confirm purchases and for aggregated sales reporting; it is not used for tracking or advertising. Shake and Bake Labs does not receive your name or email through this process.</p></section>
+<section class="row"><h2>Tap for Meaning</h2><p>When you tap a phrase to see its meaning, the phrase text and your selected language are sent to the Shake and Bake Labs server (hosted on Supabase), which may use OpenAI to generate the explanation. No personal information is sent with that request, and results are cached to avoid repeat processing.</p></section>
+<section class="row"><h2>Photos permission</h2><p>If you choose to save a wallpaper, the app asks for add-only access to your photo library. That access is used only to save the image you create. The app cannot read or view your existing photos.</p></section>
+<section class="row"><h2>Notifications</h2><p>Reminders are local notifications scheduled on your device. No information is sent to us or any server to deliver them.</p></section>
+<section class="row"><h2>Children</h2><p>The app does not knowingly collect personal information from anyone, including children.</p></section>
+<section class="row"><h2>Changes</h2><p>If this policy changes, the updated version will be posted on this page with a new effective date.</p></section>
+<section class="row"><h2>Contact</h2><p>Questions: <a href="mailto:support@shakeandbakelabs.com">support@shakeandbakelabs.com</a></p></section>
+</main>
+<footer><span>© 2026 Shake &amp; Bake Labs LLC</span><a href="/inspo/">INSPO Daily</a><a href="/inspo/store.html">Store</a><a href="/#apps">All apps</a><a href="/inspo/support.html">Support</a><a href="/inspo/privacy.html">Privacy</a><a href="mailto:support@shakeandbakelabs.com">support@shakeandbakelabs.com</a></footer>
+<script>
+{
+let on=false;try{on=localStorage.getItem('inspo-motion')==='on'}catch{}
+if(on||!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const ease='cubic-bezier(.16,1,.3,1)',h=document.querySelector('h1'),text=h.textContent;h.setAttribute('aria-label',text);h.textContent='';let n=0;
+  text.split(' ').forEach((w,i,a)=>{const s=document.createElement('span');s.className='w';s.ariaHidden='true';
+    [...w].forEach((c,j)=>{const l=document.createElement('span');l.className='l';l.textContent=c;if(i===a.length-1&&j===w.length-1)l.classList.add('dot');s.append(l);
+      l.animate([{transform:'translateY(.7em) rotate(5deg)',opacity:0,filter:'blur(8px)'},{transform:'none',opacity:1,filter:'blur(0)'}],{duration:1100,delay:n++*26,easing:ease,fill:'backwards'})});
+    h.append(s);if(i<a.length-1)h.append(' ')});
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;seen.unobserve(e.target);
+    [...e.target.children].forEach((c,i)=>c.animate([{transform:'translateY(26px)',opacity:0},{transform:'none',opacity:1}],{duration:900,delay:i*110,easing:ease,fill:'backwards'}))}));
+  document.querySelectorAll('.row').forEach(r=>seen.observe(r));
+}
+}
+</script>
+</body>
 </html>
