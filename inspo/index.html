@@ -27,8 +27,13 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;paddi
 .cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:99px;background:var(--ivory);color:#000;font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap;position:relative;overflow:hidden;transition:transform .5s var(--out)}
 .cta::after{content:"";position:absolute;inset:0;background:var(--gold);clip-path:circle(0 at 88% 60%);transition:clip-path .7s var(--out)}
 .cta span{position:relative;z-index:1}.cta:hover::after{clip-path:circle(140% at 88% 60%)}.cta:active{transform:scale(.96)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
 </style>
+<script>
+/* Reduce Motion gets the still page, until the visitor presses Play motion. */
+{let on=location.hash==='#motion';try{on=on||localStorage.getItem('inspo-motion')==='on'}catch{}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches&&!on)document.documentElement.classList.add('calm')}
+</script>
 </head>
 <body>
 
@@ -62,7 +67,7 @@ nav a.get:hover{background:var(--gold)!important}
 .track i{display:block;width:7px;height:7px;border-radius:9px;background:#8b8880;transition:height .4s var(--out),background .3s}
 .track [aria-current=true]{height:42px}.track [aria-current=true] i{height:32px;background:linear-gradient(var(--gold) var(--f,0%),#fff 0)}
 .pause{width:44px;height:44px;border-radius:99px;background:var(--pill);display:grid;place-items:center}
-.pause svg{width:16px;fill:#fff}.pause .pl,.paused .pause .pa{display:none}.paused .pause .pl{display:block}
+.calm .pager{justify-items:end}.calm .pause{width:auto;display:flex;align-items:center;gap:10px;padding:0 20px 0 16px;background:var(--ivory);color:#000;font-weight:600;font-size:16px}.calm .pause .pl{fill:#000}.pause svg{width:16px;fill:#fff}.pause .pl,.paused .pause .pa{display:none}.paused .pause .pl{display:block}
 .tick{position:relative;background:var(--ivory);color:#000;overflow:hidden;white-space:nowrap;font-weight:500;font-size:15px;padding:9px 0}
 .tick div{display:inline-block;animation:tick 48s linear infinite}.tick span{margin-right:56px}
 .paused .tick div{animation-play-state:paused}
@@ -207,8 +212,7 @@ footer a{padding:10px 0}footer span{padding:10px 0;margin-right:auto}
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const root=document.documentElement;let paused=calm;root.classList.toggle('paused',paused);
+const root=document.documentElement,calm=root.classList.contains('calm');let paused=calm;root.classList.toggle('paused',paused);
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t),seg=(p,a,b)=>ease(clamp((p-a)/(b-a)));
 
 /* Phrases and meanings from the app. `lines` is how the particle field sets each one. */
@@ -333,7 +337,7 @@ const mark=i=>{cur=i;tabs.forEach((b,j)=>b.setAttribute('aria-current',i===j));s
 mark(0);
 let show=mark;tabs.forEach((b,i)=>b.onclick=()=>show(i));
 const pb=$('#pause');pb.onclick=()=>{paused=!paused;root.classList.toggle('paused',paused);pb.setAttribute('aria-label',paused?'Play motion':'Pause motion')};
-if(calm)pb.hidden=true;
+if(calm){pb.setAttribute('aria-label','Play motion');pb.append('Play motion');pb.onclick=()=>{try{localStorage.setItem('inspo-motion','on')}catch{}location.hash='motion';location.reload()}}
 
 const VS=`precision highp float;attribute vec3 a,b;attribute vec4 r;uniform float t,time,mode,sc,dpr,amp;uniform vec2 res,mouse;varying vec4 v;
 vec2 flow(vec2 p,float s){return vec2(sin(p.y*.008+s)+.5*sin(p.y*.021-s*1.3+p.x*.006),cos(p.x*.007-s*.8)+.5*cos(p.x*.019+s*1.1+p.y*.005));}
