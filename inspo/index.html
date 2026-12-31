@@ -1,90 +1,411 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>INSPO Daily · Shake &amp; Bake Labs</title>
-    <meta name="description" content="INSPO Daily puts short, powerful phrases where you'll actually see them: widgets, lock screens, and reminders.">
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="/style.css">
-  </head>
-  <body class="page-inspo">
-    <main>
-      <header class="sb-top">
-        <a class="sb-brand" href="/" aria-label="Shake and Bake Labs home">
-          <span class="sb-brand-mark" aria-hidden="true"></span>
-          <span>Shake &amp; Bake Labs</span>
-        </a>
-        <nav class="sb-nav" aria-label="Primary">
-          <a href="/#apps">Apps</a>
-          <a href="/inspo/support.html">Support</a>
-          <a href="/inspo/privacy.html">Privacy</a>
-        </nav>
-      </header>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INSPO Daily · Shake &amp; Bake Labs</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="INSPO Daily puts short, powerful phrases where you'll actually see them: your Home Screen, Lock Screen and notifications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Oswald:wght@500..700&family=Covered+By+Your+Grace&family=Noto+Sans+Arabic:wght@300&family=Noto+Sans+Devanagari:wght@300&display=swap">
+<style>
+/* Black stage, ivory type, one gold period. Every phrase moves the way it means. */
+:root{--bg:#000;--ink:#f5f3ec;--dim:#a3a099;--line:#262522;--pill:#1b1a19;--gold:#d4af37;--ivory:#f0ede3;--g:clamp(18px,4vw,56px);
+--sans:"Hanken Grotesk","Noto Sans Arabic","Noto Sans Devanagari",system-ui,sans-serif;--serif:"Playfair Display",Georgia,serif;--cond:"Oswald","Arial Narrow",sans-serif;--hand:"Covered By Your Grace","Segoe Print",cursive;--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;background:#000}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:300 18px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0;font-weight:300;text-wrap:balance}
+h2{font-size:clamp(38px,6.4vw,92px);line-height:1.02;letter-spacing:-.025em}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
+.dot{color:var(--gold)}.w{display:inline-block;white-space:nowrap}.l{display:inline-block;will-change:transform}
+.wait{opacity:0}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:99px;background:var(--ivory);color:#000;font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap;position:relative;overflow:hidden;transition:transform .5s var(--out)}
+.cta::after{content:"";position:absolute;inset:0;background:var(--gold);clip-path:circle(0 at 88% 60%);transition:clip-path .7s var(--out)}
+.cta span{position:relative;z-index:1}.cta:hover::after{clip-path:circle(140% at 88% 60%)}.cta:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
 
-      <section class="hero" style="padding-bottom:10px">
-        <h1>INSPO Daily</h1>
-        <p>INSPO Daily puts short, powerful phrases where you’ll actually see them: your Home Screen, Lock Screen, and notifications.</p>
-        <div class="hero-actions">
-          <a class="pill primary" href="https://apps.apple.com/us/app/inspo-daily/id6826293552" rel="noopener" target="_blank">View on the App Store</a>
-          <a class="pill" href="/inspo/support.html">Support</a>
-          <a class="pill" href="/inspo/privacy.html">Privacy</a>
-        </div>
-      </section>
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:8px;padding:16px var(--g);background:linear-gradient(#000 35%,transparent)}
+.logo{font-weight:800;font-size:25px;letter-spacing:-.01em;text-decoration:none;margin-right:auto;padding:8px 0}
+nav a:not(.logo){display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--pill);text-decoration:none;font-weight:500;font-size:15px;transition:background .3s}
+nav a:not(.logo):hover{background:#353330}
+nav a.get{background:var(--ivory)!important;color:#000;font-weight:650}
+nav a.get:hover{background:var(--gold)!important}
+@media(max-width:820px){nav a.opt{display:none!important}}
+</style>
+<nav aria-label="Primary">
+  <a class="logo" href="#top" aria-label="INSPO Daily, top of page">INSPO<span class="dot">.</span></a>
+  <a class="opt" href="#phrases">Phrases</a><a class="opt" href="#screens">Widgets</a><a class="opt" href="#languages">Languages</a>
+  <a class="opt" href="/inspo/support.html">Support</a>
+  <a class="get" href="https://apps.apple.com/us/app/inspo-daily/id6826293552">Get the app</a>
+</nav>
 
-      <section class="section">
-        <h2>Preview</h2>
-        <p class="lead">Screenshots are saved locally (no hotlinking).</p>
-        <div class="card" style="--acc:#d4af37">
-          <div class="card-inner">
-            <div class="app-title" style="margin-bottom:12px">
-              <img class="app-icon" src="/appstore-assets/inspo-daily/icon-256.png" alt="INSPO Daily app icon" width="54" height="54" loading="lazy" decoding="async">
-              <div>
-                <h3 style="margin:0">INSPO Daily</h3>
-                <p class="subtle">Widgets, wallpapers, and reminders.</p>
-              </div>
-            </div>
-            <div class="card-actions">
-              <a class="btn primary" href="https://apps.apple.com/us/app/inspo-daily/id6826293552" rel="noopener" target="_blank">App Store</a>
-              <a class="btn" href="/inspo/support.html">Support</a>
-              <a class="btn" href="/inspo/privacy.html">Privacy</a>
-            </div>
-          </div>
-          <div class="shots" aria-label="INSPO Daily screenshots">
-            <picture>
-              <source type="image/webp" srcset="/appstore-assets/inspo-daily/shot-1-360.webp 360w, /appstore-assets/inspo-daily/shot-1-720.webp 720w" sizes="(max-width: 520px) 48vw, 30vw">
-              <img src="/appstore-assets/inspo-daily/shot-1-360.jpg" srcset="/appstore-assets/inspo-daily/shot-1-360.jpg 360w, /appstore-assets/inspo-daily/shot-1-720.jpg 720w" sizes="(max-width: 520px) 48vw, 30vw" alt="INSPO Daily screenshot 1" loading="lazy" decoding="async">
-            </picture>
-            <picture>
-              <source type="image/webp" srcset="/appstore-assets/inspo-daily/shot-2-360.webp 360w, /appstore-assets/inspo-daily/shot-2-720.webp 720w" sizes="(max-width: 520px) 48vw, 30vw">
-              <img src="/appstore-assets/inspo-daily/shot-2-360.jpg" srcset="/appstore-assets/inspo-daily/shot-2-360.jpg 360w, /appstore-assets/inspo-daily/shot-2-720.jpg 720w" sizes="(max-width: 520px) 48vw, 30vw" alt="INSPO Daily screenshot 2" loading="lazy" decoding="async">
-            </picture>
-            <picture>
-              <source type="image/webp" srcset="/appstore-assets/inspo-daily/shot-3-360.webp 360w, /appstore-assets/inspo-daily/shot-3-720.webp 720w" sizes="(max-width: 520px) 48vw, 30vw">
-              <img src="/appstore-assets/inspo-daily/shot-3-360.jpg" srcset="/appstore-assets/inspo-daily/shot-3-360.jpg 360w, /appstore-assets/inspo-daily/shot-3-720.jpg 720w" sizes="(max-width: 520px) 48vw, 30vw" alt="INSPO Daily screenshot 3" loading="lazy" decoding="async">
-            </picture>
-            <picture>
-              <source type="image/webp" srcset="/appstore-assets/inspo-daily/shot-4-360.webp 360w, /appstore-assets/inspo-daily/shot-4-720.webp 720w" sizes="(max-width: 520px) 48vw, 30vw">
-              <img src="/appstore-assets/inspo-daily/shot-4-360.jpg" srcset="/appstore-assets/inspo-daily/shot-4-360.jpg 360w, /appstore-assets/inspo-daily/shot-4-720.jpg 720w" sizes="(max-width: 520px) 48vw, 30vw" alt="INSPO Daily screenshot 4" loading="lazy" decoding="async">
-            </picture>
-            <picture>
-              <source type="image/webp" srcset="/appstore-assets/inspo-daily/shot-5-360.webp 360w, /appstore-assets/inspo-daily/shot-5-720.webp 720w" sizes="(max-width: 520px) 48vw, 30vw">
-              <img src="/appstore-assets/inspo-daily/shot-5-360.jpg" srcset="/appstore-assets/inspo-daily/shot-5-360.jpg 360w, /appstore-assets/inspo-daily/shot-5-720.jpg 720w" sizes="(max-width: 520px) 48vw, 30vw" alt="INSPO Daily screenshot 5" loading="lazy" decoding="async">
-            </picture>
-            <picture>
-              <source type="image/webp" srcset="/appstore-assets/inspo-daily/shot-6-360.webp 360w, /appstore-assets/inspo-daily/shot-6-720.webp 720w" sizes="(max-width: 520px) 48vw, 30vw">
-              <img src="/appstore-assets/inspo-daily/shot-6-360.jpg" srcset="/appstore-assets/inspo-daily/shot-6-360.jpg 360w, /appstore-assets/inspo-daily/shot-6-720.jpg 720w" sizes="(max-width: 520px) 48vw, 30vw" alt="INSPO Daily screenshot 6" loading="lazy" decoding="async">
-            </picture>
-          </div>
-        </div>
-      </section>
+<style>
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.still{position:absolute;left:var(--g);top:17%;font-size:clamp(56px,13vw,170px);line-height:1.02;visibility:hidden;white-space:pre-line}
+.flat .still{visibility:visible}.flat canvas{display:none}
+.foot{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;padding:60px var(--g) 30px;background:linear-gradient(transparent,#000c 75%)}
+.foot h1{font-size:clamp(28px,3.4vw,46px);line-height:1.1;letter-spacing:-.02em;margin-bottom:8px}
+.foot p{max-width:33em;color:#cfccc3}
+.pager{position:absolute;right:var(--g);top:50%;transform:translateY(-62%);z-index:3;display:grid;justify-items:center;gap:10px}
+.track{background:var(--pill);border-radius:99px;padding:8px 0;display:grid}
+.track button{width:44px;height:26px;display:grid;place-items:center}
+.track i{display:block;width:7px;height:7px;border-radius:9px;background:#8b8880;transition:height .4s var(--out),background .3s}
+.track [aria-current=true]{height:42px}.track [aria-current=true] i{height:32px;background:linear-gradient(var(--gold) var(--f,0%),#fff 0)}
+.pause{width:44px;height:44px;border-radius:99px;background:var(--pill);display:grid;place-items:center}
+.pause svg{width:16px;fill:#fff}.pause .pl,.paused .pause .pa{display:none}.paused .pause .pl{display:block}
+.tick{position:relative;background:var(--ivory);color:#000;overflow:hidden;white-space:nowrap;font-weight:500;font-size:15px;padding:9px 0}
+.tick div{display:inline-block;animation:tick 48s linear infinite}.tick span{margin-right:56px}
+.paused .tick div{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(max-width:700px){.foot{grid-template-columns:minmax(0,1fr);padding-bottom:20px}.foot p{font-size:16px}.pager{right:6px;top:40%}.track{background:none}.foot .cta{width:100%}}
+</style>
+<header class="hero" id="top">
+  <canvas id="field" role="img" aria-label="Particles forming phrases from the app"></canvas>
+  <div class="still" id="still" aria-hidden="true">Make
+excellence
+normal.</div>
+  <div class="pager"><div class="track" id="track"></div>
+    <button class="pause" id="pause" aria-label="Pause motion"><svg class="pa" viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><svg class="pl" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></button></div>
+  <div class="foot"><div><h1>INSPO Daily</h1><p>Short, powerful phrases where you’ll actually see them: your Home Screen, Lock Screen and notifications.</p></div>
+    <a class="cta" href="https://apps.apple.com/us/app/inspo-daily/id6826293552"><span>View on the App Store</span></a></div>
+  <div class="tick" aria-hidden="true"><div id="tick"></div></div>
+</header>
 
-      <footer>
-        © 2026 Shake &amp; Bake Labs LLC · <a href="/support/">Support</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:support@shakeandbakelabs.com">support@shakeandbakelabs.com</a>
-      </footer>
-    </main>
-  </body>
+<style>
+.duel{height:340vh}.duel>div{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-content:center start;padding:0 var(--g)}
+.duel p{font-size:clamp(46px,12.2vw,196px);line-height:.98;letter-spacing:-.045em}
+.duel .big{display:block;transform-origin:0 100%;white-space:nowrap}
+.duel .late{font-size:clamp(28px,5vw,76px);letter-spacing:-.025em;margin-top:.7em;line-height:1.1}
+</style>
+<section class="duel" id="duel" aria-label="Discipline beats motivation. But some days, you need both."><div aria-hidden="true">
+  <p><span class="big" id="d1">Discipline</span><span class="big" id="d2">beats</span><span class="big" id="d3">motivation<span class="dot">.</span></span></p>
+  <p class="late" id="d4">But some days, you need both<span class="dot">.</span></p>
+</div></section>
+
+<style>
+.lib{padding:14vh var(--g) 9vh;display:grid;gap:28px}
+.lib p{max-width:34em;color:#cfccc3;font-size:clamp(18px,1.7vw,23px)}
+.stage{position:relative;border-top:1px solid var(--line);padding:clamp(56px,11vh,120px) var(--g) 40px;overflow:clip}
+.stage.ivory{background:var(--ivory);color:#141310;border:0}
+.say{display:block;width:100%;position:relative;font-size:clamp(50px,11.6vw,184px);line-height:1.02;letter-spacing:-.02em}
+.say>.in{position:relative;display:block;text-wrap:balance}
+.serif{font-family:var(--serif);font-weight:450}.ital{font-family:var(--serif);font-style:italic}.cond{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:-.01em}.hand{font-family:var(--hand);letter-spacing:0;line-height:.95}
+.ghost{position:absolute;inset:0;color:transparent;-webkit-text-stroke:1.5px currentColor;-webkit-text-stroke-color:#8b8880;opacity:0;pointer-events:none}
+.bar{position:absolute;left:0;top:-.22em;height:3px;width:1.1em;background:var(--gold)}
+.meta{display:flex;justify-content:space-between;gap:20px;margin-top:34px;font-size:16px;font-weight:450;color:var(--dim)}
+.ivory .meta{color:#5d594e}
+.meta b{font-weight:500;color:var(--ink);display:inline-flex;gap:10px;align-items:center}.ivory .meta b{color:#141310}
+.meta svg{width:14px;stroke:var(--gold);stroke-width:2;transition:transform .6s var(--out)}.ivory .meta svg{stroke:#141310}
+.open .meta svg{transform:rotate(135deg)}
+.mean{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--out);visibility:hidden}
+.open .mean{grid-template-rows:1fr;visibility:visible}
+.mean>div{overflow:hidden}.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px;padding:40px 0 24px}
+.cols h3{font-size:16px;font-weight:600;margin-bottom:10px;color:var(--gold)}.ivory .cols h3{color:#6d5710}
+.cols p{font-size:clamp(18px,1.6vw,22px);line-height:1.45;text-wrap:pretty}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="phrases">
+  <div class="lib"><h2 data-in>More than 1,500 original phrases.</h2><p>Every line is written for this app. Choose the categories that fit you, then tap any phrase to see what it means, the idea behind it, and one thing to try today.</p></div>
+  <div id="stages"></div>
+</section>
+
+<style>
+.screens{height:520vh;border-top:1px solid var(--line)}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:40px;padding:84px var(--g) 24px;--pw:min(350px,calc((100svh - 130px)/2.07))}
+.copy{position:relative;display:grid}.copy>div{grid-area:1/1;align-self:center;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.copy>.on{opacity:1;visibility:visible}.copy p{margin-top:22px;max-width:26em;color:#cfccc3;font-size:clamp(17px,1.6vw,22px)}
+.phone{font-size:calc(var(--pw)/30);width:30em;height:62em;border-radius:4.6em;position:relative;margin:auto;background:#000;box-shadow:0 0 0 .22em #45423c,0 0 0 .75em #0d0d0c,0 0 0 .85em #37352f;overflow:hidden;isolation:isolate}
+.phone::after{content:"";position:absolute;top:1em;left:50%;width:9em;height:2.6em;margin-left:-4.5em;border-radius:9em;background:#000;z-index:5}
+.sc{position:absolute;inset:0;opacity:0;transition:opacity .6s;background:radial-gradient(90% 60% at 85% 70%,#56605b,transparent),linear-gradient(160deg,#111615,#262e2c)}
+.sc.on{opacity:1}.sc.home{background:radial-gradient(80% 55% at 5% 15%,#a9a89d,transparent),linear-gradient(160deg,#6d706a,#343c39)}.sc.wall{background:#050505}
+.wd{position:absolute;background:#080808;border-radius:2em;padding:2em;font-family:var(--serif);line-height:1.18;letter-spacing:-.02em}
+.wd::before,.wt::before{content:"";display:block;width:1.6em;height:.14em;min-height:1px;background:var(--gold);margin-bottom:.8em;font-size:1em}
+.wd small{position:absolute;bottom:1.5em;left:2em;font:600 .75em var(--sans);letter-spacing:.2em;color:var(--gold)}
+.dock{position:absolute;left:1.5em;right:1.5em;bottom:2em;height:4.8em;border-radius:2em;background:#ffffff26;display:flex;justify-content:space-evenly;align-items:center}.dock i{width:3.3em;height:3.3em;border-radius:.9em;background:#ebe9e1}
+.time{position:absolute;top:1.42em;width:100%;text-align:center;font-size:7.4em;font-weight:600;letter-spacing:-.04em;line-height:1}
+.date{position:absolute;top:7.6em;width:100%;text-align:center;font-weight:500;font-size:1.25em;top:6.4em}
+.lw{position:absolute;top:20em;left:3em;width:24em;border:1px solid #ffffff40;border-radius:1.6em;padding:1.2em 1.4em;background:#ffffff0d;font-family:var(--serif);font-size:1em}.lw span.t{font-size:1.75em;line-height:1.15}
+.lw small{display:block;font:600 .8em var(--sans);letter-spacing:.2em;color:#cfccc3;margin-bottom:.4em}
+.nt{position:absolute;left:1.2em;right:1.2em;border-radius:1.8em;background:#e9e7dfe8;color:#141310;padding:1.2em 1.4em;display:grid;grid-template-columns:3.2em 1fr;gap:1.1em;align-items:center;font-size:1em;line-height:1.3}
+.nt img{width:3.2em;border-radius:.8em;display:block}.nt b{font-weight:650;display:flex;justify-content:space-between;font-size:1.1em}.nt b i{font-style:normal;font-weight:400;color:#5d594e}.nt span.t{font-size:1.25em;font-weight:450}
+.wt{position:absolute;top:27em;width:100%;text-align:center;font-family:var(--serif)}.wt::before{margin-inline:auto}.wt span.t{font-size:3.7em;line-height:1.14;display:block;padding:0 .8em;letter-spacing:-.02em}
+.sv{position:absolute;bottom:8em;left:50%;translate:-50%;background:#262522;border-radius:9em;padding:.9em 1.6em;font-weight:500;font-size:1.05em;white-space:nowrap}.sv svg{width:1em;stroke:var(--gold);stroke-width:2;fill:none;margin-right:.6em;vertical-align:-.1em}
+@media(max-width:760px){.pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:20px;padding-top:88px;--pw:min(290px,calc((100svh - 320px)/2.07))}.copy h2{font-size:38px}.copy p{margin-top:10px;font-size:16px;line-height:1.4}.copy>div{align-self:start}}
+</style>
+<section class="screens" id="screens"><div class="pin">
+  <div class="copy" id="copy">
+    <div class="on"><h2>On your Home Screen.</h2><p>Add a widget and get a new phrase through the day without opening the app.</p></div>
+    <div><h2>On your Lock Screen.</h2><p>One line above the clock, one line below it. You read it before you do anything else.</p></div>
+    <div><h2>Right on time.</h2><p>Pick how often and when. INSPO sends a different phrase each time, so the reminders don’t go stale.</p></div>
+    <div><h2>As your wallpaper.</h2><p>Turn any phrase into a clean, high-contrast wallpaper and save it to Photos in one tap.</p></div>
+  </div>
+  <div class="phone" id="phone" aria-hidden="true">
+    <div class="sc home on">
+      <div class="wd" style="left:1.8em;top:6.4em;width:12.4em;height:12em"><span class="t" style="font-size:1.62em;display:block;margin-right:-.6em">Build what you want.</span><small>INSPO</small></div>
+      <img src="/appstore-assets/inspo-daily/icon-256.png" alt="" style="position:absolute;width:5.4em;left:19.4em;top:9.4em;border-radius:1.2em">
+      <div class="wd" style="left:1.8em;right:1.8em;top:20em;height:11.6em;background:var(--ivory);color:#141310;font-style:italic"><span class="t" style="font-size:2.3em;display:block;width:5em">One thing. Done well.</span><small style="font-style:normal;color:#6d5710">INSPO</small></div>
+      <div class="wd" style="left:1.8em;right:1.8em;top:33.2em;height:20.4em;background:#20201e"><span class="t" style="font-size:3.2em;display:block;width:6em">Keep your word to yourself.</span><small>INSPO</small></div>
+      <div class="dock"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="sc"><div class="date">Fri 6 Nov · <span class="t">Make it inevitable.</span></div><div class="time">9:41</div>
+      <div class="lw"><small>INSPO</small><span class="t">Raise the bar quietly.</span></div></div>
+    <div class="sc"><div class="date">Friday, November 6</div><div class="time">9:41</div>
+      <div class="nt" style="top:23em"><img src="/appstore-assets/inspo-daily/icon-256.png" alt=""><div><b>INSPO <i>now</i></b><span class="t">Outwork your old self.</span></div></div>
+      <div class="nt" style="top:31.4em"><img src="/appstore-assets/inspo-daily/icon-256.png" alt=""><div><b>INSPO <i>2h ago</i></b><span class="t">Back yourself fully.</span></div></div>
+      <div class="nt" style="top:39.8em"><img src="/appstore-assets/inspo-daily/icon-256.png" alt=""><div><b>INSPO <i>5h ago</i></b><span class="t">Make excellence normal.</span></div></div></div>
+    <div class="sc wall"><div class="date">Friday, November 6</div><div class="time">9:41</div><div class="wt"><span class="t">Make your standards visible.</span></div>
+      <div class="sv"><svg viewBox="0 0 16 16"><path d="M2 9l4 4 8-10"/></svg>Saved to Photos</div></div>
+  </div>
+</div></section>
+
+<style>
+.lang{border-top:1px solid var(--line);padding:16vh var(--g);display:grid;gap:44px}
+.line{min-height:3.5em;font-size:clamp(34px,6vw,88px);line-height:1.2;letter-spacing:-.015em;display:grid;align-items:center}
+.line[dir=rtl]{letter-spacing:0;text-align:right}
+.lang p.h{font-size:clamp(20px,2vw,28px);color:#cfccc3}
+.keys{display:flex;flex-wrap:wrap;gap:8px}.keys button{min-height:44px;padding:0 18px;border-radius:99px;background:var(--pill);font-size:16px;font-weight:450;transition:background .3s,color .3s}
+.keys button:hover{background:#353330}.keys [aria-pressed=true]{background:var(--ivory);color:#000}
+</style>
+<section class="lang" id="languages">
+  <h2 data-in>One thought, in 14 languages.</h2>
+  <div class="line" id="line" lang="en">Focus on one task and do it well.</div>
+  <div class="keys" id="keys"></div>
+  <p class="h">INSPO follows your iPhone language, with right-to-left support for Arabic and Farsi.</p>
+</section>
+
+<style>
+.end{border-top:1px solid var(--line);padding:14vh var(--g) 0}
+.end .r{display:block;font-size:clamp(56px,13.4vw,216px);line-height:.98;letter-spacing:-.045em}
+.reps{height:2.94em;overflow:hidden;-webkit-mask:linear-gradient(#000 34%,#0003 70%,transparent);mask:linear-gradient(#000 34%,#0003 70%,transparent)}
+.reps div{animation:rep 9s infinite}.reps span{display:block;height:.98em}
+.paused .reps div{animation-play-state:paused}
+@keyframes rep{0%,14%{transform:none;animation-timing-function:cubic-bezier(.8,0,.1,1)}25%,39%{transform:translateY(-.98em);animation-timing-function:cubic-bezier(.8,0,.1,1)}50%,64%{transform:translateY(-1.96em);animation-timing-function:cubic-bezier(.8,0,.1,1)}75%,89%{transform:translateY(-2.94em);animation-timing-function:cubic-bezier(.8,0,.1,1)}100%{transform:translateY(-3.92em)}}
+.go{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;padding:36px 0 90px}
+.go img{width:84px;border-radius:20px;box-shadow:0 0 0 1px #45423c;display:block}.go p{color:#cfccc3;max-width:30em}
+footer{border-top:1px solid var(--line);padding:26px var(--g) 34px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px;color:var(--dim);font-weight:400}
+footer a{padding:10px 0}footer span{padding:10px 0;margin-right:auto}
+@media(max-width:700px){.go{grid-template-columns:auto minmax(0,1fr)}.go .cta{grid-column:1/-1}}
+</style>
+<section class="end" aria-label="Show up. Do the work. Repeat.">
+  <div aria-hidden="true"><span class="r" data-in>Show up.</span><span class="r" data-in>Do the work.</span>
+  <div class="r reps"><div id="reps"></div></div></div>
+  <div class="go"><img src="/appstore-assets/inspo-daily/icon-256.png" alt="INSPO Daily app icon"><p>Free to download, with in-app purchases. No accounts, no ads, no tracking. iPhone and iPad, iOS 17 or later.</p>
+    <a class="cta" href="https://apps.apple.com/us/app/inspo-daily/id6826293552"><span>View on the App Store</span></a></div>
+</section>
+<footer><span>© 2026 Shake &amp; Bake Labs LLC</span><a href="/#apps">All apps</a><a href="/inspo/support.html">Support</a><a href="/inspo/privacy.html">Privacy</a><a href="mailto:support@shakeandbakelabs.com">support@shakeandbakelabs.com</a></footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root=document.documentElement;let paused=calm;root.classList.toggle('paused',paused);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t),seg=(p,a,b)=>ease(clamp((p-a)/(b-a)));
+
+/* Phrases and meanings from the app. `lines` is how the particle field sets each one. */
+const P=[
+{t:'Make excellence normal.',lines:['Make','excellence','normal.'],c:'Ambition',f:'serif',m:'level',a:['Strive to make doing your best a regular part of your life. Aim for excellence in everything you do.','This quote encourages us to raise our standards and to see excellence as a habit rather than an exception. When we make excellence a normal part of our routine, we can achieve more and inspire others around us.','Choose one task today and give it your best effort, no matter how small.']},
+{t:'Outwork your old self.',lines:['Outwork','your','old self.'],c:'Ambition',f:'cond',m:'outwork',a:['Work harder than you did before. Keep pushing yourself to improve.','This quote encourages you to focus on personal growth. It’s about being better than you were yesterday and striving for progress.','Identify one area in your life where you can put in extra effort and take a small step towards improvement.']},
+{t:'Back yourself fully.',lines:['Back','yourself','fully.'],c:'Confidence',f:'serif',m:'back',ivory:1,a:['Believe in yourself completely. Trust your abilities.','Backing yourself means having confidence in your choices and skills. When you believe in yourself, you open doors to new opportunities and growth.','Take a small step towards a goal you’ve been hesitant about and trust that you can achieve it.']},
+{t:'Build what you want.',lines:['Build','what you','want.'],c:'Ambition',f:'serif',m:'build',a:['Create the things you truly desire. Make your dreams a reality.','This quote encourages you to take charge of your life. It reminds you that you have the power to shape your own future and pursue what makes you happy.','Write down one thing you want to create or achieve, and take a small step towards it.']},
+{t:'One thing. Done well.',lines:['One thing.','Done well.'],c:'Focus',f:'ital',m:'focus',a:['Focus on one task and do it well.','This quote reminds us that quality matters more than quantity. By concentrating on one thing, we can give it our full attention and create something truly great.','Choose one task you’ve been putting off and commit to finishing it today.']},
+{t:'Keep your word to yourself.',lines:['Keep your','word to','yourself.'],c:'Discipline',f:'serif',m:'keep',a:['Stay true to what you promise yourself. Honor your commitments.','When you keep your word to yourself, you build trust and confidence. It shows that you value your own goals and desires, which can lead to greater self-respect.','Make a small promise to yourself, like drinking enough water today, and follow through.']},
+{t:'Make it inevitable.',lines:['Make it','inevitable.'],c:'Ambition',f:'cond',m:'inevitable',a:['Make your success certain. Take steps that lead you there.','This quote encourages you to take control of your journey. By committing to your goals and consistently working towards them, you can make success feel unavoidable.','Choose one small task that moves you closer to your goal and complete it.']},
+{t:'Raise the bar quietly.',lines:['Raise','the bar','quietly.'],c:'Ambition',f:'serif',m:'raise',a:['Aim higher without making a fuss. Keep your goals in mind and work towards them quietly.','This quote encourages you to improve yourself and your standards without needing attention or approval from others. It’s about personal growth and inner strength, focusing on your journey rather than seeking validation.','Set a small, personal goal for yourself and work on it without sharing it with anyone.']},
+{t:'Make your standards visible.',lines:['Make your','standards','visible.'],c:'Confidence',f:'serif',m:'visible',a:['Show what you expect from yourself and others. Let your standards be clear.','When you make your standards visible, you create a guide for yourself and those around you. It helps everyone understand what is important and what to strive for.','Write down three personal standards you want to uphold and share them with someone you trust.']},
+{t:'You don’t have to earn a softer day.',lines:['You don’t','have to earn','a softer day.'],c:'Health',f:'hand',m:'soft',a:['You deserve a break without having to prove yourself. It’s okay to take it easy sometimes.','This quote reminds us that rest and kindness towards ourselves are essential. We often feel we must work hard for peace, but we can simply allow ourselves to enjoy it.','Take a moment to relax or do something nice for yourself without feeling guilty.']}];
+
+/* ---------- type tools ---------- */
+/* Split into words, and letters unless the script joins them. The last period turns gold, as in the app. */
+function split(el,text=el.textContent.trim(),letters=true,gold=true){
+  el.textContent='';const ws=text.split(/\s+/),out=[];
+  ws.forEach((w,i)=>{const s=document.createElement('span');s.className='w';
+    const cs=letters?[...w]:[w];
+    cs.forEach((c,j)=>{const l=document.createElement('span');l.className='l';l.textContent=c;
+      if(gold&&c==='.'&&i===ws.length-1&&j===cs.length-1)l.classList.add('dot');s.append(l);out.push(l)});
+    el.append(s);if(i<ws.length-1)el.append(' ')});
+  return out}
+const go=(e,k,o={})=>e.animate(k,{duration:1100,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards',...o});
+const rise=(ls,d=0)=>ls.forEach((l,i)=>go(l,[{transform:'translateY(.7em) rotate(5deg)',opacity:0,filter:'blur(8px)'},{transform:'none',opacity:1,filter:'blur(0)'}],{delay:d+i*24}));
+const onSee=(el,fn,th=.3)=>{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();fn()}}),{threshold:th});o.observe(el)};
+const watch=(el,fn)=>{const o=new IntersectionObserver(es=>fn(es[es.length-1].isIntersecting));o.observe(el)};
+const label=(el,ls)=>{const t=el.dataset.t;if(/^H\d$/.test(el.tagName))el.setAttribute('aria-label',t)};
+
+$$('[data-in]').forEach(el=>{el.dataset.t=el.textContent.trim();const ls=split(el);label(el);
+  if(!calm){el.classList.add('wait');onSee(el,()=>{el.classList.remove('wait');rise(ls)})}});
+
+/* ---------- each phrase acts out its meaning ---------- */
+const MOVES={
+ level(ls){ls.forEach((l,i)=>{const s=Math.sin(i*1.15);go(l,[{transform:`translateY(${s*.9}em)`,opacity:0},{transform:`translateY(${-s*.42}em)`,opacity:1,offset:.42},{transform:`translateY(${s*.12}em)`,offset:.7},{transform:'none'}],{duration:2300,delay:i*18,easing:'ease-in-out'})})},
+ outwork(ls,el){const g=ghost(el);go(g,[{transform:'translateX(-12%)',opacity:0},{transform:'translateX(18%)',opacity:1,offset:.35},{transform:'translateX(9%)',opacity:.7,offset:.65},{transform:'translateX(-14%)',opacity:0}],{duration:2300,easing:'linear'});
+  ls.forEach((l,i)=>go(l,[{transform:'translateX(-70vw) skewX(24deg)',opacity:0},{transform:'translateX(.25em) skewX(-9deg)',opacity:1,offset:.72},{transform:'none'}],{duration:1050,delay:620+(ls.length-i)*16}))},
+ back(ls,el){[3,2,1].forEach(n=>{const g=ghost(el);g.style.webkitTextStrokeColor='#8d8877';go(g,[{transform:`translate(${n*.16}em,${n*.13}em)`,opacity:0},{opacity:.9,offset:.35},{transform:'none',opacity:0}],{duration:1900,delay:(3-n)*130})});
+  ls.forEach((l,i)=>go(l,[{opacity:0,transform:'scale(.82)'},{opacity:1,transform:'none'}],{delay:700+i*35,duration:900}))},
+ build(ls){ls.forEach((l,i)=>go(l,[{transform:'translateY(-2.6em)',opacity:0,easing:'cubic-bezier(.6,0,.9,.6)'},{transform:'translateY(0) scaleY(.82)',opacity:1,offset:.6},{transform:'translateY(-.09em)',offset:.78},{transform:'none'}],{duration:760,delay:i*85}))},
+ focus(ls){const cut=9;ls.forEach((l,i)=>i<cut?go(l,[{opacity:0,filter:'blur(30px)',transform:'scale(1.5)'},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:1300}):go(l,[{opacity:.35,filter:'blur(22px)'},{opacity:.35,filter:'blur(22px)',offset:.5},{opacity:1,filter:'blur(0)'}],{duration:2500,delay:(i-cut)*45}))},
+ keep(ls,el){$$('.in>.w',el).forEach((w,i)=>{if(i===2)go(w,[{transform:'translate(26vw,-1.1em) rotate(20deg)',opacity:0},{transform:'translate(30vw,.5em) rotate(8deg)',opacity:1,offset:.35},{transform:'translate(12vw,1.2em) rotate(-8deg)',offset:.65},{transform:'none'}],{duration:2300,delay:350,easing:'ease-in-out'});else go(w,[{opacity:0,transform:'translateY(.3em)'},{opacity:1,transform:'none'}],{delay:i*120})})},
+ inevitable(ls){const n=ls.length;ls.forEach((l,i)=>go(l,[{transform:`translateX(${(i-n*.3)*.75}em)`,opacity:0},{opacity:1,offset:.3},{transform:'none',opacity:1}],{duration:2400,easing:'linear'}))},
+ raise(ls,el){const h=$('.in',el).offsetHeight,b=$('.bar',el);go(b,[{transform:`translateY(${h}px)`,width:'100%'},{transform:'none',width:'100%',offset:.78},{transform:'none',width:'1.1em'}],{duration:2700,easing:'cubic-bezier(.45,0,.2,1)'});
+  ls.forEach(l=>{const y=l.offsetTop/h;go(l,[{transform:'translateY(.35em)',opacity:0},{transform:'none',opacity:1}],{duration:1300,delay:350+(1-y)*1100,easing:'ease-out'})})},
+ visible(ls){ls.forEach((l,i)=>go(l,[{opacity:.07},{opacity:1,textShadow:'0 0 .35em #fff',offset:.35},{opacity:1,textShadow:'0 0 0 transparent'}],{duration:1500,delay:250+i*75,easing:'ease-out'}))},
+ soft(ls,el){$$('.in>.w',el).forEach((w,i)=>{go(w,[{clipPath:'inset(-20% 100% -20% -5%)'},{clipPath:'inset(-20% -10% -20% -5%)'}],{duration:520,delay:i*330,easing:'linear'});go(w,[{transform:'translateY(.12em) rotate(-1.5deg)'},{transform:'none'}],{duration:2600,delay:i*330,easing:'ease-out'})})}};
+function ghost(el){const g=document.createElement('span');g.className='ghost';g.textContent=el.dataset.t;$('.in',el).append(g);setTimeout(()=>g.remove(),3200);return g}
+
+const meanings=['In plain words','The idea behind it','One thing to try today'];
+P.forEach((p,n)=>{
+  const s=document.createElement('article');s.className='stage'+(p.ivory?' ivory':'');
+  s.innerHTML=`<button class="say ${p.f}" aria-expanded="false" aria-controls="m${n}"><span class="in" aria-hidden="true"></span></button>
+  <div class="meta"><span>${p.c}</span><b><span>Tap for meaning</span> <svg viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12"/></svg></b></div>
+  <div class="mean" id="m${n}"><div><div class="cols">${p.a.map((x,i)=>`<div><h3>${meanings[i]}</h3><p>${x}</p></div>`).join('')}</div></div></div>`;
+  $('#stages').append(s);
+  const say=$('.say',s),inn=$('.in',s);say.dataset.t=p.t;say.setAttribute('aria-label',p.t+' Tap for meaning');
+  const ls=split(inn,p.t,p.f!=='hand');if(p.f==='hand'){const w=$$('.w',inn).at(-1);w.innerHTML='day<span class="dot">.</span>'}
+  if(p.ivory)$$('.w',inn).at(-1).style.fontStyle='italic';
+  if(p.ivory)$$('.dot',inn).forEach(d=>d.style.color='#8a6d12');
+  if(p.m==='raise'){const b=document.createElement('span');b.className='bar';inn.append(b)}
+  let last=0;const play=()=>{const t=performance.now();if(calm||t-last<2900)return;last=t;s.getAnimations({subtree:true}).forEach(a=>{if(!(a instanceof CSSTransition))a.cancel()});MOVES[p.m](ls,say)};
+  const toggle=(v=!s.classList.contains('open'))=>{s.classList.toggle('open',v);say.setAttribute('aria-expanded',v);$('.meta b span',s).textContent=v?'Close':'Tap for meaning';
+    if(v&&!calm)$$('.cols>div',s).forEach((c,i)=>go(c,[{opacity:0,transform:'translateY(28px)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{delay:120+i*130}))};
+  say.onclick=()=>{toggle();play()};$('.meta',s).onclick=()=>toggle();$('.meta',s).style.cursor='pointer';
+  say.onpointerenter=e=>{if(e.pointerType==='mouse')play()};
+  if(!calm){inn.classList.add('wait');onSee(say,()=>{inn.classList.remove('wait');play();if(!n)setTimeout(()=>toggle(true),1500)},.45)}else if(!n)toggle(true);
+});
+
+/* ---------- ticker, repeat ---------- */
+const cats=['Discipline','Resilience','Confidence','Focus','Calm','Ambition','Faith','Learning','Leadership','Health','Home Screen widgets','Lock Screen widgets','Daily reminders','Wallpapers','14 languages'];
+$('#tick').innerHTML=[...cats,...cats].map(c=>`<span>${c}</span>`).join('');
+$('#reps').innerHTML='<span>Repeat<span class="dot" style="display:inline">.</span></span>'.repeat(7);
+
+/* ---------- languages ---------- */
+const L=[['en','English','Focus on one task and do it well.'],['es','Español','Haz una sola cosa y hazla bien.'],['ar','العربية','ركز على شيء واحد وافعله بشكل جيد.'],['ja','日本語','一つのことに集中しましょう。'],['fr','Français','Faites une seule chose, mais faites-la bien.'],['ko','한국어','한 가지 일을 제대로 하세요.'],['de','Deutsch','Mach eine Sache und mach sie gut.'],['fa','فارسی','یک کار را به درستی انجام بدهید.'],['pt-BR','Português','Foque em fazer uma coisa de cada vez e faça bem feito.'],['zh-Hans','简体中文','专注于一件事情，尽力去做好它。'],['it','Italiano','Fai una cosa e fallo bene.'],['hi','हिन्दी','एक काम को पूरी मेहनत से करो।'],['tr','Türkçe','Bir şeyi iyi yapmak önemlidir.'],['ru','Русский','Важно делать одно дело, но делать его качественно.']];
+const line=$('#line'),keys=$('#keys');let li=0,lauto=true,lsee=false;
+keys.innerHTML=L.map((l,i)=>`<button lang="${l[0]}" aria-pressed="${!i}">${l[1]}</button>`).join('');
+function lang(i){li=i;const[c,,t]=L[i];line.lang=c;line.dir=/^(ar|fa)$/.test(c)?'rtl':'ltr';
+  $$('button',keys).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  const box=document.createElement('div');line.replaceChildren(box);
+  const cjk=/^(ja|zh)/.test(c),ls=split(box,t,!/^(ar|fa|hi)$/.test(c));
+  if(cjk)$$('.w',box).forEach(w=>w.style.whiteSpace='normal');
+  if(!calm)ls.forEach((l,k)=>go(l,[{opacity:0,filter:'blur(14px)',transform:`translateY(${k%2?-.5:.5}em)`},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:900,delay:k*(ls.length<12?55:16)}))}
+$$('button',keys).forEach((b,i)=>b.onclick=()=>{lauto=false;lang(i)});
+lang(0);watch(line,v=>lsee=v);setInterval(()=>{if(lauto&&lsee&&!paused&&!document.hidden)lang((li+1)%L.length)},3400);
+
+/* ---------- phone ---------- */
+const copies=$$('#copy>div'),scenes=$$('.sc');let scn=-1;
+const cl=copies.map(c=>{const h=$('h2',c),t=h.textContent;h.setAttribute('aria-label',t);return split(h)});
+const sl=scenes.map(s=>$$('.t',s).map(e=>split(e,undefined,true,!e.closest('.nt'))));
+function scene(i){if(i===scn)return;scn=i;copies.forEach((c,j)=>c.classList.toggle('on',i===j));scenes.forEach((c,j)=>c.classList.toggle('on',i===j));
+  if(calm)return;rise(cl[i],80);
+  sl[i].forEach((ls,k)=>ls.forEach((l,j)=>go(l,[{opacity:0,transform:'translateY(.6em)',filter:'blur(4px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{delay:350+k*320+j*22,duration:800})));
+  $$('.wd',scenes[i]).forEach((w,k)=>go(w,[{transform:'scale(.7)',opacity:0},{transform:'none',opacity:1}],{delay:k*150}));
+  $$('.nt',scenes[i]).forEach((w,k,a)=>go(w,[{transform:'translateY(-9em) scale(.86)',opacity:0},{transform:'none',opacity:1}],{delay:(a.length-1-k)*420+150,duration:1000}));
+  $$('.sv',scenes[i]).forEach(w=>go(w,[{transform:'translateY(2em) scale(.8)',opacity:0},{transform:'none',opacity:1}],{delay:1500}))}
+
+/* ---------- scroll ---------- */
+const duel=$('#duel'),scr=$('#screens'),[d1,d2,d3,d4]=['#d1','#d2','#d3','#d4'].map(s=>$(s));
+const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))};
+const wg=(e,w)=>e.style.fontWeight=Math.round(w);
+let hs=0,queued=false;
+function onScroll(){queued=false;hs=clamp(scrollY/innerHeight);
+  const p=calm?1:prog(duel),a=seg(p,.04,.42),b=seg(p,.56,.86);
+  /* discipline gains weight as motivation loses it; then both even out */
+  wg(d1,200+650*a-400*b);wg(d3,800-690*a+340*b);wg(d2,200+150*a);
+  d1.style.transform=`scale(${.86+.14*a})`;d3.style.transform=`scale(${1-.3*a+.3*b})`;d3.style.opacity=1-.55*a+.55*b;
+  d2.style.transform=`translateX(${a*1.1-b*1.1}em)`;
+  d4.style.opacity=b;d4.style.transform=`translateY(${(1-b)*.8}em)`;
+  const r=scr.getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>0)scene(Math.min(3,Math.floor(prog(scr)*4)))}
+addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(onScroll)}},{passive:true});addEventListener('resize',onScroll);onScroll();
+
+/* ---------- hero: particle field ---------- */
+const hero=$('.hero'),cv=$('#field'),still=$('#still'),track=$('#track');
+track.innerHTML=P.map(p=>`<button aria-label="${p.t}"><i></i></button>`).join('');
+const tabs=$$('button',track);let cur=0;
+const fam={serif:'450 S "Playfair Display"',ital:'italic 450 S "Playfair Display"',cond:'700 S Oswald',hand:'400 S "Covered By Your Grace"'};
+const mark=i=>{cur=i;tabs.forEach((b,j)=>b.setAttribute('aria-current',i===j));still.className='still '+P[i].f;still.textContent=P[i].lines.join('\n')};
+mark(0);
+let show=mark;tabs.forEach((b,i)=>b.onclick=()=>show(i));
+const pb=$('#pause');pb.onclick=()=>{paused=!paused;root.classList.toggle('paused',paused);pb.setAttribute('aria-label',paused?'Play motion':'Pause motion')};
+if(calm)pb.hidden=true;
+
+const VS=`precision highp float;attribute vec3 a,b;attribute vec4 r;uniform float t,time,mode,sc,dpr,amp;uniform vec2 res,mouse;varying vec4 v;
+vec2 flow(vec2 p,float s){return vec2(sin(p.y*.008+s)+.5*sin(p.y*.021-s*1.3+p.x*.006),cos(p.x*.007-s*.8)+.5*cos(p.x*.019+s*1.1+p.y*.005));}
+void main(){vec2 p;float al,g,sz;
+if(r.w>1.){ /* the sheet: a slow data landscape under the words */
+ float u=r.x*1.2-.1,w=floor(r.y*64.)/64.+r.z*.004,s=time*.16;
+ float h=sin(u*5.+s*2.+w*2.4)*.5+sin(u*11.-s*1.7+w*4.)*.24+sin(u*3.-w*6.+s)*.42;
+ float z=.35+w*w*1.1;
+ p=vec2((u-.5)*res.x*(.9+z*.35)+res.x*.5,res.y*(.34+w*.58)+h*res.y*.15*z);
+ float side=mix(.34,1.,smoothstep(.25,.8,p.x/res.x));al=(.16+.84*smoothstep(-.5,.9,h))*(.3+.7*w)*side;g=smoothstep(.35,.95,h)*.85;sz=1.+w*1.;
+ p+=flow(p,s*3.)*6.;
+}else{
+ float d=r.x*.42,k=clamp((t-d)/.58,0.,1.),e=k*k*k*(k*(k*6.-15.)+10.),h=sin(3.14159*k);
+ p=mix(a.xy,b.xy,e);vec2 c=res*vec2(.4,.36);float U=min(res.x,1300.)/1300.;
+ if(mode<.5)p.y+=h*sin(p.x*.011+time*1.5)*190.*r.y;
+ else if(mode<1.5)p.x+=h*(pow(r.y,2.)*1100.)*U;
+ else if(mode<2.5)p=mix(p,c+(p-c)*(1.+r.y*1.8),h);
+ else if(mode<3.5)p=mix(p,vec2(floor(p.x/34.)*34.+17.*r.z,p.y-420.*r.y),h);
+ else if(mode<4.5)p=mix(p,c+normalize(r.yz-.5+.0001)*26.*r.y,h*.97);
+ else if(mode<5.5){float an=h*(2.2+r.y*1.6);vec2 q=p-c;p=c+mat2(cos(an),sin(an),-sin(an),cos(an))*q*(1.-.45*h);}
+ else if(mode<6.5)p.x+=h*(r.y-.5)*1900.*U;
+ else if(mode<7.5)p=mix(p,vec2(p.x,res.y*(.2+.4*floor(r.y*7.)/7.)),h);
+ else if(mode<8.5)p+=h*(r.yz-.5)*res*vec2(1.3,.9);
+ else p+=flow(p*.8,time*.4)*h*150.*(.4+r.y);
+ p+=flow(p,time*.7)*(h*38.*(.3+r.z)+.3);
+ g=mix(a.z,b.z,e);al=mix(.92,.42,h);sz=mix(1.7,1.3,h)+g*.3;
+ vec2 m=p-mouse;float q=length(m);p+=normalize(m+.001)*smoothstep(130.,0.,q)*46.*(.4+r.y);
+}
+ p+=flow(p,time*.5+r.z)*sc*170.;p.y-=sc*res.y*(.1+r.y*.75);al*=1.-smoothstep(.25,.95,sc);
+ gl_Position=vec4(p/res*2.-1.,0.,1.);gl_Position.y*=-1.;gl_PointSize=max(1.,sz*dpr);
+ v=vec4(mix(vec3(.96,.95,.92),vec3(.9,.72,.2),g),al*amp);}`;
+const FS=`precision mediump float;varying vec4 v;void main(){vec2 q=gl_PointCoord-.5;float d=smoothstep(.5,.22,length(q));gl_FragColor=vec4(v.rgb*v.a*d,v.a*d);}`;
+const gl=!calm&&cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});
+if(!gl)hero.classList.add('flat');else{
+ const small=innerWidth<700,N=small?46000:120000,S=small?26000:90000,T=N+S;
+ const mk=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s};
+ const pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,VS));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+ if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(pr));hero.classList.add('flat')}
+ gl.useProgram(pr);const U={};['t','time','mode','sc','dpr','amp','res','mouse'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+ const buf=(n,sz,data)=>{const b=gl.createBuffer(),l=gl.getAttribLocation(pr,n);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,0,0);return b};
+ const R=new Float32Array(T*4);for(let i=0;i<T;i++){R[i*4]=Math.random();R[i*4+1]=Math.random();R[i*4+2]=Math.random();R[i*4+3]=i>=N?2:0}
+ let A=new Float32Array(T*3),B=new Float32Array(T*3);const ba=buf('a',3,A),bb=buf('b',3,B);buf('r',4,R);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,1);
+ let W=0,H=0,D=1;const oc=document.createElement('canvas'),cx=oc.getContext('2d',{willReadFrequently:true});
+ const size=()=>{W=hero.clientWidth;H=hero.clientHeight;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;gl.viewport(0,0,cv.width,cv.height)};
+ /* set a phrase, read its pixels, hand one to every particle */
+ function sample(i){const p=P[i],lines=p.lines.map(l=>p.f==='cond'?l.toUpperCase():l),out=new Float32Array(T*3),gut=clamp(W*.04,18,56);
+  oc.width=W;oc.height=H;const top=86,room=H-top-(W<700?300:215),font=s=>fam[p.f].replace('S',s+'px');
+  cx.font=font(100);const wide=Math.max(...lines.map(l=>cx.measureText(l).width))/100,lh=p.f==='hand'?.9:p.f==='cond'?1.1:1.02;
+  const fs=Math.min((W-gut*2-(W<700?34:90))/wide,room/(lines.length*lh),250);
+  cx.font=font(fs);cx.textBaseline='alphabetic';cx.clearRect(0,0,W,H);const y0=top+(room-fs*lh*lines.length)/2+fs*.82;
+  lines.forEach((l,k)=>{const y=y0+k*fs*lh,lastL=k===lines.length-1;cx.fillStyle='#fff';if(lastL){const b=l.slice(0,-1);cx.fillText(b,gut,y);cx.fillStyle='#f00';cx.fillText('.',gut+cx.measureText(b).width,y)}else cx.fillText(l,gut,y)});
+  const px=cx.getImageData(0,0,W,H).data,xs=[];for(let x=0;x<W;x++)for(let y=0;y<H;y++){const o=(y*W+x)*4;if(px[o+3]>120)xs.push(x,y,px[o+1]<128?1:0)}
+  const n=xs.length/3;if(n)for(let j=0;j<N;j++){const f=Math.floor(clamp((j+Math.random()*N*.02)/N,0,.99999)*n)*3;out[j*3]=xs[f]+Math.random();out[j*3+1]=xs[f+1]+Math.random();out[j*3+2]=xs[f+2]}
+  return out}
+ const up=(b,d)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.DYNAMIC_DRAW)};
+ let clock=0,start=0,dur=2.4,see=true,prev=0,ms=[-999,-999],amp=0;const HOLD=3;
+ show=i=>{A=B;B=sample(i);up(ba,A);up(bb,B);start=clock;dur=2.6;mark(i);draw()};
+ const draw=()=>{const t=clamp((clock-start)/dur);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(U.t,paused?1:t);gl.uniform1f(U.time,clock);gl.uniform1f(U.mode,cur);gl.uniform1f(U.sc,hs);gl.uniform1f(U.dpr,D);gl.uniform1f(U.amp,amp);gl.uniform2f(U.res,W,H);gl.uniform2f(U.mouse,...ms);gl.drawArrays(gl.POINTS,0,T);
+   tabs[cur].style.setProperty('--f',clamp((clock-start)/(dur+HOLD))*100+'%')};
+ const loop=now=>{const dt=Math.min(.05,(now-prev)/1000||0);prev=now;requestAnimationFrame(loop);if(!see||document.hidden)return;
+   if(paused){draw();return}
+   clock+=dt;amp=Math.min(1,amp+dt*.9);if(clock-start>dur+HOLD&&hs<.3)show((cur+1)%P.length);draw()};
+ hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){const r=hero.getBoundingClientRect();ms=[e.clientX-r.left,e.clientY-r.top]}});hero.addEventListener('pointerleave',()=>ms=[-999,-999]);
+ watch(hero,v=>see=v);
+ let rt,lw=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth===lw&&Math.abs(hero.clientHeight-H)<4)return;lw=innerWidth;size();B=sample(cur);A=B;up(ba,A);up(bb,B)},120)});
+ cv.addEventListener('webglcontextlost',()=>hero.classList.add('flat'));
+ const begin=()=>{lw=innerWidth;size();for(let j=0;j<N;j++){A[j*3]=Math.random()*W;A[j*3+1]=H*(.45+Math.random()*.5)}B=sample(0);up(ba,A);up(bb,B);clock=0;start=0;requestAnimationFrame(loop)};
+ const wantFonts=Promise.all(Object.values(fam).map(f=>document.fonts.load(f.replace('S','80px'),'Make')));
+ Promise.race([wantFonts,new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(begin);
+}
+}
+</script>
+</body>
 </html>
-
