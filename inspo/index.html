@@ -39,15 +39,18 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches&&!on)document.document
 
 <style>
 nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:8px;padding:16px var(--g);background:linear-gradient(#000 35%,transparent)}
-.logo{font-weight:800;font-size:25px;letter-spacing:-.01em;text-decoration:none;margin-right:auto;padding:8px 0}
-nav a:not(.logo){display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--pill);text-decoration:none;font-weight:500;font-size:15px;transition:background .3s}
-nav a:not(.logo):hover{background:#353330}
+.logo{font-weight:800;font-size:25px;letter-spacing:-.01em;text-decoration:none;padding:8px 0}
+nav .by{margin:4px auto 0 8px;padding:10px 0;font-size:15px;font-weight:400;color:var(--dim);text-decoration:none;white-space:nowrap;transition:color .3s}nav .by:hover{color:var(--gold)}
+@media(max-width:1040px){nav .logo{margin-right:auto}nav .by{display:none}}
+nav a:not(.logo,.by){display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--pill);text-decoration:none;font-weight:500;font-size:15px;transition:background .3s}
+nav a:not(.logo,.by):hover{background:#353330}
 nav a.get{background:var(--ivory)!important;color:#000;font-weight:650}
 nav a.get:hover{background:var(--gold)!important}
 @media(max-width:820px){nav a.opt{display:none!important}}
 </style>
 <nav aria-label="Primary">
   <a class="logo" href="#top" aria-label="INSPO Daily, top of page">INSPO<span class="dot">.</span></a>
+  <a class="by" href="/">by Shake &amp; Bake Labs</a>
   <a class="opt" href="#phrases">Phrases</a><a class="opt" href="#screens">Widgets</a><a class="opt" href="#languages">Languages</a><a href="/inspo/store.html">Store</a>
   <a class="opt" href="/inspo/support.html">Support</a>
   <a class="get" href="https://apps.apple.com/us/app/inspo-daily/id6826293552">Get the app</a>
@@ -208,7 +211,7 @@ footer a{padding:10px 0}footer span{padding:10px 0;margin-right:auto}
   <div class="go"><img src="/appstore-assets/inspo-daily/icon-256.png" alt="INSPO Daily app icon"><p>Free to download, with in-app purchases. No accounts, no ads, no tracking. iPhone and iPad, iOS 17 or later.</p>
     <a class="cta" href="https://apps.apple.com/us/app/inspo-daily/id6826293552"><span>View on the App Store</span></a></div>
 </section>
-<footer><span>© 2026 Shake &amp; Bake Labs LLC</span><a href="/inspo/store.html">Store</a><a href="/#apps">All apps</a><a href="/inspo/support.html">Support</a><a href="/inspo/privacy.html">Privacy</a><a href="mailto:support@shakeandbakelabs.com">support@shakeandbakelabs.com</a></footer>
+<footer><span>© 2026 Shake &amp; Bake Labs LLC</span><a href="/inspo/store.html">Store</a><a href="/">Shake &amp; Bake Labs</a><a href="/#apps">All apps</a><a href="/inspo/support.html">Support</a><a href="/inspo/privacy.html">Privacy</a><a href="mailto:support@shakeandbakelabs.com">support@shakeandbakelabs.com</a></footer>
 
 <script>
 {
