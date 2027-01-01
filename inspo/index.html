@@ -27,13 +27,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;paddi
 .cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:99px;background:var(--ivory);color:#000;font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap;position:relative;overflow:hidden;transition:transform .5s var(--out)}
 .cta::after{content:"";position:absolute;inset:0;background:var(--gold);clip-path:circle(0 at 88% 60%);transition:clip-path .7s var(--out)}
 .cta span{position:relative;z-index:1}.cta:hover::after{clip-path:circle(140% at 88% 60%)}.cta:active{transform:scale(.96)}
-.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
 </style>
-<script>
-/* Reduce Motion gets the still page, until the visitor presses Play motion. */
-{let on=location.hash==='#motion';try{on=on||localStorage.getItem('inspo-motion')==='on'}catch{}
-if(matchMedia('(prefers-reduced-motion: reduce)').matches&&!on)document.documentElement.classList.add('calm')}
-</script>
 </head>
 <body>
 
@@ -70,7 +64,7 @@ nav a.get:hover{background:var(--gold)!important}
 .track i{display:block;width:7px;height:7px;border-radius:9px;background:#8b8880;transition:height .4s var(--out),background .3s}
 .track [aria-current=true]{height:42px}.track [aria-current=true] i{height:32px;background:linear-gradient(var(--gold) var(--f,0%),#fff 0)}
 .pause{width:44px;height:44px;border-radius:99px;background:var(--pill);display:grid;place-items:center}
-.calm .pager{justify-items:end}.calm .pause{width:auto;display:flex;align-items:center;gap:10px;padding:0 20px 0 16px;background:var(--ivory);color:#000;font-weight:600;font-size:16px}.calm .pause .pl{fill:#000}.pause svg{width:16px;fill:#fff}.pause .pl,.paused .pause .pa{display:none}.paused .pause .pl{display:block}
+.pause svg{width:16px;fill:#fff}.pause .pl,.paused .pause .pa{display:none}.paused .pause .pl{display:block}
 .tick{position:relative;background:var(--ivory);color:#000;overflow:hidden;white-space:nowrap;font-weight:500;font-size:15px;padding:9px 0}
 .tick div{display:inline-block;animation:tick 48s linear infinite}.tick span{margin-right:56px}
 .paused .tick div{animation-play-state:paused}
@@ -216,7 +210,8 @@ footer a{padding:10px 0}footer span{padding:10px 0;margin-right:auto}
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const root=document.documentElement,calm=root.classList.contains('calm');let paused=calm;root.classList.toggle('paused',paused);
+/* motion always plays; the pause button in the hero stops it */
+const root=document.documentElement;let paused=false;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t),seg=(p,a,b)=>ease(clamp((p-a)/(b-a)));
 
 /* Phrases and meanings from the app. `lines` is how the particle field sets each one. */
@@ -249,7 +244,7 @@ const watch=(el,fn)=>{const o=new IntersectionObserver(es=>fn(es[es.length-1].is
 const label=(el,ls)=>{const t=el.dataset.t;if(/^H\d$/.test(el.tagName))el.setAttribute('aria-label',t)};
 
 $$('[data-in]').forEach(el=>{el.dataset.t=el.textContent.trim();const ls=split(el);label(el);
-  if(!calm){el.classList.add('wait');onSee(el,()=>{el.classList.remove('wait');rise(ls)})}});
+  {el.classList.add('wait');onSee(el,()=>{el.classList.remove('wait');rise(ls)})}});
 
 /* ---------- each phrase acts out its meaning ---------- */
 const MOVES={
@@ -280,12 +275,12 @@ P.forEach((p,n)=>{
   if(p.ivory)$$('.w',inn).at(-1).style.fontStyle='italic';
   if(p.ivory)$$('.dot',inn).forEach(d=>d.style.color='#8a6d12');
   if(p.m==='raise'){const b=document.createElement('span');b.className='bar';inn.append(b)}
-  let last=0;const play=()=>{const t=performance.now();if(calm||t-last<2900)return;last=t;s.getAnimations({subtree:true}).forEach(a=>{if(!(a instanceof CSSTransition))a.cancel()});MOVES[p.m](ls,say)};
+  let last=0;const play=()=>{const t=performance.now();if(t-last<2900)return;last=t;s.getAnimations({subtree:true}).forEach(a=>{if(!(a instanceof CSSTransition))a.cancel()});MOVES[p.m](ls,say)};
   const toggle=(v=!s.classList.contains('open'))=>{s.classList.toggle('open',v);say.setAttribute('aria-expanded',v);$('.meta b span',s).textContent=v?'Close':'Tap for meaning';
-    if(v&&!calm)$$('.cols>div',s).forEach((c,i)=>go(c,[{opacity:0,transform:'translateY(28px)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{delay:120+i*130}))};
+    if(v)$$('.cols>div',s).forEach((c,i)=>go(c,[{opacity:0,transform:'translateY(28px)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{delay:120+i*130}))};
   say.onclick=()=>{toggle();play()};$('.meta',s).onclick=()=>toggle();$('.meta',s).style.cursor='pointer';
   say.onpointerenter=e=>{if(e.pointerType==='mouse')play()};
-  if(!calm){inn.classList.add('wait');onSee(say,()=>{inn.classList.remove('wait');play();if(!n)setTimeout(()=>toggle(true),1500)},.45)}else if(!n)toggle(true);
+  inn.classList.add('wait');onSee(say,()=>{inn.classList.remove('wait');play();if(!n)setTimeout(()=>toggle(true),1500)},.45);
 });
 
 /* ---------- ticker, repeat ---------- */
@@ -302,7 +297,7 @@ function lang(i){li=i;const[c,,t]=L[i];line.lang=c;line.dir=/^(ar|fa)$/.test(c)?
   const box=document.createElement('div');line.replaceChildren(box);
   const cjk=/^(ja|zh)/.test(c),ls=split(box,t,!/^(ar|fa|hi)$/.test(c));
   if(cjk)$$('.w',box).forEach(w=>w.style.whiteSpace='normal');
-  if(!calm)ls.forEach((l,k)=>go(l,[{opacity:0,filter:'blur(14px)',transform:`translateY(${k%2?-.5:.5}em)`},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:900,delay:k*(ls.length<12?55:16)}))}
+  ls.forEach((l,k)=>go(l,[{opacity:0,filter:'blur(14px)',transform:`translateY(${k%2?-.5:.5}em)`},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:900,delay:k*(ls.length<12?55:16)}))}
 $$('button',keys).forEach((b,i)=>b.onclick=()=>{lauto=false;lang(i)});
 lang(0);watch(line,v=>lsee=v);setInterval(()=>{if(lauto&&lsee&&!paused&&!document.hidden)lang((li+1)%L.length)},3400);
 
@@ -311,7 +306,7 @@ const copies=$$('#copy>div'),scenes=$$('.sc');let scn=-1;
 const cl=copies.map(c=>{const h=$('h2',c),t=h.textContent;h.setAttribute('aria-label',t);return split(h)});
 const sl=scenes.map(s=>$$('.t',s).map(e=>split(e,undefined,true,!e.closest('.nt'))));
 function scene(i){if(i===scn)return;scn=i;copies.forEach((c,j)=>c.classList.toggle('on',i===j));scenes.forEach((c,j)=>c.classList.toggle('on',i===j));
-  if(calm)return;rise(cl[i],80);
+  rise(cl[i],80);
   sl[i].forEach((ls,k)=>ls.forEach((l,j)=>go(l,[{opacity:0,transform:'translateY(.6em)',filter:'blur(4px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{delay:350+k*320+j*22,duration:800})));
   $$('.wd',scenes[i]).forEach((w,k)=>go(w,[{transform:'scale(.7)',opacity:0},{transform:'none',opacity:1}],{delay:k*150}));
   $$('.nt',scenes[i]).forEach((w,k,a)=>go(w,[{transform:'translateY(-9em) scale(.86)',opacity:0},{transform:'none',opacity:1}],{delay:(a.length-1-k)*420+150,duration:1000}));
@@ -323,7 +318,7 @@ const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height
 const wg=(e,w)=>e.style.fontWeight=Math.round(w);
 let hs=0,queued=false;
 function onScroll(){queued=false;hs=clamp(scrollY/innerHeight);
-  const p=calm?1:prog(duel),a=seg(p,.04,.42),b=seg(p,.56,.86);
+  const p=prog(duel),a=seg(p,.04,.42),b=seg(p,.56,.86);
   /* discipline gains weight as motivation loses it; then both even out */
   wg(d1,200+650*a-400*b);wg(d3,800-690*a+340*b);wg(d2,200+150*a);
   d1.style.transform=`scale(${.86+.14*a})`;d3.style.transform=`scale(${1-.3*a+.3*b})`;d3.style.opacity=1-.55*a+.55*b;
@@ -341,7 +336,6 @@ const mark=i=>{cur=i;tabs.forEach((b,j)=>b.setAttribute('aria-current',i===j));s
 mark(0);
 let show=mark;tabs.forEach((b,i)=>b.onclick=()=>show(i));
 const pb=$('#pause');pb.onclick=()=>{paused=!paused;root.classList.toggle('paused',paused);pb.setAttribute('aria-label',paused?'Play motion':'Pause motion')};
-if(calm){pb.setAttribute('aria-label','Play motion');pb.append('Play motion');pb.onclick=()=>{try{localStorage.setItem('inspo-motion','on')}catch{}location.hash='motion';location.reload()}}
 
 const VS=`precision highp float;attribute vec3 a,b;attribute vec4 r;uniform float t,time,mode,sc,dpr,amp,solid,mr;uniform vec2 res,mouse;varying vec4 v;
 vec2 flow(vec2 p,float s){return vec2(sin(p.y*.008+s)+.5*sin(p.y*.021-s*1.3+p.x*.006),cos(p.x*.007-s*.8)+.5*cos(p.x*.019+s*1.1+p.y*.005));}
@@ -377,9 +371,9 @@ if(r.w>1.){ /* the sheet: a slow data landscape under the words */
  gl_Position=vec4(p/res*2.-1.,0.,1.);gl_Position.y*=-1.;gl_PointSize=max(1.,sz*dpr);
  v=vec4(mix(vec3(.96,.95,.92),vec3(.9,.72,.2),g),al*amp);}`;
 const FS=`precision mediump float;varying vec4 v;void main(){vec2 q=gl_PointCoord-.5;float d=1.-smoothstep(.22,.5,length(q));gl_FragColor=vec4(v.rgb*v.a*d,v.a*d);}`;
-const gl=!calm&&cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});
+const gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});
 /* No WebGL: the phrases still take turns, as plain type. */
-if(!calm)setInterval(()=>{if(paused||document.hidden||!hero.classList.contains('flat'))return;mark((cur+1)%P.length);
+setInterval(()=>{if(paused||document.hidden||!hero.classList.contains('flat'))return;mark((cur+1)%P.length);
   go(still,[{opacity:0,filter:'blur(18px)',transform:'translateY(.25em)'},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:1400})},4800);
 if(!gl)hero.classList.add('flat');else{
  const small=innerWidth<700,N=small?46000:120000,S=small?26000:90000,T=N+S;
